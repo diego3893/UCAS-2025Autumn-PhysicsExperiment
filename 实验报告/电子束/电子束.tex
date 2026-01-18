@@ -1,0 +1,673 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{电子束与弗兰克-赫兹实验}
+\newcommand{\supervisor}{朱子昱}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{10}
+\newcommand{\dateDay}{21}
+\newcommand{\room}{西实208}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[4em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 电子束实验
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 研究电子在电场中的运动规律，掌握电偏转原理，分析阳极电压对电偏转的影响
+    \item 研究电子在磁场中的运动规律，掌握磁偏转原理，分析阳极电压对磁偏转灵敏度的影响
+    \item 理解电子透镜的聚焦原理，掌握电聚焦方法
+    \item 掌握磁聚焦原理，利用长直螺线管产生的磁场实现电子束聚焦，最终测定电子荷质比e/m
+\end{enumerate}
+
+\section{实验原理}
+
+\subsection{电偏转}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=15cm]{./电偏转.png}
+    \caption{装置示意图}
+\end{figure}
+
+\begin{enumerate}
+    \item 电子加速：阴极发射的电子在加速电场作用下加速，初速度视为0，由能量守恒得电子加速后的速度：\(\frac{1}{2}mv^2 = eU_2 \implies v = \sqrt{\frac{2eU_2}{m}}\) 其中，e 为电子电荷量，m 为电子质量
+    \item 电场偏转：电场偏转电子进入平行偏转板后，受垂直于轴向的电场作用，在垂直方向（X或Y轴）产生加速度\(a_y = \frac{eE}{m}\)
+    \begin{itemize}
+        \item 电子通过偏转板的时间：\(t = \frac{l}{v}\)
+        \item 垂直偏转距离：\(y_1 = \frac{1}{2}a_y t^2 = \frac{1}{4}\cdot\frac{U_d}{U_2}\cdot\frac{l^2}{d}\)
+        \item 荧光屏总偏转量：\(D = \frac{1}{2}\cdot\frac{U_d l}{U_2 d}\left( \frac{l}{2} + L \right)\)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{磁偏转}
+
+\begin{enumerate}
+    \item 电子进入垂直于轴向（Z 轴）的均匀磁场，受洛伦兹力\(F = evB\)，做匀速圆周运动，洛伦兹力提供向心力：\(evB = \frac{mv^2}{R} \implies R = \frac{mv}{eB}\)
+    \item 电子离开磁场后沿切线方向直射荧光屏，结合几何关系可得到荧光屏偏转量D，最终通过测量D与磁偏转电流I的关系，计算磁偏转灵敏度\(\frac{D}{I}\)
+\end{enumerate}
+
+\subsection{电聚焦}
+
+\begin{itemize}
+    \item 聚焦阳极A₁与第二阳极A₂为同轴金属圆筒，因电极电位不同，其间形成弯曲的等位面与电力线，类似“光学透镜” 对光线的会聚作用，称为电子透镜
+    \item 改变聚焦电压U₁可调节等位面弯曲程度，使电子束会聚于荧光屏，形成细光点
+\end{itemize}
+
+\subsection{电子荷质比测量}
+
+\begin{enumerate}
+    \item 电子螺旋运动\\
+    示波管置于长直螺线管内，给偏转板加交变电压，电子获得垂直轴向的分速度\(v_\perp\)；螺线管通直流电流I产生磁场B，电子同时做两种运动：
+    \begin{itemize}
+        \item 轴向运动：速度\(v_{//} = \sqrt{\frac{2eU_2}{m}}\)，匀速直线运动
+        \item 垂直运动：受洛伦兹力\(F = ev_\perp B\)，做匀速圆周运动，周期\(T = \frac{2\pi m}{eB}\)（与\(v_\perp\)无关）
+    \end{itemize}
+    电子合运动轨迹为螺旋线，螺距（轴向每转一周前进的距离）：\(h = v_{//} T = \frac{2\pi}{B}\cdot\sqrt{\frac{2mU_2}{e}}\)
+    \item 磁聚焦
+    不同电子的\(v_\perp\)不同，但周期T相同，经过一个螺距h后会重新会聚于一点
+    \item 荷质比推导
+    长直螺线管磁感应强度：\(B = \frac{\mu_0 N I}{\sqrt{L^2 + D_0^2}}\)，其中\(\mu_0 = 4\pi\times10^{-7}\, \text{H/m}\)（真空磁导率），N 为线圈匝数（535±1），L 为螺线管长度（0.235m），D₀为螺线管直径（0.092m），I 为励磁电流；
+    \\代入螺距公式，整理得电子荷质比：\(\frac{e}{m} = \frac{8\pi^2 U_2 (L^2 + D_0^2)}{(\mu_0 N I h)^2}\)其中 h 为螺距（Y 偏转板至荧光屏距离，0.135m）
+\end{enumerate}
+
+\section{实验步骤}
+
+实验使用DH4521电子束测试仪，核心步骤按“电偏转、磁偏转、电聚焦、荷质比测量” 顺序进行。
+
+\subsection{电偏转}
+
+\begin{enumerate}
+    \item 光点调零：通过“X调零”与“Y调零”使光点位于荧光屏中心原点
+    \item 分别在600V与700V的加速电压下，切换电压表至“X偏转电压显示”，多次改变偏转电压，记录多组对应的荧光屏偏转量D
+    \item 与步骤2同理，测量Y轴的偏转量
+\end{enumerate}
+
+\subsection{磁偏转}
+
+\begin{enumerate}
+    \item 进行光点调零
+    \item 分别设定阳极电压为600V与700V，调节“磁偏转电流调节” 旋钮，改变电流I，记录对应的偏转量D
+    \item 切换磁偏转电流方向，重复测量反向电流下的D-I数据
+\end{enumerate}
+
+\subsection{电聚焦}
+
+\begin{enumerate}
+    \item 进行光点调零
+    \item 在不同的阳极电压下，调节“聚焦” 旋钮，使光点达到最佳聚焦效果，记录对应的聚焦电压
+\end{enumerate}
+
+\subsection{荷质比测量}
+
+在不同的阳极电压下：
+\begin{enumerate}
+    \item 电流换向开关打向“正向”，缓慢增大电流，直至直线旋转并缩为第一个细光点，记录电流
+    \item 换向开关打向 “反向”，重复上述操作，记录电流
+    \item 计算\(I_{avg} = \frac{|I_1| + |I_2|}{2}\)
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=15cm]{./设备图片-电子束实验仪.jpg}
+    \caption{电子束实验仪}
+\end{figure}
+
+\section{数据记录、处理与分析}
+
+\subsection{数据记录表}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \multicolumn{8}{|c|}{阳极电压U2(V)} \\
+    \hline
+    \multicolumn{4}{|c|}{600} & \multicolumn{4}{c|}{700} \\
+    \hline
+    \multicolumn{4}{|c|}{偏转电压方向} & \multicolumn{4}{c|}{偏转电压方向} \\
+    \hline
+    \multicolumn{2}{|c|}{X} & \multicolumn{2}{c|}{Y} & \multicolumn{2}{c|}{X} & \multicolumn{2}{c|}{Y} \\
+    \hline
+    \multirow{2}{*}{\shortstack{偏转电\\压U(V)}}& \multirow{2}{*}{\shortstack{偏移量\\D(mm)}}
+    &\multirow{2}{*}{\shortstack{偏转电\\压U(V)}}& \multirow{2}{*}{\shortstack{偏移量\\D(mm)}}
+    &\multirow{2}{*}{\shortstack{偏转电\\压U(V)}}& \multirow{2}{*}{\shortstack{偏移量\\D(mm)}}
+    &\multirow{2}{*}{\shortstack{偏转电\\压U(V)}}& \multirow{2}{*}{\shortstack{偏移量\\D(mm)}}\\
+    & & & & & & & \\
+    \hline
+    3.3& 3.0& 2.4& 2.0& 10.0& 5.9& 5.0& 5.0\\
+    \hline
+    9.0& 6.8& 4.9& 5.0& 15.0& 8.5& 10.0& 10.0\\
+    \hline
+    12.3& 9.0& 7.3& 8.0& 20.0& 11.6& 15.0& 15.5\\
+    \hline
+    16.3& 11.8& 11.9& 13.5& 25.0& 14.9& 20.0& 21.2\\
+    \hline
+    25.4& 18.5& 14.6& 17.0& 30.0& 17.7& 22.0& 23.5\\
+    \hline
+    31.7& 22.7& 17.3& 20.6& 35.0& 20.6& 25.0& 27.0\\
+    \hline
+    0& 0& 0& 0& 0& 0& 0& 0\\
+    \hline
+    -10.1& -6.5& -3.0& -4.0& -10.0& -6.2& -5.0& -5.0\\
+    \hline
+    -15.4& -10.4& -5.8& -7.5& -15.0& -9.3& -10.0& -10.0\\
+    \hline
+    -21.3& -14.8& -10.2& -12.5& -20.0& -12.4& -15.0& -15.0\\
+    \hline
+    -25.9& -18.0& -15.0& -18.0& -25.0& -15.3& -20.0& -19.5\\
+    \hline
+    -30.1& -21.0& -18.8& -22.2& -30.0& -18.0& -22.2& -22.0\\
+    \hline
+    -35.1& -24.4& -21.4& -25.0& -35.1& -21.0& -25.0& -24.5\\
+    \hline
+    \end{tabular}
+    \caption{电偏转灵敏度数据记录表}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \multicolumn{4}{|c|}{阳极电压U2(V)} \\
+    \hline
+    \multicolumn{2}{|c|}{600} & \multicolumn{2}{c|}{700} \\
+    \hline
+    \multirow{2}{*}{\shortstack{偏转电流\\I(mA)}}& \multirow{2}{*}{\shortstack{偏移量\\\(D_y\)(mm)}}
+    &\multirow{2}{*}{\shortstack{偏转电流\\I(mA)}}& \multirow{2}{*}{\shortstack{偏移量\\\(D_y\)(mm)}}\\
+    & & & \\
+    180& 23.3& 180& 20.8\\
+    \hline
+    150& 19.0& 150& 17.6\\
+    \hline
+    120& 15.5& 120& 13.8\\
+    \hline
+    90& 12.0& 90& 10.5\\
+    \hline
+    60& 8.0& 60& 7.0\\
+    \hline
+    30& 4.5& 30& 3.5\\
+    \hline
+    0& 0.0& 0& 0.0\\
+    \hline
+    -30& -3.0& -30&  -3.5\\
+    \hline
+    -60& -7.0& -60& -7.2\\
+    \hline
+    -90& -10.5& -90& -10.5\\
+    \hline
+    -120& -14.5& -120& -14.0\\
+    \hline
+    -150& -18.0& -150& -17.5\\
+    \hline
+    -180& -22.0& -180& -21.0\\
+    \hline
+    \end{tabular}
+    \caption{磁偏转灵敏度数据记录表}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        阳极电压\(V_2(V)\)& 600& 650& 700& 750& 800& 850& 900& 950& 1000\\
+        \hline
+        聚焦电压\(V_1(V)\)& 133& 140& 151& 162& 173& 184& 196& 207& 218\\
+        \hline
+        \(V_2/V_1\)& 4.51& 4.64& 4.64& 4.63& 4.62& 4.62& 4.60& 4.59& 4.59\\
+        \hline
+    \end{tabular}
+    \caption{电聚焦电压关系表}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \diagbox{励磁电流}{阳极电压} & 700V & 800V & 900V & 1000V \\
+        \hline
+        I正（A） & 1.45 & 1.59 & 1.70 & 1.77 \\
+        \hline
+        I反（A） & 1.54 & 1.64 & 1.76 & 1.85 \\
+        \hline
+        I平均（A） & 1.50 & 1.62 & 1.73 & 1.81 \\
+        \hline
+        电子荷质比e/m(C/kg)& \(1.90\times10^{11}\)& \(1.86\times10^{11}\)& \(1.84\times10^{11}\)& \(1.86\times10^{11}\)\\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{数据分析}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./600-X拟合.png}
+    \caption{600V阳极电压-X轴电偏转灵敏度}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./600-Y拟合.png}
+    \caption{600V阳极电压-Y轴电偏转灵敏度}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./700-X拟合.png}
+    \caption{700V阳极电压-X轴电偏转灵敏度}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./700-Y拟合.png}
+    \caption{700V阳极电压-Y轴电偏转灵敏度}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./600V磁偏转.png}
+    \caption{600V阳极电压磁偏转灵敏度}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./700V磁偏转.png}
+    \caption{700V阳极电压磁偏转灵敏度}
+\end{figure}
+
+\section{实验总结}
+
+本实验利用DH4521电子束测试仪，开展电偏转、磁偏转、电聚焦研究，并通过磁聚焦法测量电子荷质比e/m。
+在电偏转和磁偏转实验中，数据拟合图像符合线性关系；电聚焦实验中电压比值基本保持一致；荷质比测量实验中，电子荷质比测量值和标准值数量级一致。
+实验验证了电子在电磁场中的运动规律，成功掌握磁聚焦法测荷质比的原理与操作要点。
+
+\setcounter{section}{0}
+
+\clearpage
+
+\begin{center}
+    \Large \bf 第二部分\qquad 弗兰克-赫兹实验
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 了解弗兰克和赫兹用伏安法证明原子存在能级的原理和方法
+    \item 通过弗兰克-赫兹仪记录实验数据，作图计算氩原子的第一激发电位
+    \item 通过示波器观察板极电流和加速电压的关系曲线，学习示波器的基本使用
+\end{enumerate}
+
+\section{实验原理}
+
+实验原理围绕 “原子能级量子化” 展开，核心是电子与原子的能量交换规律，具体分为四部分：
+\begin{enumerate}
+    \item 电子与原子的能量交换
+    \begin{itemize}
+        \item 理论基础：根据玻尔原子模型的 “定态能级假设”，原子只能处于能量分立的稳定状态（能级\(E_j\)，\(j=1,2,3...\)）；
+        “能级跃迁假设” 指出，原子仅吸收/辐射 “两定态能级差” 的能量（\(\Delta E\)）
+        \item 碰撞规律：电子与原子碰撞时，因电子质量（\(m_e\)）远小于原子质量（M），电子动能可转化为原子内能：
+        \begin{itemize}
+            \item 当电子动能＜原子第一激发能级差（\(\Delta E=E_1\)，对应第一激发电位\(U_1\)，\(E_1=eU_1\)）时，
+            碰撞为弹性碰撞，原子不吸收能量（\(\Delta E=0\)），电子动能几乎不变
+            \item 当电子动能≥\(E_1\)时，碰撞为非弹性碰撞，电子动能转化为原子内能（\(\Delta E=E_1\)），原子从基态跃迁到第一激发态
+        \end{itemize}
+    \end{itemize}
+    \item 早期弗兰克-赫兹实验的装置与改进
+    \begin{itemize}
+        \item 早期装置：采用单栅三级式碰撞管，充汞或惰性气体；电子由热阴极（K）发射，经K与栅极（G）间电场加速，G与板极（P）间加减速电压，仅能量足够克服减速场的电子能到达P形成\(I_P\)
+        \item 装置改进：将直热式阴极改为旁热式阴极，增加靠近阴极的控制栅（\(G_1\)），降低管内汞蒸汽压；电子在\(K-G_1\)加速、\(G_1-G_2\)等势区碰撞，可测得原子多组量子态
+    \end{itemize}
+    \item 双栅极柱面型四极式弗兰克-赫兹管
+    \\实验使用充氩气的双栅极管
+    \begin{itemize}
+        \item 灯丝电压\(V_F\)：控制阴极发射系数，1.25V-5V 连续可调；阴极温度低时电子速度分布窄，击穿电压高
+        \item 控制栅电压\(V_{G1K}\)：消除阴极电子堆积，控制电子流大小，0V-6V 连续可调
+        \item 加速电压\(V_{G2K}\)：给电子加速，0V-90V 连续可调；上限以管子不电离为界
+        \item 减速电压\(V_{G2P}\)：过滤低能电子，1.25V-15V连续可调；电压越大，\(I_P\)越小
+    \end{itemize}
+    \item 实验装置核心逻辑（\(I_P-V_{G2K}\)曲线规律）
+    \begin{itemize}
+        \item 核心逻辑：电子从阴极发射，经\(K-G_1\)（\(V_{G1K}\)加速）进入\(G_1-G_2\)（\(V_{G2K}\)加速）与氩原子碰撞，
+        再进入\(G_2-P\)（\(V_{G2P}\)减速）；仅电子能量＞\(eV_{G2P}\)时，才能到达P形成\(I_P\)
+        \item \(I_P-V_{G2K}\)曲线规律：
+        \begin{itemize}
+            \item 当\(V_{G2K}\)较小时，电子动能不足，\(I_P\)随\(V_{G2K}\)增大而上升
+            \item 当\(V_{G2K}\)使电子动能≈\(E_1\)时，电子非弹性碰撞损失能量，无法克服减速场，\(I_P\)下降
+            \item 继续增大\(V_{G2K}\)，电子碰撞后剩余能量足够克服减速场，\(I_P\)再次上升
+            \item 当\(V_{G2K}\)使电子动能≈\(2E_1\)时，电子发生二次非弹性碰撞，\(I_P\)再次下降
+            \item 最终曲线呈现周期性峰谷，相邻峰（或谷）对应的\(V_{G2K}\)差值，即为氩原子的第一激发电位
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\section{实验步骤}
+
+实验分为手动测量法和示波器观察法，核心设备为FD-FH-C微机型弗兰克-赫兹实验仪
+\begin{enumerate}
+    \item 手动测量法
+    \begin{enumerate}
+        \item 初始设置：将\(V_{G2K}\)调至最小，扫描开关置于“手动”档，打开实验仪电源
+        \item 调节基础电压：参考仪器推荐值，调节\(V_F\)、\(V_{G1K}\)、
+        \(V_{G2P}\)至合适值；将 “测量设置” 与\(I_P\)电流显示切换至1.0μA档
+        \item 记录数据：手动缓慢增大\(V_{G2K}\)，观察\(I_P\)变化，确保至少出现7个峰；在峰、谷位置附近多记录数据
+        \item 数据处理：根据记录的\(I_P\)与\(V_{G2K}\)数据，绘制\(I_P-V_{G2K}\)曲线；
+        通过逐差法处理峰（或谷）对应的\(V_{G2K}\)值，计算氩原子的第一激发电位
+    \end{enumerate}
+    \item 示波器观察法
+    \begin{enumerate}
+        \item 线路连接：将实验仪“\(V_{G2K}\)输出”接示波器通道1（X轴），
+        “\(I_P\)输出”接示波器通道2（Y轴）；将示波器扫描开关置于“自动” 档
+        \item 仪器启动：打开示波器，设置为“Auto”模式；打开实验仪，等待弗兰克-赫兹管预热
+        \item 调节与观察：参考仪器推荐值调节\(V_F\)、\(V_{G1K}\)、\(V_{G2P}\)至合适值；
+        手动缓慢增大\(V_{G2K}\)，直至示波器上出现稳定的\(I_P-V_{G2K}\)特性曲线
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./设备图片-弗兰克赫兹实验仪和示波器.jpg}
+    \caption{弗兰克赫兹实验仪和示波器}
+\end{figure}
+
+\section{数据记录、处理与分析}
+
+\subsection{数据记录表}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \(V_{G2K}\)(V)& \(I_P\)(\(\mu A\))& \(V_{G2K}\)(V)& \(I_P\)(\(\mu A\))\\
+        \hline
+        0.0& -0.013& 69.0& 0.234\\
+        \hline
+        3.0& -0.013& 72.0& 0.599\\
+        \hline
+        6.0& -0.013& 75.0& 0.805\\
+        \hline
+        9.0& -0.014& 78.0& 0.558\\
+        \hline
+        12.0& 0.011& 81.0& 0.363\\
+        \hline
+        15.0& 0.073& 84.0& 0.653\\
+        \hline
+        18.0& 0.150& 87.0& 0.912\\
+        \hline
+        21.0& 0.101& 90.0& 0.794\\
+        \hline
+        23.5& 0.053& 93.0& 0.571\\
+        \hline
+        24.0& 0.098& 96.0& 0.755\\
+        \hline
+        27.0& 0.322&&\\
+        \hline
+        30.0& 0.270&&\\
+        \hline
+        33.0& 0.034&&\\
+        \hline
+        36.0& 0.249&&\\
+        \hline
+        39.0& 0.481&&\\
+        \hline
+        42.0& 0.271&&\\
+        \hline
+        25.0& 0.062&&\\
+        \hline
+        48.0& 0.416&&\\
+        \hline
+        51.0& 0.604&&\\
+        \hline
+        54.0& 0.267&&\\
+        \hline
+        55.8& 0.074&&\\
+        \hline
+        60.0& 0.537&&\\
+        \hline
+        63.0& 0.704&&\\
+        \hline
+        66.0& 0.369&&\\
+        \hline
+        68.5& 0.197&&\\
+        \hline
+    \end{tabular}
+    \caption{弗兰克赫兹手动测量数据记录表}
+    其中\(V_F=2.20V, V_{G1}=1.30V, V_P=9.25V, V_{G2}=0-90V\)
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./弗兰克自动.jpg}
+    \caption{弗兰克赫兹实验示波器观察法得到的特性曲线}
+\end{figure}
+
+\subsection{数据处理与分析}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./弗兰克数据拟合.png}
+    \caption{弗兰克赫兹实验手动测量数据拟合曲线}
+\end{figure}
+通过该数据拟合，可以得到7组波峰与波谷的坐标：
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        编号&波峰坐标&波谷坐标\\
+        \hline
+        1&(18.739, 0.154)&(22.775, 0.03)\\
+        \hline
+        2&(28.06, 0.343)&(33.153, 0.033)\\
+        \hline
+        3&(39.111, 0.481)&(44.685, 0.057)\\
+        \hline
+        4&(50.547, 0.612)&(56.024, 0.07)\\
+        \hline
+        5&(62.462, 0.716)&(68.132, 0.188)\\
+        \hline
+        6&(74.859, 0.806)&(80.721, 0.36)\\
+        \hline
+        7&(87.447, 0.917)&(93.694, 0.558)\\
+        \hline
+    \end{tabular}
+    \caption{数据拟合得出的波峰波谷坐标}
+\end{table}
+取前6组波峰波谷数据用于第一激发电位的逐差法计算：
+对波峰的数据：
+\begin{align*}
+\Delta V_{p1} &= 50.547 - 18.39 = 32.157\ \text{V} \\
+\Delta V_{p2} &= 62.462 - 28.76 = 33.702\ \text{V} \\
+\Delta V_{p3} &= 74.859 - 39.111 = 35.748\ \text{V} \\
+\end{align*}
+因此\(U_p = \frac{\Delta V_{p1} + \Delta V_{p2} + \Delta V_{p3}}{3 \times 3} = \frac{32.157 + 33.702 + 35.748}{9} \approx 11.29\ \text{V}\)
+\\对波谷的数据：
+\begin{align*}
+\Delta V_{v1} &= 56.024 - 22.775 = 33.249\ \text{V} \\
+\Delta V_{v2} &= 68.132 - 33.153 = 34.979\ \text{V} \\
+\Delta V_{v3} &= 80.721 - 44.685 = 36.036\ \text{V} \\
+\end{align*}
+因此\(U_v = \frac{\Delta V_{v1} + \Delta V_{v2} + \Delta V_{v3}}{3 \times 3} = \frac{33.249 + 34.979 + 36.036}{9} \approx 11.58\ \text{V}\)
+\\由此可得\(\overline{E_1} = \frac{U_p + U_v}{2} = \frac{11.29 + 11.58}{2} \approx 11.44\ \text{V}\)
+\\A类误差：
+\begin{align*}
+\sum (E_i - \overline{E_1})^2 &= (10.72-11.44)^2 + (11.23-11.44)^2 + (11.92-11.44)^2 + \\
+& \quad (11.08-11.44)^2 + (11.66-11.44)^2 + (12.01-11.44)^2 \\
+&= 0.519 + 0.042 + 0.226 + 0.127 + 0.048 + 0.327 = 1.289
+\end{align*}
+则\(\Delta_{E_1A} = \sqrt{\frac{1.289}{6-1}} = \sqrt{0.2578} \approx 0.51\ \text{V}\)
+\\B类误差：\(\Delta_{E_1B} = \sqrt{\Delta_{\text{仪}}^2 + \Delta_{\text{仪}}^2} = \sqrt{2} \times 0.1 \approx 0.14\ \text{V}\)
+\\总误差：\(U_{E_1} = \sqrt{\Delta_{E_1A}^2 + \Delta_{E_1B}^2} = \sqrt{0.51^2 + 0.14^2} \approx \sqrt{0.2797} \approx 0.53\ \text{V}\)
+\\综上所述，测得的第一激发电位为\(E_1=\overline{E_1}+U_{E_1}=11.44\pm 0.53V\)
+\section{思考题}
+
+\begin{enumerate}
+    \item 原子跃迁辐射频率与发生跃迁的两定态能量之间有什么关系？
+    \\答：原子从高能级\(E_m\)向低能级\(E_n\)跃迁辐射光子，光子能量等于能级差，即\(\Delta E = E_m - E_n = h\nu\)，其中\(\nu\)为辐射频率
+    \item 什么是原子的第一激发电位？它和原子能级有什么关系？
+    \\答：第一激发电位是原子从基态\(E_1\)跃迁至第一激发态\(E_2\)需的加速电压\(U_1\)，与能级关系为\(eU_1 = E_2 - E_1\)
+    \item 为什么\(I_P－V_{G2K}\)曲线上的各谷点电流随\(V_{G2K}\)的增大而增大？
+    \\答：随\(V_{G2K}\)增大，电子初始动能更高，碰撞后剩余能量可能超\(eV_{G2P}\)；且参与碰撞电子总数增加，未碰撞电子增多，故谷点电流增大
+\end{enumerate}
+
+\section{实验总结}
+
+\begin{itemize}
+    \item 本次实验以验证原子能级量子化、测量氩原子第一激发电位为目的，基于玻尔原子理论，利用双栅柱面型四极式充氩弗兰克-赫兹管开展实验
+    \item 实验中通过手动测量法调节灯丝电压\(V_F\)、控制栅电压\(V_{G1K}\)及减速电压\(V_{G2P}\)至合适值，逐点增大加速电压\(V_{G2K}\)，记录板极电流\(I_P\)，得到\(I_P-V_{G2K}\)特性曲线，曲线呈现周期性峰谷，印证电子与氩原子碰撞的能量量子化交换
+    \item 采用逐差法处理曲线峰谷数据，测得氩原子第一激发电位为11.44V左右，与标准值接近，误差源于仪器精度及数据读取偏差。
+\end{itemize}
+
+\clearpage
+
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第三部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始实验数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表1.jpg}
+    \caption{原始实验数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表2.jpg}
+    \caption{原始实验数据记录表2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表3.jpg}
+    \caption{原始实验数据记录表3}
+\end{figure}
+
+\end{document}

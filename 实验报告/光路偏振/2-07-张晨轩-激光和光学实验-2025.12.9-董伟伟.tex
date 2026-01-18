@@ -1,0 +1,553 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{激光和光学实验}
+\newcommand{\supervisor}{董伟伟}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{12}
+\newcommand{\dateDay}{09}
+\newcommand{\room}{西实201}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 分光计的调节与应用
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 了解与学习激光产生的基本原理以及传播和接收等基本特性
+    \item 观测激光传输、扩束等实验现象
+    \item 通过搭建马赫-曾德干涉仪掌握激光光路的基本调节方法
+    \item 通过检偏器学习激光偏振态的检验
+    \item 了解与学习空间光耦合进光纤的调整方法，并思考如何提高耦合效率
+    \item 掌握光纤数值孔径的测量方法
+\end{enumerate}
+
+\section{仪器用具}
+
+\begin{enumerate}
+    \item 光学平板（60cm*60cm）
+    \item 氦氖激光器一台（波长：632.8nm）
+    \item 增强铝反射镜四套
+    \item 无偏振分光棱镜两个
+    \item 透镜组一套（焦距分别为-30mm 和150mm，1:5 的透镜组）
+    \item 起偏器一个、检偏器一个
+    \item 光电池（功率计）一个
+    \item 半导体650nm 激光器一个
+    \item 三维加旋转调整架一套、五维调整架一套
+    \item 光纤支架一个、光纤红光笔一个
+    \item 单模、多模光纤各一条
+    \item 显示屏一个、直尺一把
+    \item 激光防护镜一套
+\end{enumerate}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item M-Z 干涉仪的原理
+    \begin{itemize}
+        \item 同一激光光源发出的相干光，被无偏振分光棱镜分为光强1:1 且偏振相同的两束光（信号光和参考光），经不同光程后重合，因相位差产生干涉条纹。
+        \item 光强公式：\(I(t)=I_{1}+I_{2}+2 \sqrt{I_{1}I_{2}}cos\Delta \phi\)，其中\(\Delta \phi=\phi_{1}(t)-\phi_{2}(t)\)为干涉臂的相位差。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./MZ示意图.png}
+        \caption{M-Z干涉仪示意图}
+    \end{figure}
+    \item 马吕斯定律的原理（起偏和检偏）
+    \begin{itemize}
+        \item 偏振片：基片应力使硫酸碘奎宁晶粒光轴定向排列，仅允许振动电矢量与光轴平行的光通过。
+        \item 马吕斯定律：透过检偏器的光强\(I=I_{0}cos^{2}\phi\)，其中\(I_{0}\)为透过起偏器的光强，\(\phi\)为两偏振器偏振轴夹角。
+        \item 极端情况：\(\phi=0^\circ\)时透射光强最大（\(I=I_{0}\)）；\(\phi=90^\circ\)时透射光强最小（\(I=0\)）。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./偏振光检测.png}
+        \caption{偏振光检测示意图}
+    \end{figure}
+    \item 光纤耦合相关原理
+    \begin{itemize}
+        \item 光纤结构：由纤芯（传输信号，折射率\(n_1\)）、包层（\(n_2 < n_1\)）和保护套组成，基于全反射实现光传输。
+        \item 光纤分类：
+              \begin{itemize}
+                  \item 按传输模式：单模光纤（仅传基模，纤芯直径<10μm，带宽高、衰减小）、多模光纤（传多模，纤芯直径≥50μm，成本低、易耦合）。
+                  \item 按材料成分：石英光纤（二氧化硅为原料，稳定性好、衰减小）、塑料光纤（聚合物为芯材，柔软、成本低，衰减大）。
+                  \item 按折射率分布：阶跃折射率光纤（界面折射率突变，模式色散大）、渐变折射率光纤（纤芯折射率渐变，减少模式色散）。
+              \end{itemize}
+        \item 导光原理：
+              \begin{itemize}
+                  \item 几何光学：满足全反射条件的光在纤芯-包层界面多次全反射传输，不满足条件的光部分泄露。
+                  \item 波动光学：遵从麦克斯韦方程，解为独立本征解（光的模式），单模光纤仅允许一个模式传输，多模光纤允许多个模式传输。
+              \end{itemize}
+        \item 数值孔径（NA）：表征光纤集光能力，\(NA=sin\theta\)（\(\theta\)为最大接收角），与折射率关系为\(NA=\sqrt{n_1^2 - n_2^2}\)；NA 越大，集光能力越强但信号畸变越大。
+        \item 耦合方式：
+              \begin{itemize}
+                  \item 直接耦合：结构简单、成本低，耦合效率低。
+                  \item 间接耦合（透镜耦合）：通过透镜系统变换光束，使光束与光纤匹配，提高耦合效率。
+              \end{itemize}
+        \item 耦合效率公式：\(\eta=\frac{P_{F}}{P_{S}} \times 100\%\)，其中\(P_F\)为光纤接收的有效光功率，\(P_S\)为光源辐射总功率。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./光纤结构.png}
+        \caption{光纤结构示意图}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./光纤原理.png}
+        \caption{光纤原理示意图}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./透镜耦合示意图.png}
+        \caption{透镜耦合示意图}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./数值孔径.png}
+        \caption{数值孔径示意图}
+    \end{figure}
+\end{enumerate}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 基本光路搭建与激光传输观察
+    \begin{itemize}
+        \item 规划光路，按孔线摆放器件，以激光器出口为参考确定各器件等高（镜面中心、光阑小孔与激光出口高度一致）。
+        \item 固定He-Ne激光器，安装光阑（便于遮挡激光），开启激光器。
+        \item 采用“远调远，近调近”法准直光路：固定两远距标定光阑，反复调节反射镜，使激光连续穿过两光阑最小孔。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./光路准直示意图.png}
+        \caption{光路准直示意图}
+    \end{figure}
+    \item M-Z干涉仪搭建与干涉条纹观察
+    \begin{itemize}
+        \item 扩束：按1:5扩束比，固定焦距15cm平凸透镜与3cm平凹透镜（间距约12cm，凹凸面对准平行光），确保扩束光斑过光阑。
+        \item 分束：在平凸透镜后放置分光棱镜，通过反射镜3与双光阑调节，使反射光沿孔线传输。
+        \item 合束：用反射镜4调节透射光路径，通过合束棱镜使两路光远近重合。
+        \item 观察干涉条纹：白屏上观测条纹，遮挡一路光验证条纹消失；记录条纹粗细、间隔与光斑重合度的关系（条纹间距近似满足\(d \approx \frac{\lambda}{a}\)，\(\lambda=632.8\,\text{nm}\)）。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./MZ完整光路.png}
+        \caption{M-Z干涉仪完整光路示意图}
+    \end{figure}
+    \item 激光偏振态检验（马吕斯定律验证）
+    \begin{itemize}
+        \item 按“激光器\(\rightarrow\)起偏器\(\rightarrow\)检偏器\(\rightarrow\)光电池”顺序安装器件，调节等高共轴，连接光电池与万用表。
+        \item 调节起偏器\(P_1\)使光强最大，旋转检偏器\(P_2\)至\(90^\circ\)，再微调\(P_1\)至消光（光电池读数最小），固定\(P_1\)。
+        \item 从\(P_2=0^\circ\)开始，每转\(15^\circ\)记录光电流\(I\)，填入数据表，以\(I-I_{\text{min}}\)为纵轴、\(\cos^2\theta\)为横轴作图验证定律。
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./激光偏振光路.png}
+        \caption{激光起偏、偏振光路示意图}
+    \end{figure}
+    \item 光纤耦合效率与数值孔径测量
+    \begin{itemize}
+        \item 耦合效率测量
+        \begin{itemize}
+            \item 安装显微物镜系统（五维调整架），调节使激光光斑过光阑小孔并居中于调整架。
+            \item 接入多模光纤，微调五维调整架（水平角、俯仰角等），使光功率计读数最大，记录光纤接收功率\(P_F\)。
+            \item 测量激光入射显微物镜前的总功率\(P_S\)，按\(\eta=\frac{P_F}{P_S} \times 100\%\)计算耦合效率，记录输出光斑。
+            \item 更换单模光纤，重复上述步骤，对比两种光纤的耦合效率与光斑模式（单模为中心强圆斑，多模为梅花状）。
+        \end{itemize}
+        \item 数值孔径（NA）测量
+        \begin{itemize}
+            \item 保持单模光纤耦合状态，将功率计固定于一维平移台，探头对准光斑中心，记录功率\(P_1\)与刻度\(R_1\)。
+            \item 沿直径移动功率计，当\(P_2=0.1P_1\)时记录刻度\(R_2\)，计算光斑半径\(R=|R_1-R_2|\)。
+            \item 测量光纤输出端与探头距离\(L\)，按\(i_n=\arctan\left(\frac{R}{L}\right)\)、\(NA=\sin i_n\)计算NA，多次测量取平均值。
+        \end{itemize}
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=9cm]{./耦合效率光路.png}
+        \caption{耦合效率光路示意图}
+    \end{figure}
+\end{enumerate}
+
+\section{数据处理及分析}
+
+\subsection{M-Z干涉仪}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./MZ光路.jpg}
+    \caption{搭建的M-Z干涉仪光路}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./干涉条纹.jpg}
+    \caption{观察到的干涉条纹}
+\end{figure}
+
+\subsection{检验马吕斯定律}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./偏振光路.jpg}
+    \caption{搭建的检验马吕斯定律光路}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \multicolumn{8}{|c|}{激光与起偏器平行：起偏器角度：\(\theta_0 = 42^\circ\)，\(I_{\text{max}} = 0.230mW\)} \\
+        \hline
+        \multicolumn{8}{|c|}{检偏器 \(I_{maxP2} = 0.230mW\)，\(\theta_{\text{max}\_P2} = 20^\circ\)；\(I_{min\_P2} = 0.005mW\)，\(\theta_{min\_P2} = 110^\circ\)；} \\
+        \hline
+        \(\Delta\theta_{P2}\) & \(0^\circ\) & \(15^\circ\) & \(30^\circ\) & \(45^\circ\) & \(60^\circ\) & \(75^\circ\) & \(90^\circ\) \\
+        \hline
+        \(I\) & \(0.230\) & \(0.217\) & \(0.177\) & \(0.130\) & \(0.078\) & \(0.030\) & \(0.005\) \\
+        \hline
+        \(\cos^2\theta\) & \(1\) & \(0.933\) & \(0.75\) & \(0.5\) & \(0.25\) & \(0.067\) & \(0\) \\
+        \hline
+        \(I - I_{\text{min}}\) & \(0.225\) & \(0.212\) & \(0.172\) & \(0.125\) & \(0.073\) & \(0.025\) & \(0\) \\
+        \hline
+    \end{tabular}
+    \caption{检验马吕斯定律数据测量表}
+\end{table}
+由数据表可以绘制下图：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./malus_law_fit.png}
+    \caption{马吕斯定律检验数据拟合图}
+\end{figure}
+由图可知，马吕斯定律\(I=I_0cos^2\theta\)在误差范围内被验证
+
+\subsection{光纤耦合效率和数值孔径测量}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./耦合光路.jpg}
+    \caption{搭建的光纤耦合效率和数值孔径测量光路}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./单模光纤.jpg}
+    \caption{单模光纤光斑}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./多模光纤.jpg}
+    \caption{多模光纤光斑}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        \multicolumn{7}{|c|}{多模光纤} \\
+        \hline
+        次数 & 1 & 2 & 3 & 4 & 5 & 平均 \\
+        \hline
+        \( P_S \) & 1.650 & 1.646 & 1.599 & 1.632 & 1.651 &  1.6356\\
+        \hline
+        \( P_F \) & 0.747 & 0.738 & 0.668 & 0.721 & 0.704 &  0.7156\\
+        \hline
+        \( \eta \)（\%） & 45.27 & 44.83 & 41.78 & 44.18 & 42.64 & 43.74 \\
+        \hline
+    \end{tabular}
+    \caption{光纤耦合效率测量数据表}
+\end{table}
+单模光纤的耦合效率因时间原因没有测量
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{数值孔径测量数据表}
+%     \begin{tabular}{|c|c|c|c|c|c|}
+%         \hline
+%         次数 & 1 & 2 & 3 & 4 & 5  \\
+%         \hline
+%         $R_1$ & 0.000  & -0.031  & 0.023  & 0.031  & -0.051 \\
+%         \hline
+%         $R_2$ & 9.300  & 9.299  & 9.304  & 9.308  & 9.302  \\
+%         \hline
+%         $|R_1 - R_2|$ & 9.300 & 9.330 & 9.281 & 9.277 & 9.353  \\
+%         \hline
+%         $L$ & 7.2  & 7.1  & 7.3  & 7.2  & 7.1  \\
+%         \hline
+%         $i_n$& & & & & \\
+%         \hline
+%         $\sin i_n$& & & & & \\
+%         \hline
+%     \end{tabular}
+% \end{table}
+
+\begin{table}[H]
+    \centering
+    
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        次数 & 1 & 2 & 3 & 4 & 5  \\
+        \hline
+        $R_1$ & 0.000  & -0.031  & 0.023  & 0.031  & -0.051 \\
+        \hline
+        $R_2$ & 9.300  & 9.299  & 9.304  & 9.308  & 9.302  \\
+        \hline
+        $|R_1 - R_2|$ & 9.300 & 9.330 & 9.281 & 9.277 & 9.353 \\
+        \hline
+        $L$ & 72.0  & 71.0  & 73.0  & 72.0  & 71.0  \\
+        \hline
+        $i_n$（\(^\circ\)） & 7.3 & 7.5 & 7.2 & 7.3 & 7.5 \\
+        \hline
+        $\sin i_n$& 0.127 & 0.130 & 0.126 & 0.127 & 0.130\\
+        \hline
+    \end{tabular}
+    \caption{数值孔径测量数据表}
+\end{table}
+
+对上表的\(sin i_n\)取平均值，可得\(NA\)测量值为0.128，与指导书中给出的\(NA=0.13\)误差为1.5\%
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 调研不同类型的干涉仪的原理及优缺点。\\答：
+    \begin{itemize}
+        \item 马赫-曾德干涉仪（M-Z干涉仪）
+        \begin{itemize}
+            \item \textbf{原理}：基于分振幅干涉，入射相干光经无偏振分光棱镜分为光强1:1、偏振相同的信号光与参考光，两束光经不同光程后通过合束棱镜重合，由相位差产生干涉条纹，可通过条纹变化检测物理量
+            \item \textbf{优点}：无移动部件，光路稳定性优于迈克尔逊干涉仪；结构简单、用途广泛；集成化后尺寸紧凑（如46μm×8μm×0.22μm）、插入损耗低（0.3dB）、调制带宽高（68GHz），适配1550nm通信波段
+            \item \textbf{缺点}：对光路对准精度要求高，需保证两路光精准重合；早期集成结构存在模式失配问题，需额外设计锥形结构优化；分束/合束棱镜的偏振依赖性可能降低条纹对比度
+        \end{itemize}
+        \item 迈克尔逊干涉仪
+        \begin{itemize}
+            \item \textbf{原理}：基于分振幅干涉，入射光经半透半反镜分为反射光（经固定反射镜）与透射光（经可动反射镜），两束光反射后重合干涉，通过移动可动反射镜改变光程差，观测条纹变化
+            \item \textbf{优点}：可实现较大光程差调节，常用于测量光波长、微小长度变化（如热膨胀系数）；理论成熟，应用场景经典
+            \item \textbf{缺点}：含可动反射镜，易受振动、温度变化影响，光路稳定性差；相同光通量下，干涉信号强度低于M-Z干涉仪；环境干扰（如气流）对测量结果影响显著
+        \end{itemize}
+        \item 双缝干涉仪
+        \begin{itemize}
+            \item \textbf{原理}：基于分波前干涉，入射光通过双缝后形成两束相干子波，在接收屏上因光程差不同产生明暗相间条纹
+            \item \textbf{优点}：结构极简，易于搭建；条纹规律清晰，适合直观演示光的干涉现象
+            \item \textbf{缺点}：光强利用率低（仅部分光通过双缝）；条纹对比度易受缝宽、缝间距影响；无法用于高精度物理量检测（如气体密度、温度）
+        \end{itemize}
+    \end{itemize}
+    \item 调研干涉仪在不同领域的应用。\\答：
+    \begin{itemize}
+        \item 光通信领域
+        \begin{itemize}
+            \item 基于光子晶体的M-Z干涉仪：作为高速光调制器，工作波长1550nm（通信核心波段），调制带宽68GHz，插入损耗0.3dB，用于高速光纤通信系统，实现光信号的高效编码与传输
+        \end{itemize}
+        \item 精密测量领域
+        \begin{itemize}
+            \item 精密长度与位移测量：M-Z干涉仪通过相位差检测微小长度变化；氦氖激光器配合双频干涉仪，非线性误差≤1nm，用于光刻机、精密机床的精度校准
+            \item 面型检测：干涉仪（如斐索干涉仪）用于光学元件（如反射镜、透镜）的面型平整度检测，天文望远镜主镜的金增强反射膜校准需依赖干涉仪实现高面型精度
+        \end{itemize}
+        \item 天文观测领域
+        \begin{itemize}
+            \item 大型天文望远镜：M-Z干涉仪用于检测望远镜主镜的面型误差，确保星光聚焦精度；干涉仪还可用于天体光谱的相干分析，辅助研究天体物理特性
+        \end{itemize}
+        \item 医疗与生物领域
+        \begin{itemize}
+            \item 激光治疗设备校准：氦氖激光治疗关节炎的设备，需通过M-Z干涉仪校准光路，确保激光能量精准聚焦于炎症部位，避免能量损耗或偏移
+            \item 生物组织检测：干涉仪（如光学相干断层扫描OCT）利用干涉信号生成生物组织的三维结构图像，用于眼科、皮肤科的疾病诊断
+        \end{itemize}
+        \item 工业检测领域
+        \begin{itemize}
+            \item 气体参数检测：M-Z干涉仪通过干涉条纹变化检测气体压力、温度、密度，用于化工生产中的气体成分与状态监测；还可用于检测管道泄漏，通过气体浓度变化引起的相位差识别泄漏点
+        \end{itemize}
+    \end{itemize}
+    \item 图1中是否可以形成圆形干涉条纹（环）？\\答：
+    \begin{itemize}
+        \item 可以形成圆形干涉条纹，需满足特定光路条件。
+        \item \textbf{形成条件}：
+        \begin{itemize}
+            \item 入射光需为球面波：通过将激光器输出的平面波经扩束透镜（如实验中的平凹+平凸透镜组）转换为球面波，使两束相干光（信号光、参考光）的波前呈球面形态
+            \item 两束球面波的光程差等位点呈同心圆分布：当两束球面波的波前曲率匹配（如两束光均为发散球面波，且球心连线与接收屏垂直）时，光程差相等的点在接收屏上形成同心圆，对应圆形干涉条纹
+            \item 光路对准精度：需确保信号光与参考光的光轴同轴，合束后无额外夹角，避免非圆形条纹的偏移或畸变
+        \end{itemize}
+    \end{itemize}
+    \item 光纤数值孔径的物理意义是什么？\\答：
+    \begin{itemize}
+        \item 表征光纤的“集光能力”：NA是光纤接收入射光的最大角度范围的量化指标，其定义为\(NA = \sin i_n\)（\(i_n\)为最大接收角）。NA越大，光纤允许的入射光角度范围越广，从空间中收集光信号的能力越强
+        \item 决定光纤与光源的耦合效率：NA与耦合效率正相关——NA越大，光源发出的光越容易满足“入射角≤\(i_n\)”的条件，从而通过全反射在纤芯内传输，减少光能量泄漏
+        \item 反映光纤的信号传输质量：NA与信号畸变程度负相关——NA越大，纤芯内传输的光模式数量越多（多模光纤），模式色散越显著，导致信号在传输过程中畸变加剧，限制传输带宽与距离；单模光纤NA小（仅传输基模），色散小，适合长距离、高速率通信
+        \item 关联光纤的结构参数：NA由纤芯折射率\(n_1\)与包层折射率\(n_2\)决定，公式为\(NA = \sqrt{n_1^2 - n_2^2}\)，是光纤的固有属性，与纤芯直径、长度等几何参数无关，可通过材料折射率设计调整NA大小
+    \end{itemize}
+    \item 结合实验分析影响光耦合效率的因素有哪些？\\答：
+    \begin{itemize}
+        \item 耦合方式选择
+        \begin{itemize}
+            \item 直接耦合：结构简单、成本低，但耦合效率极低——光信号直接入射光纤，大部分光因入射角超过\(i_n\)或偏离光轴而泄漏，实验中未采用该方式
+            \item 间接耦合（透镜耦合）：实验采用的显微物镜系统通过透镜将光聚焦后入射光纤，可显著提高效率，但需满足透镜匹配条件
+        \end{itemize}
+        \item 光束与光纤的匹配精度
+        \begin{itemize}
+            \item 光束腰半径与纤芯直径匹配：透镜聚焦后的光束腰半径必须小于光纤纤径，否则部分光无法进入纤芯；单模光纤纤芯直径<10μm，需额外修正透镜球差，避免光束腰半径过大导致耦合损耗
+            \item 光束发散角与NA匹配：聚焦后光束的发散角必须小于NA对应的最大接收角，否则光无法满足全反射条件，从包层泄漏
+        \end{itemize}
+        \item 光路对准精度
+        \begin{itemize}
+            \item 光轴同轴：入射光、透镜、光纤三者的光轴必须同轴，且聚焦后的光束腰斑需落在光纤端面上；若存在偏移，光会入射到包层或光纤外部，导致效率下降
+            \item 微调操作影响：实验中通过五维调整架微调光路，任何微小偏移都会显著降低耦合效率，需反复调节至功率计读数最大
+        \end{itemize}
+        \item 光能量损耗因素
+        \begin{itemize}
+            \item 反射与散射损耗：透镜表面若未镀增透膜或存在污渍，会反射/散射部分光；光纤端面若不清洁，会导致光反射或吸收，实验中需保持光学元件清洁并依赖增透膜减少损耗
+            \item 光纤类型差异：多模光纤纤芯直径大，对光束对准精度要求较低，耦合效率高于单模光纤；实验步骤中“对比单模与多模光纤耦合效率”可验证该因素，单模光纤因纤芯小、NA小，耦合效率更低
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\section{实验总结}
+本次实验围绕激光偏振特性与光纤光学特性展开，旨在验证马吕斯定律并掌握光纤耦合效率、数值孔径的测量方法。
+实验中，通过调节起偏器与检偏器夹角，测得\(I-I_{\text{min}}\)与\(\cos^2\theta\)呈良好线性关系，拟合结果验证了马吕斯定律的正确性。
+多模光纤耦合效率经 5 次测量，平均值为 43.74\%，反映了激光与光纤的能量耦合效果。数值孔径测量采用光斑法，通过计算最大接收角的正弦值，
+得到平均值 0.128，符合普通光纤的数值孔径范围。实验误差主要来源于仪器读数精度、光路对准偏差及环境干扰。
+耦合效率测量中功率计的微小波动、数值孔径计算时光斑直径测量误差，均对结果产生一定影响。通过多次测量取平均值，有效降低了偶然误差。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./实验数据1.jpg}
+    \caption{数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./实验数据2.jpg}
+    \caption{数据记录表2}
+\end{figure}
+
+\end{document}

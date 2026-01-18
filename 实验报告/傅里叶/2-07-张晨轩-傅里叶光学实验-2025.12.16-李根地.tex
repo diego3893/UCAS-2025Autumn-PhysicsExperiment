@@ -1,0 +1,523 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{傅里叶光学实验}
+\newcommand{\supervisor}{李根地}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{12}
+\newcommand{\dateDay}{16}
+\newcommand{\room}{西实201}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 薄透镜焦距的测定
+\end{center}
+
+\section{实验原理}
+见预习报告
+\section{实验内容}
+将点光源转化为平行光后，用多种方法测定薄透镜的焦距
+\section{实验结果}
+见实验数据记录表
+
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 阿贝成像与基本空间滤波
+\end{center}
+
+\section{实验原理}
+
+\subsection{阿贝成像原理}
+相干光照明下，成像分两步：  
+\begin{enumerate}
+    \item 物平面（光栅字）衍射：物的空间信息分解为不同频率的余弦光栅，经透镜变换后，在透镜后焦面（频谱面）形成衍射斑（0级：低频轮廓，\(\pm\)1级：高频条纹） 
+    \item 频谱面干涉：衍射斑作为次级相干光源，发射球面波，在像面干涉重建物像
+\end{enumerate}
+
+\subsection{空间滤波}
+在频谱面放置滤波器，选择性透过/阻挡特定频率成分：  
+\begin{itemize}
+    \item 低通滤波：仅让0级斑通过，滤除高频条纹，保留物的轮廓
+    \item 方向滤波：用狭缝仅让某一方向衍射斑通过（如水平狭缝通竖直方向高频），保留对应方向细节
+\end{itemize}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 光路搭建（自左向右）：激光器\(\rightarrow\)扩束镜\(\rightarrow\)准直镜\(\rightarrow\)光栅字\(\rightarrow\)变换透镜\(\rightarrow\)滤波器\(\rightarrow\)白屏
+    \item 等高共轴调节：调节激光器俯仰，使激光在近/远白屏同高度；依次安装扩束镜、准直镜、光栅字，确保光斑过元件中心
+    \item 频谱面定位：移动滤波器支架，直至观察到清晰的光栅字衍射斑（正交光栅呈点阵），固定滤波器位置
+    \item 滤波观察：
+          \begin{itemize}
+              \item 低通滤波：放小孔滤波器，仅通0级斑，记录像面“光”字轮廓（无条纹）
+              \item 方向滤波：放狭缝，水平放置通竖直条纹，竖直放置通水平条纹，\(45^\circ\)放置通\(45^\circ\)方向条纹。
+          \end{itemize}
+\end{enumerate}
+
+\section{实验结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./阿贝成像光路.jpg}
+    \caption{阿贝成像的光路}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./阿贝成像光像.jpg}
+    \caption{光栅字的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./频谱点.jpg}
+    \caption{光栅字的频谱点阵}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./点滤波.jpg}
+    \caption{小孔滤波后的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./横缝滤波.jpg}
+    \caption{水平狭缝滤波后的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./竖缝滤波.jpg}
+    \caption{竖直狭缝滤波后的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./斜缝滤波.jpg}
+    \caption{\(45^\circ\)倾斜狭缝滤波后的像}
+\end{figure}
+
+由实验可知，光栅字在被狭缝滤波器滤波时，水平放置通竖直条纹，竖直放置通水平条纹，\(45^\circ\)放置通\(45^\circ\)方向条纹
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第三部分\qquad 假彩色编码实验
+\end{center}
+
+\section{实验原理}
+
+\subsection{θ调制核心}
+物（天安门图案）分三区（天空、城楼、草地），预制不同取向的光栅（100线/mm）；
+白光照明时，不同取向的光栅衍射斑沿不同方向展开，且因色散呈彩色带状（不同波长衍射角不同）
+
+\subsection{选色滤波}
+在频谱面放置三色滤片（红、绿、蓝）  
+\begin{itemize}
+    \item 城楼对应的衍射斑通过红色滤片，使得像面城楼呈红色
+    \item 草地对应的衍射斑通过绿色滤片，使得像面草地呈绿色 
+    \item 天空对应的衍射斑通过蓝色滤片，使得像面天空呈蓝色
+\end{itemize}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 光路搭建（自左向右）：白光LED\(\rightarrow\)准直镜\(\rightarrow\)天安门光栅\(\rightarrow\)变换透镜（\(f=175\,\text{mm}\)）\(\rightarrow\)滤波器\(\rightarrow\)白屏
+    \item 准直调节：移动准直镜，使白光在近/远白屏光斑大小一致（忽略单色差），固定准直镜
+    \item 频谱面定位：在变换透镜后方移动滤波器支架，直至观察到彩色带状衍射斑（对应三区光栅取向），固定支架
+    \item 假彩色编码：
+          \begin{itemize}
+              \item 使用θ调制滤片：调节滤片方向，使红、绿、蓝滤片分别对准城楼、草地、天空的衍射斑，记录白屏成像
+              \item 自制滤波器：在硬纸片上标记衍射斑位置，挖去对应区域，放回频谱面，观察效果
+              \item 在自制滤波器的中心亮斑（0级条纹）处剪开，观察像的变化
+          \end{itemize}
+\end{enumerate}
+
+\section{实验结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./假彩色编码光路.jpg}
+    \caption{假彩色编码实验光路}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./白色天安门.jpg}
+    \caption{未编码时成的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./分区衍射.jpg}
+    \caption{天安门光栅的频谱面}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./彩色天安门.jpg}
+    \caption{假彩色编码后的像}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./自制滤波器.jpg}
+    \caption{用自制滤波器假彩色编码后的像}
+\end{figure}
+推测在红色透光位置刻孔时位置出现了偏差，所以效果不佳
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./透光天安门.jpg}
+    \caption{0级条纹透光后成的像}
+\end{figure}
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第四部分\qquad 衍射实验
+\end{center}
+
+\section{实验原理}
+夫琅和费衍射：光源和接收屏均在无限远，衍射光为平行光；衍射图样由“干涉相消/相长”决定：  
+\begin{itemize}
+    \item 单缝衍射：暗纹条件\(a\sin\theta=k\lambda\)（\(k=\pm1,\pm2,\dots\)），缝宽\(a\)越大，暗纹间距越小
+    \item 小孔衍射：呈同心圆环，孔径\(\phi\)越大，圆环越密 
+    \item 多缝/光栅衍射：主极大间距由光栅常数决定，主极大内有次级小
+\end{itemize}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 基于激光器光路，移除物孔、滤波器，在准直镜后方安装分划板（含单缝、单丝、小孔等结构）
+    \item 调节分划板等高，使激光正入射分划板，在远白屏（或透镜后焦面）观察衍射图样
+    \item 依次更换分划板结构，记录以下对比：
+          \begin{itemize}
+              \item 单缝（\(a=0.1,0.2,0.3\,\text{mm}\)）：观察暗纹间距随\(a\)的变化
+              \item 单丝与单缝：对比衍射图样（单丝因“互补性”与单缝相似）
+              \item 小孔（\(\phi=0.2,0.3,0.4\,\text{mm}\)）与小屏：对比同心圆环的明暗分布
+              \item 一维/二维光栅：对比“线状”与“点阵”衍射图样
+          \end{itemize}
+\end{enumerate}
+
+\section{实验结果}
+
+实验中用到的分划板中衍射位置的编号：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./分划板1.png}
+    \caption{分划板1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./分划板2.png}
+    \caption{分划板2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./F1.jpg}
+    \caption{F1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./F2.jpg}
+    \caption{F2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./F3.jpg}
+    \caption{F3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./S1.jpg}
+    \caption{S1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./S2.jpg}
+    \caption{S2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./S3.jpg}
+    \caption{S3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xk1.jpg}
+    \caption{XK1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xk2.jpg}
+    \caption{XK2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xk3.jpg}
+    \caption{XK3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xp1.jpg}
+    \caption{XP1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xp2.jpg}
+    \caption{XP2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xp3.jpg}
+    \caption{XP3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./gs1.jpg}
+    \caption{GS1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./gs2.jpg}
+    \caption{GS2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sk1.jpg}
+    \caption{SK1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sk2.jpg}
+    \caption{SK2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sk3.jpg}
+    \caption{SK3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./jk.jpg}
+    \caption{JK}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./单缝df1.jpg}
+    \caption{单缝DF1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sf1.jpg}
+    \caption{SF1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sf2.jpg}
+    \caption{SF2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./sf3.jpg}
+    \caption{SF3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./多缝df1.jpg}
+    \caption{多缝DF1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./多缝df2.jpg}
+    \caption{多缝DF2}
+\end{figure}
+
+对衍射规律总结见思考题
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第五部分\qquad 附录
+\end{center}
+
+\section{思考题}
+
+\begin{enumerate}
+    \item a)阿贝成像中，当“缝”与光栅方向夹角45度放置滤波时，会有何效果？ 
+    b)前面实验中，我们使用低通滤波（仅让0级斑通过）实现了光栅格子信息的消除；如何做个高通滤波的例子？应该如何实现和它的效果是什么？\\答：
+    \begin{enumerate}
+        \item 阿贝成像中“缝”与光栅方向夹角45度放置滤波的效果\\
+        实验中“光”字由空间频率12线/mm的正交光栅调制，其频谱面呈现中心0级斑（对应低频轮廓）与水平、竖直方向\(\pm\)1级、\(\pm\)2级斑（对应高频条纹）组成的点阵。当滤波狭缝与光栅方向呈45度放置时，仅允许频谱面中45度方向的衍射斑（含0级斑）通过，水平、竖直方向高频斑被阻挡。因此像面会呈现：保留“光”字基本轮廓；像中充满45度方向的条纹；原有的水平、竖直条纹消失。
+
+        \item 高通滤波的实现与效果
+        \begin{itemize}
+            \item 实现方法：自制中心挡光型高通滤波器——在硬纸片中心粘贴小黑纸（尺寸略大于0级斑），置于阿贝成像的频谱面处，确保挡住中心0级斑，允许周围\(\pm\)1级、\(\pm\)2级等高频衍射斑通过。\\
+            \item 滤波效果：低频成分（由0级斑携带，对应“光”字整体轮廓）被阻挡，高频成分（对应光栅条纹、“光”字边缘细节）通过；像面中“光”字轮廓模糊或消失，仅清晰呈现正交光栅的条纹细节；通过的高频斑级数越多，条纹对比度越高，细节越清晰。
+        \end{itemize}
+    \end{enumerate}
+    \item 假彩色编码实验中使用的天安门城楼光栅本身中的城楼的窗户和门洞都是透光的，但是为什么经过所提供的假着色滤波处理后所成的像中这些窗户和门洞是黑色的？有方法验证你的解释吗？\\答：
+    \begin{itemize}
+        \item 变黑原因：假彩色编码依赖“光栅衍射+选色滤波”机制——天安门图案的天空、城楼、草地预制了不同取向的100线/mm光栅，白光照明时，光栅衍射产生彩色衍射斑（不同取向对应不同衍射方向），通过频谱面选色滤片实现着色。而城楼的窗户、门洞未预制光栅，照明光穿过时无衍射行为，仅沿直线传播，在频谱面无对应彩色衍射斑；选色滤波时，这部分直线传播的光未被任何滤片选择，像面中无光线成像，故呈现黑色。\\
+        \item 验证方法：局部补光栅验证：在天安门光栅的窗户位置粘贴一小块与“城楼”取向相同的100线/mm光栅，重新进行假彩色编码，此时窗户应与城楼同步呈现红色（对应滤片颜色）；移除滤片验证——取下频谱面的选色滤片，像面窗户、门洞会呈现白色（直线传播的白光直接成像），其余区域因无滤波呈彩色模糊状，间接证明原黑色源于“无衍射斑通过滤片”。
+    \end{itemize}
+    \item 从夫琅和费衍射演示实验得到哪些规律？\\答：
+     \begin{enumerate}
+        \item 单缝/单丝衍射：单缝衍射为明暗相间的平行直条纹，暗纹满足$a\sin\theta=k\lambda$（$k=\pm1,\pm2,\dots$），缝宽$a$越大，暗纹间距越小；单丝与单缝为互补结构，衍射图样相似（巴比涅原理）。
+        \item 小孔/小屏衍射：小孔衍射呈同心圆环，孔径$\phi$越大，圆环越密集；小屏衍射与小孔互补，圆环明暗分布相反。
+        \item 单缝、双缝与多缝衍射：单缝衍射为连续条纹，无次级小；双缝衍射为单缝包络下的等间距条纹；多缝（光栅）衍射主极大尖锐，主极大间有次级小，主极大间距由光栅常数决定。
+        \item 一维/二维光栅衍射：一维光栅衍射为线状条纹（沿垂直于光栅刻线方向分布）；二维光栅衍射为点阵（沿两个刻线正交方向分布），与光栅空间频率对应。
+    \end{enumerate}
+\end{enumerate}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./实验数据1.jpg}
+    \caption{数据记录表}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,411 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{温度的测量}
+\newcommand{\supervisor}{靳硕学}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2026}
+\newcommand{\dateMonth}{01}
+\newcommand{\dateDay}{06}
+\newcommand{\room}{西实204}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 温度的测量
+\end{center}
+
+\section{实验目的}
+\begin{enumerate}
+    \item 用电位差计测量热电偶的温差电动势；
+    \item 掌握电桥使用方法，用平衡电桥测热敏电阻和铜电阻的温度特性曲线；
+    \item 设计非平衡电桥，实现热敏电阻的温度实时测量。
+\end{enumerate}
+
+\section{仪器用具}
+\begin{enumerate}
+    \item DHT-2 型热学实验仪（含热电偶、铜电阻、热敏电阻温度计，加热/降温模块）；
+    \item UJ36a 型携带式直流电位差计（测温差电动势）；
+    \item DHQJ-5 型教学用多功能电桥（单臂/双臂/非平衡模式，测电阻）；
+    \item 保温瓶（装冰水混合物，作热电偶冷端）；
+    \item 检流计、电压表、电源等辅助器材。
+\end{enumerate}
+
+\section{实验原理}
+\subsection{热电偶温差电动势测量}
+\begin{itemize}
+    \item 原理：两种不同金属组成的热电偶，两接点温差为 \(t-t_0\) 时产生温差电动势，近似线性关系：
+    \[
+    E_x \approx \alpha(t-t_0)
+    \]
+    其中：\(\alpha\) 为温差电系数（金属材料决定），\(t\) 为热端温度，\(t_0=0^\circ\text{C}\)（冷端冰水浴）。
+    \item 测量方法：补偿法，电位差计读数公式：
+    \[
+    E_x = \frac{R_Q}{R_N} E_N
+    \]
+    其中：\(E_N\) 为标准电池电动势，\(R_N\) 为标准电阻，\(R_Q\) 为待测电动势补偿电阻。
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./热电偶测温原理.png}
+    \caption{热电偶温差电动势测量电路图}
+\end{figure}
+
+\subsection{电阻温度特性测量（平衡电桥）}
+\begin{itemize}
+    \item 金属电阻（铜电阻）：温度不高时线性变化：
+    \[
+    R_x = R_{x0}(1+\alpha t)
+    \]
+    其中：\(R_{x0}=50\,\Omega\)（\(0^\circ\text{C}\) 时电阻），\(\alpha=4.289\times10^{-3}/^\circ\text{C}\)，\(\beta\) 忽略。
+    \item 热敏电阻（NTC）：指数变化关系：
+    \[
+    R_T = A e^{\frac{B}{T}} \implies \ln R_T = \ln A + \frac{B}{T}
+    \]
+    其中：\(A\text{、}B\) 为材料常数，\(T\) 为绝对温度，线性拟合后可得 \(A\text{、}B\)
+    \item 平衡电桥测电阻：
+    \[
+    R_x = \frac{R_2}{R_1} R_3
+    \]
+    其中：\(R_1\text{、}R_2\) 为比例臂电阻，\(R_3\) 为调节臂电阻。
+\end{itemize}
+
+\subsection{非平衡电桥实时测温}
+\begin{itemize}
+    \item 原理：电桥不平衡时输出电压 \(U_0\) 随 \(R_x\) 变化，线性化后：
+    \[
+    U_0 = \left(\frac{R_x}{R_2+R_x} - \frac{R_3}{R_1+R_3}\right) E
+    \]
+    代入 \(R_x = A e^{\frac{B}{T}}\)，泰勒展开忽略高次项，令 \(U_0''=0\)，得线性关系：
+    \[
+    U_0 = \lambda + m(t-t_1)
+    \]
+    其中：\(\lambda\) 为中间温度 \(t_1\) 对应的电压（取 \(-400\,\text{mV}\)），\(m\) 为灵敏度（取 \(-10\,\text{mV}/^\circ\text{C}\)）。
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./非平衡电桥测温原理图.png}
+    \caption{非平衡电桥电路图}
+    平衡电桥可以视作\(R_x=R_3,U_0=0V\)的特殊情况
+\end{figure}
+
+
+\section{实验内容}
+\subsection{热电偶温差电动势测量}
+\begin{enumerate}
+    \item 连接电路：热电偶冷端置于冰水浴，热端接入加热炉，电位差计接热电偶输出；
+    \item 测室温电动势，再升温至 \(30\sim50^\circ\text{C}\)，每隔 \(5^\circ\text{C}\) 稳定后记录 \(E_x\)；
+    \item 绘制 \(E_x-t\) 曲线，线性拟合求 \(\alpha\)。
+\end{enumerate}
+
+\subsection{平衡电桥测电阻温度特性}
+\begin{enumerate}
+    \item 电桥设为“单桥”模式，选量程倍率（\(\times1\) 档），工作电压 \(3\,\text{V}\)；
+    \item 加热炉升温 \(30\sim50^\circ\text{C}\)，每隔 \(5^\circ\text{C}\) 稳定后，调节 \(R_3\) 使检流计指零，记录 \(R_x\)；
+    \item 绘制铜电阻 \(R-t\) 曲线（线性拟合求 \(\alpha\)），热敏电阻 \(\ln R-1/T\) 曲线（求 \(A\text{、}B\)）。
+\end{enumerate}
+
+\subsection{非平衡电桥实时测温设计}
+\begin{enumerate}
+    \item 在4.2中用平衡电桥测量多组数据，作线性拟合，计算 \(A\text{、}B\)；
+    \item 按 \(\lambda=-400\,\text{mV}\)、\(m=-10\,\text{mV}/^\circ\text{C}\)，计算 \(E\text{、}R_2\text{、}R_1/R_3\) 并设置电桥；
+    \item 加热炉设 \(40^\circ\text{C}\)，微调 \(R_2\) 使 \(U_0\approx-400\,\text{mV}\)；
+    \item 升温 \(40\sim50^\circ\text{C}\)，每隔 \(5^\circ\text{C}\) 记录 \(U_0\)，验证线性关系。
+\end{enumerate}
+
+\section{数据处理及分析}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        温度\( t \)（\(^\circ C\)） & 电动势\( E_x \)（mV） \\
+        \hline
+        30.2 & 1.064 \\
+        \hline
+        35.6 & 1.22 \\
+        \hline
+        40.0 & 1.35 \\
+        \hline
+        45.3 & 1.52 \\
+        \hline
+        50.3 & 1.71 \\
+        \hline
+    \end{tabular}
+    \caption{电位差计测热电偶温差电动势数据}
+    室温：\(t=30.2^\circ C\)，电动势：\(E_x=1.064mV\)，冷端温度：\(t_0=0^\circ C\)
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./thermocouple_linear_fit.png}
+    \caption{热电偶\(E_x-t\)线性拟合}
+\end{figure}
+由图可知：\(E_x\approx 0.0319(t-t_0),t_0=0^\circ C\)，即\(\alpha=0.0319\)
+
+% 2. 平衡电桥测铜电阻温度特性数据表格
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        温度\( t \)（\(^\circ C\)） & 电阻\( R_x \)（\(\Omega\)） \\
+        \hline
+        30.2 & 56.4 \\
+        \hline
+        35.8 & 57.7 \\
+        \hline
+        39.9 & 58.8 \\
+        \hline
+        45.2 & 59.7 \\
+        \hline
+        50.0 & 60.7 \\
+        \hline
+    \end{tabular}
+    \caption{平衡电桥测铜电阻温度特性数据}
+    室温：\(t=30.2^\circ C\)，电阻：\(R_x=56.4\Omega\)
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./copper_resistor_linear_fit.png}
+    \caption{铜电阻\(R_x-t\)线性拟合}
+\end{figure}
+由图可知，\(R_x=49.9677(1+0.004325t)\)，即\(R_{x0}=49.9677\Omega,\alpha=0.004325^\circ C^{-1}\)，
+与标准值\(R_{x0}=50\Omega,\alpha=0.004289^\circ C^{-1}\)的误差为0.06\%和0.84\%
+
+
+% 3. 平衡电桥测热敏电阻温度特性数据表格
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        温度\( t \)（\(^\circ C\)） & 电阻\( R_T \)（\(\Omega\)） \\
+        \hline
+        30.2 & 2285.0 \\
+        \hline
+        35.5 & 1813.0 \\
+        \hline
+        40.0 & 1481.0 \\
+        \hline
+        45.4 & 1191.0 \\
+        \hline
+        50.1 & 992.0 \\
+        \hline
+    \end{tabular}
+    \caption{平衡电桥测热敏电阻温度特性数据}
+    室温：\(t=30.2^\circ C\)，电阻：\(R_T=2285.0\Omega\)
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./thermistor_fit_final.png}
+    \caption{热敏电阻\(lnR_T-\frac{1}{T}\)线性拟合}
+\end{figure}
+由图可知，\(B=4123.76K,lnA=-5.8613,A=0.00285\Omega\)
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        设定温度 \( t \)（\(^\circ C\)） & 测试电压 \( U_0 \)（mV） & 测试温度（\(^\circ C\)） \\
+        \hline
+        39.9 & -400 & 40.0 \\
+        \hline
+        42.9 & -428 & 42.8 \\
+        \hline
+        45.6 & -455 & 45.5 \\
+        \hline
+        47.4 & -472 & 47.2 \\
+        \hline
+        50.3 & -498 & 49.8 \\
+        \hline
+    \end{tabular}
+    \caption{非平衡电桥热敏电阻温度计测试数据}
+\end{table}
+计算公式如下：
+\begin{align}
+    U_0 &= \left( \frac{R_x}{R_2 + R_x} - \frac{R_3}{R_1 + R_3} \right) E \\
+    U_0 &= \lambda + m(t - t_1), \quad \lambda=-400\,\text{mV},\,m=-0.01\,\text{V/}^\circ\text{C},\,t_1=40^\circ\text{C} \\
+    R_T &= A e^{\frac{B}{T}} \\
+    \ln R_T &= \ln A + \frac{B}{T} \\
+    E &= \left( \frac{4BT_1^2}{4T_1^2 - B^2} \right) m , \quad T_1=273+40=313\,\text{K} \\
+    R_2 &= \frac{B - 2T_1}{B + 2T_1} R_{xT1} , \quad R_{xT1}=1481.0\,\Omega \\
+    \frac{R_1}{R_3} &= \frac{2BE}{(B + 2T_1)E - 2B\lambda} - 1,R_3=1000\Omega
+\end{align}
+计算可得理论值：
+\(A=0.002846\Omega,B=4123.8K,E=0.9733V,R_2=1090.62\Omega,\frac{R_1}{R_3}=0.01307\)；
+在实际测量时，在\(t_1=40^\circ C,U_0=-400mV\)时实际参数为\(R_2=1090.6\Omega,R_1=12.1\Omega,R_3=1000\Omega\)。
+\\设计出的温度计在五个测试温度下误差均小于1\%
+
+\section{思考题}
+\begin{enumerate}
+    \item 为什么在低温实验中常用四线式伏安法测温度，而工业仪表中常用非平衡电桥测温度？\\答：
+    \begin{itemize}
+        \item 低温环境下，温度传感器（如金属电阻、热敏电阻）的阻值通常较小（可能仅几欧至几十欧），而传感器与测量仪器间的引线电阻（通常几欧）占比会显著增加，若用普通两线式测量，引线电阻会直接计入待测电阻，导致巨大误差。
+四线式伏安法通过 “电流回路” 与 “电压回路” 分离：两根引线通恒定电流（避免引线电阻分压影响电流稳定性），另外两根引线专门测量传感器两端的电压（不流过电流，消除引线电阻的电压降误差），能精准提取传感器本身的电阻值，适配低温下小电阻测量的高精度需求
+        \item 工业场景需实时、动态监测温度（如生产线、设备温控），而非平衡电桥无需像平衡电桥那样每次调节电阻使检流计指零，仅通过输出电压 \(U_0\)的变化直接反映温度变化，响应速度快；且其结构简单、成本低、易于集成到自动化系统，能持续输出温度信号，满足工业 “实时性、稳定性” 的核心需求
+    \end{itemize}
+    \item 工业仪表中使用的三线式非平衡电桥测温度是怎么消除引线电阻的？\\答：
+    三线式非平衡电桥通过引线电阻的对称补偿消除误差，核心原理是将引线电阻归入电桥的比例臂，避免其影响测量结果：
+    \begin{itemize}
+        \item 传感器（如铂电阻）的三根引线中，两根分别连接到非平衡电桥的相邻比例臂，第三根连接到电桥的电源端或公共端
+        \item 工业现场传感器与仪表间的引线电阻 r 通常相等，两根引线的电阻 r 会分别叠加到比例臂上，
+        使实际比例臂变为 \(R_1+r\) 和 \(R_2+r\)。由于非平衡电桥的输出电压 \(U_0\)依赖 \(R_1,R_2\)的比例，
+        在\(R_1,R_2\)远大于r时，引线电阻 r 对比例的影响可忽略；
+        即使 r 不可忽略，两根引线的 r 对称叠加，也会相互抵消其对 \(U_0\)​ 与温度线性关系的干扰，从而消除引线电阻误差
+    \end{itemize}
+\end{enumerate}
+
+\section{实验总结}
+
+
+本次实验围绕热电偶、铜电阻及热敏电阻的温度特性展开，成功达成三大核心目标。
+通过补偿法与电位差计，测得热电偶温差电系数 \(α=0.0319 mV/^\circ C\)，验证了温差电动势与温度的线性关系；
+利用平衡电桥精准获取铜电阻参数（\(R_{x0}=49.9677 \Omega,\alpha=0.004325 ^\circ C^{-1}\)），误差均小于 1\%，
+同时求得热敏电阻材料常数 \(A=0.00285 \Omega,B=4123.76 K\)，明确其指数温度特性。基于上述参数设计的非平衡电桥，
+按预设中间电压 \(\lambda=-400 mV\)、灵敏度 \(m=-10 mV/^\circ C\) 调试后，实现了 \(40\sim50^\circ C \)区间的实时测温，
+误差小于 1\%。实验中熟练运用补偿法、电桥技术等核心方法，深化了对温度传感原理的理解
+
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据表格}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据1.jpg}
+    \caption{原始数据表格1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据2.jpg}
+    \caption{原始数据表格2}
+\end{figure}
+
+\end{document}

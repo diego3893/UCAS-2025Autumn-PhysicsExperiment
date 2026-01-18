@@ -1,0 +1,387 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{虚拟仪器}
+\newcommand{\supervisor}{石澔玙}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{12}
+\newcommand{\dateDay}{30}
+\newcommand{\room}{西实206}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 虚拟仪器
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 了解虚拟仪器的概念
+    \item 了解图形化编程语言 LabVIEW，学习简单的 LabVIEW 编程
+    \item 完成伏安法测电阻的虚拟仪器设计
+\end{enumerate}
+
+\section{实验仪器}
+
+计算机（含操作系统），LabVIEW 2014，NI ELVIS II+，导线若干，元件盒一个（包括100\(\Omega\)
+标准电阻1个，待测电阻1 k \(\Omega\)一个、100\(\Omega\)两个，稳压二极管一个）
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./elvis板照片.jpg}
+    \caption{NI ELVIS II+照片}
+\end{figure}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 硬件原理：NI ELVIS II+ 是集成 12 款常用仪器的综合实验平台，通过 USB 接口与计算机稳定连接，可实现测量、采集与显示的一体化操作。
+    其核心硬件配置包括 16 路模拟输入（AI）、4 路模拟输出（AO）及 40 路数字 I/O（DIO）通道，其中模拟采集分辨率达 16 位，
+    单通道采样率最高 100MS/s，能精准捕获微弱信号变化。平台内置示波器、函数发生器、数字万用表、二线阻抗分析仪等核心仪器，
+    函数发生器输出频率最高 5MHz，可提供多种波形激励，满足不同实验场景的信号需求，同时支持多触发方式与灵活的电源供应，为实验提供稳定可靠的硬件支撑
+    \item 软件原理：LabVIEW 2014 以数据流编程为核心，其程序（VI）由前面板、程序框图和图标 / 连线板构成闭环。前面板作为人机交互界面，
+    包含数值控件、布尔控件、波形图表等输入输出组件，用于参数设置与结果展示；程序框图则通过图形化节点（函数、结构）与彩色连线构建逻辑，
+    连线不仅传递数据，还定义执行顺序，只有当节点所有输入端口接收数据后，才会执行运算并输出结果
+    \item 伏安特性测量原理：实验基于欧姆定律（\(R=\frac{U}{I}\)），采用伏安法实现电阻测量。通过 NI ELVIS II+ 的模拟输出通道为电路提供渐变电压激励，
+    模拟输入通道同步采集总电压与标准电阻两端电压；利用标准电阻值（\(R_{\text{标}}\)）和其两端电压（\(U_{\text{标}}\)）计算电路电流（\(I=\frac{U_{\text{标}}}{R_{\text{标}}}\)），
+    再结合总电压与\(U_{\text{标}}\)的差值得到待测电阻电压（\(U_{\text{待}}= U_{\text{总}} - U_{\text{标}}\)），最终通过 \(R_{\text{待}}=\frac{U_{\text{待}}}{I}\)算出待测电阻值。为减小系统误差，
+    采用多次采样策略，通过线性拟合或求平均值优化结果
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./原理.png}
+    \caption{用虚拟仪器测量伏安特性原理图}
+\end{figure}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 熟悉 LabVIEW 2014 开发环境：操作前面板、程序框图及各类选板，掌握基础快捷键
+    \item 温度测量程序设计：创建 “模拟温度测量（电压 - 温度换算）”程序，通过电压输入控件模拟传感器信号，编写电压 - 温度换算公式（如基于线性关系的转换算法）；
+    添加摄氏 / 华氏温度切换控件，通过布尔逻辑实现单位转换
+    \item 电压输出与采集程序编写：在程序框图中调用 DAQmx 创建虚拟通道函数，
+    分别配置模拟输出通道（设定电压输出范围与波形类型）和模拟输入通道（选择对应物理通道与采样参数）。
+    通过 DAQmx 定时函数设置采样率与采样模式，添加 DAQmx 开始、读取、清除任务节点，实现电压输出与采集的同步联动
+    \item 伏安法测电阻程序设计：采用顺序结构划分实验流程，包含参数初始化、电压渐变输出、数据采集、计算显示四个环节。
+    利用 While 循环与移位寄存器实现电压从 0V 到设定最大值的逐步递增，每次递增后同步采集总电压与标准电阻电压，
+    按伏安法原理计算电流与待测电阻值。在前面板设计数据数组显示控件与伏安特性曲线图表，实时呈现测量数据与变化趋势；
+    拓展部分需调整程序参数，适配稳压二极管的非线性特性测量
+\end{enumerate}
+
+实验中各个部分的前面板、程序框图见下图
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./温度测量前面板.JPG}
+    \caption{温度测量前面板}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./温度测量程序框图.JPG}
+    \caption{温度测量程序框图}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./电压输出和采集前面板.JPG}
+    \caption{电压输出和采集前面板}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./电压输出和采集程序框图.JPG}
+    \caption{电压输出和采集程序框图}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./电路.jpg}
+    \caption{伏安特性所用的电路（测\(50\Omega\)）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./伏安特性前面板.JPG}
+    \caption{伏安特性前面板（测\(1000\Omega\)）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./伏安特性程序框图.JPG}
+    \caption{伏安特性程序框图}
+\end{figure}
+
+\section{数据及数据处理}
+
+\begin{table}[H]
+  \centering
+  \caption{伏安特性测量数据（\(1000\Omega\)）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{序号} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\
+    \hline
+    \textbf{电压 (V)} & -0.000966263 & 0.452533 & 0.907 & 1.36114 & 1.81497 & 2.26879 & 2.72359 \\
+    \hline
+    \textbf{电流 (A)} & -0.00000263 & 0.000461175 & 0.000905656 & 0.00136302 & 0.00181394 & 0.00226487 & 0.00271257 \\
+    \hline
+    \textbf{序号} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+    \hline
+    \textbf{电压 (V)} & 3.17709 & 3.63157 & 4.0854 & 4.53956 & 4.99372 & 5.44756 & 5.90205 \\
+    \hline
+    \textbf{电流 (A)} & 0.00317315 & 0.00362408 & 0.00407822 & 0.00453236 & 0.00498973 & 0.00543743 & 0.00588513 \\
+    \hline
+    \textbf{序号} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} \\
+    \hline
+    \textbf{电压 (V)} & 6.35621 & 6.81006 & 7.26392 & 7.71842 & 8.1726 & 8.62615 & 8.89802 \\
+    \hline
+    \textbf{电流 (A)} & 0.0063425 & 0.00679664 & 0.00725079 & 0.00770171 & 0.00815585 & 0.00861322 & 0.00888055 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./1000.png}
+    \caption{\(1000\Omega\)电阻U-I拟合图}
+\end{figure}
+有图可知，测量值约为\(1002.2\Omega\)，误差为0.22\%
+
+\begin{table}[H]
+  \centering
+  \caption{伏安特性测量数据（\(50\Omega\)）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{参数/序号} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\
+    \hline
+    \textbf{电压 (V)} & -0.00128835 & 0.0161044 & 0.0325308 & 0.0486352 & 0.066028 & 0.0827765 & 0.0995251 \\
+    \hline
+    \textbf{电流 (A)} & -0.00000263 & 0.00032912 & 0.000657649 & 0.000989399 & 0.00131149 & 0.00164968 & 0.00197499 \\
+    \hline
+    \textbf{参数/序号} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+    \hline
+    \textbf{电压 (V)} & 0.115629 & 0.1327 & 0.14816 & 0.164909 & 0.181335 & 0.198406 & 0.213866 \\
+    \hline
+    \textbf{电流 (A)} & 0.00230674 & 0.00263849 & 0.00297346 & 0.00330199 & 0.00363374 & 0.00396227 & 0.00429724 \\
+    \hline
+    \textbf{参数/序号} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} \\
+    \hline
+    \textbf{电压 (V)} & 0.231903 & 0.247364 & 0.263468 & 0.281505 & 0.297287 & 0.314358 & 0.330462 \\
+    \hline
+    \textbf{电流 (A)} & 0.00461933 & 0.00495752 & 0.00528927 & 0.00561458 & 0.00594633 & 0.00627486 & 0.00660661 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./50.png}
+    \caption{\(50\Omega\)电阻U-I拟合图}
+\end{figure}
+有图可知，测量值约为\(50.1\Omega\)，误差为0.2\%
+
+\begin{table}[H]
+  \centering
+  \caption{伏安特性测量数据（二极管正向通电）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{参数/序号} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\
+    \hline
+    \textbf{电压 (V)} & -0.001933 & 0.0988809 & 0.19905 & 0.297609 & 0.397456 & 0.484098 & 0.54304 \\
+    \hline
+    \textbf{电流 (A)} & 7.03E-06 & 3.81E-06 & -2.63E-06 & 1.35E-05 & 1.67E-05 & 0.000155192 & 0.000554581 \\
+    \hline
+    \textbf{参数/序号} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+    \hline
+    \textbf{电压 (V)} & 0.579758 & 0.603593 & 0.620341 & 0.633869 & 0.644498 & 0.653839 & 0.660925 \\
+    \hline
+    \textbf{电流 (A)} & 0.00118265 & 0.00193312 & 0.00275766 & 0.00360797 & 0.00450015 & 0.00539878 & 0.0063135 \\
+    \hline
+    \textbf{参数/序号} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} \\
+    \hline
+    \textbf{电压 (V)} & 0.667889 & 0.674131 & 0.678963 & 0.68315 & 0.687982 & 0.68766 & 0.686693 \\
+    \hline
+    \textbf{电流 (A)} & 0.0072347 & 0.008166 & 0.009103 & 0.0100433 & 0.0109387 & 0.0108195 & 0.0107551 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./diode_forward_iu_curve.png}
+    \caption{二极管正向通电的伏安特性曲线}
+\end{figure}
+该曲线基本符合二极管正向通电的伏安特性曲线
+
+\begin{table}[H]
+  \centering
+  \caption{伏安特性测量数据（二极管反向通电）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{参数/序号} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\
+    \hline
+    \textbf{电压 (V)} & -0.001933 & 0.098559 & 0.198406 & 0.298575 & 0.398422 & 0.498592 & 0.599405 \\
+    \hline
+    \textbf{电流 (A)} & 7.03E-06 & 3.81E-06 & 3.81E-06 & 3.81E-06 & 3.81E-06 & 7.03E-06 & 3.81E-06 \\
+    \hline
+    \textbf{参数/序号} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} &  &  &  \\
+    \hline
+    \textbf{电压 (V)} & 0.698608 & 0.798456 & 0.898625 & 0.998472 &  &  &  \\
+    \hline
+    \textbf{电流 (A)} & 5.90E-07 & 3.81E-06 & 3.81E-06 & 3.81E-06 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./diode_reverse_iu_curve.png}
+    \caption{二极管反向通电的伏安特性曲线}
+\end{figure}
+该曲线不规则，可知：二极管反向通电时未被击穿，该曲线源自于电压、电流本身的震荡
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 虚拟仪器系统与传统仪器有什么区别？请简要说明。\\答：
+    \begin{itemize}
+        \item 核心构成不同：传统仪器是独立硬件设备，功能固定（如示波器、万用表）；虚拟仪器以计算机为核心，由 “通用硬件（采集卡 / 采集器）+ 定制软件（如 LabVIEW）” 组成，软件决定仪器功能
+        \item 功能灵活性不同：传统仪器功能单一，无法改装；虚拟仪器可通过修改软件实现多仪器功能（如同一硬件既做示波器又做函数发生器），支持自定义测量逻辑
+        \item 数据处理与共享不同：传统仪器数据显示单一、处理能力弱，难以共享；虚拟仪器依托计算机，数据处理（如拟合、分析）能力强，支持数据存储、网络共享和远程操作
+        \item 扩展性不同：传统仪器扩展功能需更换硬件；虚拟仪器可通过增加模块、升级软件灵活扩展测量通道或功能
+    \end{itemize}
+    \item 本实验内容 3 中的电压输出和采集哪个先执行？\\答：电压输出先执行，采集后执行。
+\end{enumerate}
+
+\section{实验总结}
+
+本次实验围绕虚拟仪器的操作与电路元件伏安特性测量展开，核心目的是掌握虚拟仪器 “硬件 + 软件” 的工作模式，验证线性与非线性元件的导电规律。实验中，通过虚拟仪器的电压输出与数据采集功能，分别测量了 1000Ω、50Ω 定值电阻及二极管的伏安数据，绘制了 I-U 特性曲线并进行分析。
+实验结果表明，定值电阻的 I-U 曲线为过原点的直线，电压与电流呈严格正比关系，符合欧姆定律，拟合电阻值与标称值误差极小；二极管则表现出明显非线性，正向电压超过 0.6V 后电流急剧上升，反向偏置时仅存在微安级漏电流，体现了单向导电性。虚拟仪器的灵活优势显著，通过软件即可切换测量功能，数据采集精度高、处理便捷，大幅提升了实验效率。
+本次实验巩固了电路元件特性的理论知识，熟练掌握了虚拟仪器的数据采集与绘图方法。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\end{document}

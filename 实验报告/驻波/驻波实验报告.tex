@@ -1,0 +1,580 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{弦上驻波及介质中声速测量}
+\newcommand{\supervisor}{王佳怡}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{11}
+\newcommand{\dateDay}{11}
+\newcommand{\room}{西实205}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 弦上驻波
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 观察在两端固定的弦线上形成的驻波现象，了解弦线达到共振和形成稳定驻波的条件
+    \item 测定弦线上横波的传播速度
+    \item 用实验的方法确定弦线作受迫振动时共振频率与半波长个数 n、弦线有效长度、张力及弦密度之间的关系
+    \item 用对数作图和最小乘法对共振频率与张力关系的实验结果作线性拟合，处理数据，并给出结论
+\end{enumerate}
+
+\section{仪器用具}
+
+本实验装置由弦音计、信号发生器和双踪示波器三部分组成
+\begin{enumerate}
+    \item 弦音计装置由吉他弦、固定吉他弦的支架和基座、琴码、砝码支架、驱动线圈和探测线圈以及砝码等组成，示意图见图 1。弦线所受张力的示意图见图 2。
+        驱动线圈和探测线圈是本装置的重要部分，其中驱动线圈通过信号发生器提供的一定频率
+        的功率信号产生交变磁力，使金属弦线振动；探测线圈将弦线的振动转换成电信号，由示波器
+        进行观察。本仪器只能使用具有磁性的弦
+    \item 实验室使用的仪器为低频功率信号发生器，其输出信号的频率从 20Hz 到 10KHz。本
+        仪器用来为驱动线圈提供上述频率范围中具有一定功率的正弦信号
+    \item 本实验用双踪示波器观察信号源的波形并显示由探测线圈接收到的弦线振动的波形，
+        以便可以及时观察弦线的振动现象
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./弦音计.png}
+    \caption{弦音计实验总装置图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./张力示意图.png}
+    \caption{弦线所受张力的示意图}
+\end{figure}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 驻波的基本形成规律：驻波由两列频率相同、振幅相同、振动方向一致、传播方向相反的相干波叠加而成。设两列反向波的方程分别为：\(y_{1}=A \cos \left(\omega t-k x+\varphi_{1}\right)\)，\(y_{2}=A \cos \left(\omega t+k x+\varphi_{2}\right)\)
+    两波叠加后得到：\(y_{1}+y_{2}=2 A cos \left(k x+\frac{\varphi_{2}-\varphi_{1}}{2}\right) cos \left(\omega t+\frac{\varphi_{1}+\varphi_{2}}{2}\right)\)形成频率为\(\omega\)、振幅随位置变化的驻波
+    \\振幅最大（2A）的点为波腹，满足\(k x+\frac{\varphi_{2}-\varphi_{1}}{2}=\pm n \pi\)；振幅为 0 的点为波节，满足\(k x+\frac{\varphi_{2}-\varphi_{1}}{2}=\left(n+\frac{1}{2}\right) \pi\)；相邻波腹或相邻波节的间距均为\(\frac{\lambda}{2}\)
+    \item 弦上驻波的特殊特性
+    \begin{itemize}
+        \item 半波损失：弦线固定端振幅恒为 0，入射波传播至固定端时，会产生反射波；反射波与入射波振幅相等、振动方向相反，相位差为\(\pi\)，对应 “半波长” 的相位突变，即 “半波损失”
+        \item 波速与共振频率：弦线横波的传播速度满足\(v=\sqrt{\frac{T}{\mu}}\)（T为弦线张力，\(\mu\)为弦线线密度，\(\mu=\frac{m}{L}\)，m为弦线质量，L为弦线长度）；当弦长L为半波长的整数倍时，弦线发生共振，共振频率为\(f_{n}=n \frac{v}{2 L}\)（n为半波长个数，\(f_1\)为基频）
+        \item 波速测定方法：1.将张力T与线密度\(\mu\)代入\(v=\sqrt{\frac{T}{\mu}}\)直接计算；2.先测共振频率f与弦长L，结合\(v=\lambda f\)间接计算
+    \end{itemize}
+\end{enumerate}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 在弦线上生成稳定驻波，根据驻波频率计算横波传播速度；验证弦线共振频率f与半波长个数n、弦线有效长度、张力T及弦密度\(\mu\)的关系（即\(f=\frac{1}{\lambda} \sqrt{\frac{T}{\mu}}\)）
+    \item 仪器与弦线准备：熟悉弦音计、信号发生器、示波器的操作；用琴码、张力杠杆、砝码配合绷紧弦线，保持张力杠杆水平，通过力矩平衡估算张力
+    \item 驻波生成：启动信号发生器，利用激振器使弦线振动；缓慢调节信号发生器频率，直至弦线上出现稳定驻波
+    \item 参数测量：用示波器与探测线圈配合，测量驻波频率并计算波速；改变频率，确定共振频率与半波长个数的关系
+    \item 变量控制与观测：改变弦线长度、张力、线密度等参数，观测驻波变化并记录数据，验证公式\(f=\frac{1}{\lambda} \sqrt{\frac{T}{\mu}}\)
+    \item 数据处理：自制表格记录实验数据，采用作图法与最小二乘法拟合数据，验证共振频率与各变量的关系
+\end{enumerate}
+
+\section{数据记录、处理与分析}
+
+\subsection{数据记录表}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    弦号 & 质量（g） & 长度（mm） & 直径（mm） & 线密度（kg/m） \\
+    \hline
+    4 & 0.188 & 91.0 & 0.639 & $2.1 \times 10^{-3}$ \\
+    \hline
+  \end{tabular}
+  \caption{线密度测试}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    位置 & 1 & 2 & 3 & 4 & 5 \\
+    \hline
+    力臂1（mm） & 11.9 & 11.9 & 11.9 & 11.9 & 11.9 \\
+    \hline
+    力臂2（mm） & 11.4 & 32.1 & 51.4 & 70.8 & 90.3 \\
+    \hline
+    砝码质量（g） & 507.27 & 507.27 & 507.27 & 507.27 & 507.27 \\
+    \hline
+    张力（N） & 4.76 & 13.41 & 21.47 & 29.58 & 37.72\\
+    \hline
+  \end{tabular}
+  \caption{张力与砝码位置的关系}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    砝码位置 & $f_1$ (Hz) & $f_2$ (Hz) & $f_3$ (Hz) & \(\bar{f_1}\)(Hz) & 波速 ($v = \lambda f$) & 张力($T$) & 波速 $v = \sqrt{T/\mu}$ & 误差\\
+    \hline
+    2 & 50.2 & 100.6 & 151.7 & 50.42 & 50.42 & 13.41 & 79.91 &58.49\%\\
+    \hline
+    3 & 62.6 & 126.0 & 188.9 & 62.92 & 62.92 & 21.47 & 101.11&60.70\%\\
+    \hline
+    4 & 70.7 & 141.3 & 211.5 & 70.58 & 70.58 & 29.58 & 118.68&68.15\%\\
+    \hline
+  \end{tabular}
+  \caption{波速的测试}
+  弦码在150mm与650mm处，误差由\(\frac{|v_1-v_2|}{v_1}\)计算，其中\(v_1=\lambda f,v_2=\sqrt{\frac{T}{\mu}}\)
+\end{table}
+
+推测误差来源于测量力臂时选取支点不准确，导致拉力不能很好的符合经验公式\(T=\frac{n}{2}mg\)，
+若使用经验公式\(T=\frac{n}{2}mg\)，可得出下表：
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    砝码位置 & $f_1$ (Hz) & $f_2$ (Hz) & $f_3$ (Hz) & \(\bar{f_1}\)(Hz) & 波速 ($v = \lambda f$) & 张力($T$) & 波速 $v = \sqrt{T/\mu}$ & 误差\\
+    \hline
+    2 & 50.2 & 100.6 & 151.7 & 50.42 & 50.42 & 4.76 & 47.61 &5.57\%\\
+    \hline
+    3 & 62.6 & 126.0 & 188.9 & 62.92 & 62.92 & 7.14 & 58.31&7.33\%\\
+    \hline
+    4 & 70.7 & 141.3 & 211.5 & 70.58 & 70.58 & 9.52 & 67.33&4.60\%\\
+    \hline
+  \end{tabular}
+  \caption{波速的测试（拉力T由经验公式算出）}
+  弦码在150mm与650mm处，误差由\(\frac{|v_1-v_2|}{v_1}\)计算，其中\(v_1=\lambda f,v_2=\sqrt{\frac{T}{\mu}}\)
+\end{table}
+可见若拉力由经验公式计算得出，可以使得\(v_{\text{测量}}\)和\(v_{\text{计算}}\)的误差较小
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    $L$ (mm) & 640 & 480 & 320 & 240 & 160 \\
+    \hline
+    $f_1$ & 37.8 & 52.5 & 85.8 & 107.9 & 160.3 \\
+    \hline
+  \end{tabular}
+  \caption{频率和有效长度的关系}
+  砝码在第二格
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    位置 & 1 & 2 & 3 & 4 & 5 \\
+    \hline
+    $T$ & 4.76 & 13.41 & 21.47 & 29.58 & 37.72 \\
+    \hline
+    $f_1$ & 45.0 & 60.2 & 74.9 & 88.4 & 106.6 \\
+    \hline
+  \end{tabular}
+  \caption{频率和张力的关系}
+  琴码在200mm与600mm处
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    弦号 & 5 & 4 & 7 & 2 & 6 \\
+    \hline
+    直径（mm） & 0.81 & 0.639 & 1.040 & 0.57 & 1.05 \\
+    \hline
+    $\mu$（kg/m） & $3.2 \times 10^{-3}$ & $2.1 \times 10^{-3}$ & $5.5 \times 10^{-3}$ & $3.5 \times 10^{-3}$ & $5.5 \times 10^{-3}$ \\
+    \hline
+    $f_1$ & 50.8 & 60.2 & 39.8 & 53.44 & 40.7 \\
+    \hline
+  \end{tabular}
+  \caption{频率和线密度的关系}
+  琴码在200mm与600mm处，砝码在第二格
+\end{table}
+
+\subsection{实物图}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./示波器驻波.jpg}
+    \caption{形成显著驻波时的示波器波形图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./波节.jpg}
+    \caption{波节实物图}
+\end{figure}
+
+\subsection{数据处理与分析}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./频率-波长拟合.png}
+    \caption{\(lnf-ln\lambda\)拟合图}
+\end{figure}
+由表5，\(f_1\)为基频，故所对应的L为\(\frac{\lambda}{2}\)，即\(\lambda = 2L\)\\
+因为砝码在第二格，取T=13.41N，线密度\(\mu =2.1\times10^{-3}kg/m\)，可得截距\(b = \frac{1}{2}(lnT-ln\mu)=4.38\)\\
+若取\(T=\frac{n}{2}mg=4.76N(n=2)\)，则\(b = \frac{1}{2}(lnT-ln\mu)=3.86\)\\
+均与拟合图线截距较为符合，可以验证\(logf=-log\lambda+\frac{1}{2}(logT-log\mu)\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./频率-拉力 测量值.png}
+    \caption{\(lnf-lnT\)拟合图（T由力臂计算得出）}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./频率-拉力 经验公式.png}
+    \caption{\(lnf-lnT\)拟合图（T由经验公式计算得出）}
+\end{figure}
+
+已知\(\mu =2.1\times10^{-3}kg/m,\lambda = 800mm\)，计算截距\(b=-ln\lambda-\frac{1}{2}ln\mu=3.31\)，
+则由经验公式计算出的T（图7）可以更好地验证\(logf=\frac{1}{2}logT+(-\frac{1}{2}log\mu-log\lambda)\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./频率-线密度.png}
+    \caption{\(lnf-ln\mu\)拟合图}
+\end{figure}
+
+已知\(\lambda = 800mm,T=13.41N\)，计算截距\(b=-ln\lambda+\frac{1}{2}lnT=1.52\)；
+若由经验公式取\(T=4.76N\)，则截距\(b=-ln\lambda+\frac{1}{2}lnT=1.00\)。
+斜率k=-0.43，误差为14\% 稍大，近似可以验证\(logf=-\frac{1}{2}log\mu+(\frac{1}{2}logT-log\lambda)\)
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 调节振动源上的振动频率和振幅大小后对弦线振动会产生什么影响？\\答：
+    \begin{enumerate}
+        \item 频率影响：当振动源频率等于弦线的共振频率时，弦线会形成稳定驻波，振幅最大；频率偏离共振频率时，驻波不稳定甚至消失，振动幅度显著减小
+        \item 振幅影响：振动源振幅决定弦线振动的最大位移上限，振幅越大，弦线振动的最大幅度越大，但不改变共振频率；振幅过大可能导致弦线振动出现非线性失真，影响驻波稳定性
+    \end{enumerate}
+    \item 如何来确定弦线上的波节点位置？\\答：
+    波节处弦线振动幅度最小（近似为 0），通过肉眼观察弦线振动，振幅最微弱的点即为波节，两端固定点必然是波节
+    \item 在弦线上出现驻波的条件是什么？在实验中为什么要把弦线的振动调到驻波现在最稳定、最显著的状态？\\答：
+    \begin{enumerate}
+        \item 出现条件：两列传播方向相反的波需满足频率相同、振幅相同、振动方向一致，且具有固定相位差；弦线两端固定，弦长为半波长的整数倍
+        \item 调至稳定显著的原因：只有驻波最稳定时，波腹、波节位置清晰，共振频率、波长等参数的测量误差最小；若驻波不显著，参数难以准确识别，会导致实验数据偏差过大
+    \end{enumerate}
+    \item 在弹奏弦线乐器时，发出声音的音调与弦线的长度、粗细、松紧程度有什么关系？为什么？\\答：
+    \begin{enumerate}
+        \item 长度：长度越长，音调越低。原因是共振频率公式为 \(f_n = \frac{n}{2L}\sqrt{\frac{T}{\mu}}\)，弦长 L 增大时，共振频率降低，而音调由频率决定
+        \item 粗细：弦线越粗，音调越低。原因是粗弦的线密度 \(\mu\) 更大，根据公式，\(\mu\) 增大导致共振频率减小
+        \item 松紧程度：弦线越紧，音调越高。原因是弦线绷紧时张力 T 增大，公式中 T 与共振频率正相关，张力越大，频率越高
+    \end{enumerate}
+    \item 若样品弦线与装置上的弦线直径略有差别，请判断是否需要修正，如何进行？\\答：
+    需要修正。可以使用螺旋测微器测量装置上的紧绷状态下的弦线的直径，根据比例推算
+    若弦线样本的直径与其相等的话，长度会是多少
+    \item 对于某一共振频率，增大或减少频率的调节过程中，振幅最大的频率位置往往不同，如何解释这一现象？\\答：
+    \begin{enumerate}
+        \item 实验系统存在非线性特性，弦线振动的回复力并非完全线性，导致 “共振频率” 存在微小范围而非单一固定值
+        \item 频率调节方向不同时，系统的能量损耗和干涉叠加状态存在差异，如增大频率时的能量积累与减小频率时的能量衰减过程不同
+    \end{enumerate}
+\end{enumerate}
+
+\section{实验总结}
+
+本实验通过弦音计、信号发生器和示波器等仪器，成功实现了弦上稳定驻波的生成与观测，完成了各项实验目的。
+实验中，通过控制弦线长度、张力、线密度等变量，验证了弦线共振频率与各物理量的关系，即 \(f=\frac{1}{\lambda} \sqrt{\frac{T}{\mu}}\)。
+数据处理采用对数作图与最小二乘法拟合，结果显示：\(\ln f-\ln \lambda\) 拟合截距与理论计算值基本吻合；\(\ln f-\ln T\) 拟合斜率接近理论值 0.5；
+\(\ln f-\ln \mu\) 拟合斜率约为 - 0.43，近似符合理论值 - 0.5，误差主要源于力臂测量精度与系统非线性特性。
+波速测量中，采用经验公式 \(T=\frac{n}{2}mg\) 计算张力时，实验值与理论值误差仅 4.60\%-7.33\%，显著优于力矩平衡估算方法。
+实验表明，弦线共振频率与半波长成反比、与张力平方根成正比、与线密度平方根成反比，与理论公式一致。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 介质中声速测量
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 利用驻波法测定超声波的波长
+    \item 利用相位法测定超声波的波长
+    \item 计算超声波在空气中和水中的传播速率
+\end{enumerate}
+
+\section{仪器用具}
+
+SW-2 型声速测量仪、信号发生器、示波器、水槽
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 驻波法：发射换能器发出的超声波与接收换能器的反射波干涉，形成驻波；当两换能器间距为半波长的整数倍时，接收端声压最大（对应示波器电压最大）；记录相邻两次电压最大时的标尺刻度差，即为半波长\(\frac{\lambda}{2}\)；结合\(v=\lambda f\)（f为已知频率），可计算声速
+    \item 相位法：将发射波与接收波输入示波器（X-Y 模式），两者频率相同、相位不同；当接收点与发射点距离变化 1 个波长时，相位差为\(2\pi\)；当相位差变化\(\pi\)时，距离变化为\(\frac{\lambda}{2}\)；结合\(v=\lambda f\)计算声速；可通过观察李萨如图形判断相位差
+    \item 空气中声速的理论值公式为：\(v=v_{0} \sqrt{\frac{T}{T_{0}}}=v_{0} \sqrt{1+\frac{t}{273.15}}\)其中\(v_0=331.45m/s\)，\(T=t+273.15K\)，t为实验时的摄氏温度
+\end{enumerate}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 测量空气中的声速：
+    \begin{enumerate}
+        \item 驻波法：
+        \begin{enumerate}
+            \item 开启信号发生器，调节输出波的频率为f = 40kHz
+            \item 持续转动手柄，使得两探头相互远离，记录下示波器中接收探头对应通道每次振幅最大值对应的刻度\(L_i\)
+            \item 记录 10 组数据后，使用逐差法计算波长\(\lambda\)，并利用公式\(v=\lambda f\)，计算波速v并与理论值比较，分析误差
+        \end{enumerate}
+        \item 相位法：
+        \begin{enumerate}
+            \item 调节示波器的模式为X-Y模式
+            \item 持续转动手柄，使得两探头相互远离，记录下示波器中李萨茹图形每次为直线（即两束波相位差为\(\pi\)或\(2\pi\)）时对应的刻度\(L_i\)
+            \item 记录 10 组数据后，使用逐差法计算波长
+            \item 计算波速v并与理论值比较，分析误差
+        \end{enumerate}
+    \end{enumerate}
+    \item 测量水中的声速：
+    \begin{enumerate}
+        \item 换上水中使用的探头，组装装置，对齐发射探头和接收探头，并给水槽中注水直到完全没过两探头
+        \item 使用驻波法或相位法测量10组数据，使用逐差法计算波长并计算波速v
+    \end{enumerate}
+\end{enumerate}
+
+\section{数据记录、处理与分析}
+
+\subsection{数据记录表}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    \multicolumn{5}{|c|}{$f = 40$ kHz，室温 $t = 23.7$ $^\circ$C，$v_{\text{理论值}} = 345.53 m/s$} \\
+    \hline
+    \multirow{2}{*}{$i$} & \multicolumn{2}{|c|}{驻波法} & \multicolumn{2}{|c|}{位相法} \\
+    \cline{2-5}
+    & $L_i$（mm） & $\lambda_i$（mm） & $L_i$（mm） & $\lambda_i$（mm） \\
+    \hline
+    1 & 22.922 & 8.7624 & 37.750 & 8.6520 \\
+    \hline
+    2 & 27.320 & 8.7472 & 42.151 & 8.6288 \\
+    \hline
+    3 & 30.802 & 9.1392 & 46.112 & 8.8156 \\
+    \hline
+    4 & 36.020 & 9.1884 & 50.600 & 8.6876 \\
+    \hline
+    5 & 40.299 & 8.8220 & 55.018 & 8.7052 \\
+    \hline
+    6 & 44.828 & / & 59.380 & / \\
+    \hline
+    7 & 49.188 & / & 63.723 & / \\
+    \hline
+    8 & 53.650 & / & 68.151 & / \\
+    \hline
+    9 & 57.991 & / & 72.319 & / \\
+    \hline
+    10 & 62.354 & / & 76.781 & / \\
+    \hline
+    实验结果 & \multicolumn{2}{|c|}{$v = 357.2736m/s$} & \multicolumn{2}{|c|}{$v = 347.9136m/s$} \\
+    \hline
+  \end{tabular}
+  \caption{空气中超声波波速的测试}
+  可得驻波法误差为3.40\%，相位法误差为0.69\%
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \multicolumn{3}{|c|}{方法：位相法，$f = 1.7MHz$ ，室温 $t = 23.7$ $^\circ$C} \\
+    \hline
+    $i$ & 刻度值 $L_i$（mm） & $\lambda_i$ \\
+    \hline
+    1 & 34.976 & 0.7488 \\
+    \hline
+    2 & 35.261 & 0.8728 \\
+    \hline
+    3 & 36.102 & 0.8976 \\
+    \hline
+    4 & 36.919 & 0.926 \\
+    \hline
+    5 & 37.852 & 0.8678 \\
+    \hline
+    6 & 38.720 & / \\
+    \hline
+    7 & 39.625 & / \\
+    \hline
+    8 & 40.590 & / \\
+    \hline
+    9 & 41.549 & / \\
+    \hline
+    10 & 42.191 & / \\
+    \hline
+    测量结果：$v\text{（实验值）} = 1466.42m/s$ &  &  \\
+    \hline
+  \end{tabular}
+  \caption{水中超声波波速的测试}
+  该表格中每个\(L_i\)之间相位差为\(2\pi\)
+\end{table}
+
+\subsection{实物图}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./位相法.jpg}
+    \caption{相位法测量声速的李萨如图形}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./驻波法.jpg}
+    \caption{驻波法测量声速的示波器波形图}
+\end{figure}
+
+\section{实验总结}
+
+本实验采用驻波法和相位法两种方案，分别完成了空气中和水中超声波传播速度的测量，达成了实验预设目标。
+实验以信号发生器输出固定频率信号，通过记录示波器波形极值或李萨如图形变化，结合逐差法计算波长，最终依据 \(v=\lambda f\) 求得声速。
+数据结果显示，空气中声速测量中，相位法的实验值为 347.91 m/s，与 23.7℃时的理论值 345.53 m/s 相比，误差仅 0.69\%；驻波法实验值为 357.27 m/s，误差 3.40\%，表明相位法在空气中声速测量中具有更高的精度。
+水中声速实验值为 1466.42 m/s，与常温下淡水声速理论值（约 1490 m/s）接近，误差源于水槽环境控制、探头对齐精度及波长测量偏差。
+实验验证了驻波干涉与相位差变化的物理规律，明确了两种测量方法的适用场景：相位法受环境干扰更小，测量精度更高；驻波法操作直观，易于观察。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第三部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表1.jpg}
+    \caption{原始数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表2.jpg}
+    \caption{原始数据记录表2}
+\end{figure}
+
+\end{document}

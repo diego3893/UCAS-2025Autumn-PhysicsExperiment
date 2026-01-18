@@ -1,0 +1,396 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{粘滞系数与密立根油滴实验}
+\newcommand{\supervisor}{穆建超}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{10}
+\newcommand{\dateDay}{14}
+\newcommand{\room}{西实208}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[4em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 密立根油滴实验
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 通过学习密立根油滴实验的巧妙设计，体会一种微观量的宏观测量方法。
+    \item 验证电荷的不连续性以及测量基本电荷电量。
+    \item 通过对实验仪器的调整、油滴的选择、耐心地跟踪和测量以及数据的处理等，培养学生严肃认真和一丝不苟的科学实验方法和态度。
+    \item 了解 CCD 光学成像系统的工作原理。
+\end{enumerate}
+
+\section{实验原理}
+
+实验通过测量油滴所带电量推导基本电荷，核心基于 “受力平衡” 与 “斯托克斯定律”，分静态（平衡）测量法和动态（非平衡）测量法两类。
+
+\begin{enumerate}
+    \item 静态（平衡）测量法
+    \begin{enumerate}
+        \item 调节两极板间电压U，使油滴所受重力mg与静电力qE平衡，即：\(mg = qE = q\frac{U}{d}\)其中，m为油滴质量，q为油滴带电量，d为极板间距，E为极板间电场强度。
+        \item 油滴质量m的推导：
+        \begin{itemize}
+            \item 极板不加电压时，油滴匀速下降，空气阻力（斯托克斯定律）与重力平衡：\(f_r = 6\pi r \eta v_f = mg\)其中，\(\eta\)为空气粘滞系数，r为油滴半径（油滴近似球状），\(v_f\)为油滴匀速下降速度。
+            \item 油滴质量与半径的关系（球体体积公式）：\(m = \frac{4}{3}\pi r^3 \rho\)其中，\(\rho\)为油的密度。
+            \item 联立上述两式，得油滴半径：\(r = \sqrt{\frac{9\eta v_f}{2\rho g}}\)。
+        \end{itemize}
+        \item 空气粘滞系数修正：
+        \begin{itemize}
+            \item 对于半径小到\(10^{-6}\,\text{m}\)的油滴，需修正空气粘滞系数：\(\eta' = \frac{\eta}{1 + \frac{b}{pr}}\)
+            \item 此时斯托克斯定律修正为：\(f_r = \frac{6\pi r \eta v_f}{1 + \frac{b}{pr}}\)
+            \item 其中，\(b = 6.17 \times 10^{-6}\,\text{m·cmHg}\)为修正常数，p为大气压强（单位：cmHg）。
+        \end{itemize}
+        \item 油滴匀速下降速度\(v_f\)：设油滴匀速下降距离为l，时间为\(t_f\)，则：\(v_f = \frac{l}{t_f}\)。
+        \item 最终电荷公式：联立上述所有公式，代入\(v_f = \frac{l}{t_f}\)及修正项，得油滴带电量：\(q = \frac{18\pi}{\sqrt{2\rho g}} \left[ \frac{\eta l}{t_f \left(1 + \frac{b}{pr}\right)} \right]^{3/2} \frac{d}{U}\)
+            \\其中，\(r = \sqrt{\frac{9\eta l}{2\rho g t_f}}\)（用于初步计算修正项中的r）。
+    \end{enumerate}
+    
+    \item 动态（非平衡）测量法
+    \begin{enumerate}
+        \item 极板加电压U，油滴加速上升至匀速\(v_r\)，此时空气阻力、重力与静电力平衡：\(6\pi r \eta v_r = q\frac{U}{d} - mg\)
+        \item 去掉电压后，油滴匀速下降（速度\(v_f\)），空气阻力与重力平衡：\(6\pi r \eta v_f = mg\)。
+        \item 设油滴匀速上升距离为l，时间为\(t_r\)，则：\(v_r = \frac{l}{t_r}\)。
+        \item 联立上述公式，代入\(v_f = \frac{l}{t_f}\)、\(v_r = \frac{l}{t_r}\)及油滴质量公式、粘滞系数修正项，
+            \\得：\(q = \frac{18\pi}{\sqrt{2\rho g}} \left[ \frac{\eta l}{1 + \frac{b}{pr}} \right]^{3/2} \frac{d}{U} \left( \frac{1}{t_r} + \frac{1}{t_f} \right) \left( \frac{1}{t_f} \right)^{1/2}\)
+    \end{enumerate}
+\end{enumerate}
+
+\section{实验步骤}
+
+实验以DH0605 型密立根油滴仪（含主机、CCD 成像系统、油滴盒、监视器）为核心，分四阶段进行。
+\begin{enumerate}
+    \item 仪器调整
+    \begin{itemize}
+        \item 调节仪器面板上 3 只水平调节螺钉，使水准泡指示水平，确保极板平行、电场方向与重力方向一致。
+        \item 向喷雾器内吸入少量钟表油（避免过多堵塞油孔），喷雾时竖直拿持（气囊向下、油嘴朝上）。
+        \item 电源线接 220V 交流，视频输出接口用专用视频线与监视器输入接口相连。
+    \end{itemize}
+    \item 使用平衡法进行测量
+    \begin{enumerate}
+        \item 进入实验界面，切换至 “工作 - 平衡” 状态，向喷雾室喷油，选合适油滴并调平衡电压使其平衡在起始格线。
+        \item 切换 “0V”，油滴下落；到达 “0” 标记格线时按 “开始” 计时，到达距离标记格线时按 “结束”，记录电压与时间。
+        \item 按 “提升” 键将油滴提回起始格线上方，切回 “平衡” 使油滴静止。
+        \item 重复步骤 (b)-(c)，记录 5 组数据，按 “确认” 键，系统显示平均平衡电压、平均下落时间和油滴电荷量。
+        \item 重复上述操作，测量5个油滴的电荷量。
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=15cm]{./device.jpg}
+    \caption{密立根油滴实验设备图}
+\end{figure}
+
+\section{数据记录、处理与分析}
+
+\subsection{密立根油滴实验数据}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    & \multicolumn{2}{c|}{1} & \multicolumn{2}{c|}{2} & \multicolumn{2}{c|}{3} & \multicolumn{2}{c|}{4} & \multicolumn{2}{c|}{5} \\
+    \hline
+    & V(V) & T(s) & V(V) & T(s) & V(V) & T(s) & V(V) & T(s) & V(V) & T(s) \\
+    \hline
+    1 &120  &16.70  &132  &6.92  &025  &16.35  &088  &14.11  &087  &14.92  \\
+    \hline
+    2 &120  &16.39  &132  &6.98  &026  &16.31  &088  &14.30  &085  &15.01  \\
+    \hline
+    3 &120  &16.06  &132  &6.72  &024  &16.03  &088  &13.87  &087  &14.68  \\
+    \hline
+    4 &120  &16.61  &131  &6.41  &024  &15.97  &088  &14.16  &087  &14.50  \\
+    \hline
+    5 &120  &16.20  &133  &6.80  &026  &15.87  &088  &14.21  &087  &14.94  \\
+    \hline
+    平均值 &120  &16.39  &132  &06.76  &025  &16.10  &088  &14.13  &086  &14.81  \\
+    \hline
+    油滴电量q &\multicolumn{2}{c|}{\(1.1316\times 10^{-18}C\)}  &\multicolumn{2}{c|}{\(4.0601\times 10^{-18}C\)}  &\multicolumn{2}{c|}{\(5.5856\times 10^{-18}C\)}  &\multicolumn{2}{c|}{\(1.9448\times 10^{-18}C\)}  &\multicolumn{2}{c|}{\(1.8495\times 10^{-18}C\)} \\
+    \hline
+    q/e取整N &\multicolumn{2}{c|}{7}  &\multicolumn{2}{c|}{25}  &\multicolumn{2}{c|}{35}  &\multicolumn{2}{c|}{12}  &\multicolumn{2}{c|}{12}  \\
+    \hline
+    q/N求得e &\multicolumn{2}{c|}{\(1.6166\times 10^{-19}C\)}  &\multicolumn{2}{c|}{\(1.6240\times 10^{-19}C\)}  &\multicolumn{2}{c|}{\(1.5959\times 10^{-19}C\)}  &\multicolumn{2}{c|}{\(1.6207\times 10^{-19}C\)}  &\multicolumn{2}{c|}{\(1.5413\times 10^{-19}C\)}  \\
+    \hline
+    \end{tabular}
+
+    \[
+    \bar{e} = \frac{1}{5}(e_1 + e_2 + e_3 + e_4 + e_5),\ e_{\text{理}} = 1.602 \times 10^{-19}\ \text{C}
+    \]
+\end{table}
+
+\subsection{数据分析}
+\[
+    \text{相对不确定度}\ E = \frac{|\bar{e} - e_{\text{理}}|}{e_{\text{理}}} \times 100\%
+\]
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        & 1& 2& 3& 4& 5\\
+        \hline
+        测出的e&  \(1.6166\times 10^{-19}C\)&  \(1.6240\times 10^{-19}C\)&  \(1.5959\times 10^{-19}C\)&  \(1.6207\times 10^{-19}C\)&  \(1.5413\times 10^{-19}C\)\\
+        \hline
+        E&  0.9114\%&  1.3733\%&  0.3808\%&  1.1673\%&  3.7890\%\\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 对实验结果造成影响的主要因素有哪些？\\
+        答：1.若极板不水平，电场方向与重力方向不平行，油滴会漂移，无法准确判断平衡状态；2.油滴挥发会改变其质量，若未在每次测量前重新调整平衡电压，会导致 q 计算偏差；
+        3.若 CCD 调焦不当，油滴像模糊，无法准确跟踪其运动轨迹，导致计时或电压读取误差；4.太大的油滴带电多、运动速度快，太小的油滴受布朗运动影响大，均难以准确测量。
+    \item 若平行极板不水平，对测量有何影响？\\
+        答：油滴出现漂移，导致即使调节电压 U，也无法让 mg 与 qE 完全抵消，测得的 “平衡电压” 并非真实平衡状态的电压；并非漂移会使油滴运动轨迹偏离竖直方向，无法准确计时。
+    \item 如何选择合适的油滴进行测量？\\
+        答：平衡电压：优先选择平衡电压在 150V-400V 范围内的油滴。
+        下落时间：当下落距离为 2mm 时，选择下落时间在 20S 左右的油滴。
+    \item 实验上怎样做才能保证油滴做匀速运动？\\
+        答：在静态测量法中，先调整平衡电压 U，使油滴稳定在某一格线上，观察 3-5 秒无漂移，确保 mg 与 qE 完全抵消；
+        然后切换 “0V” 后，油滴先加速下落，待其下降一段距离（如到达 “0” 标记格线）后，已因空气阻力作用进入匀速阶段，此时按 “开始” 键计时。
+    \item 对油滴进行跟踪测量时，有时油滴逐渐变得模糊，为什么？\\
+        答：在实验过程中钟表油会持续挥发，导致体积逐渐变小，反光面积减小，CCD 相机接收的光信号变弱，最终油滴像变得模糊。
+\end{enumerate}
+
+\section{实验总结}
+
+    本次密立根油滴实验成功验证了电荷的量子化特性，通过测量 5 个油滴的平衡电压与下落时间，计算出油滴电量后推导基本电荷e。
+    实验测得的e平均值与理论值\(1.602\times10^{-19}C\)较为接近，相对不确定度大多在合理范围，其中第 5 组误差稍大，推测与油滴挥发、计时精度有关。
+    实验采用 “宏观量测微观量” 的方法，通过对油滴选择、平衡电压调整、匀速阶段计时等环节的严格把控，有效降低了误差。
+
+\clearpage
+
+\begin{center}
+    \Large \bf 第二部分\qquad 粘滞系数实验
+\end{center}
+
+\setcounter{section}{0}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 掌握落球法测定液体粘度的实验原理和操作方法，理解液体粘滞性的物理意义。
+    \item 测定液体（如蓖麻油）在不同温度下的粘度，研究温度对液体粘度的影响规律，验证温度升高液体粘度迅速减小的特性。
+    \item 学会使用 WT-CNZ 粘滞系数测量仪、电子秒表等实验仪器，掌握小球直径测量、温度控制、时间测量及数据处理的基本技能。
+\end{enumerate}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 静止液体中下落的小球受重力、浮力和粘滞阻力作用。当小球速度较小时，粘滞阻力遵循斯托克斯公式\(F=3 \pi \eta v d\)（d为小球直径，v为小球速度）；
+    下落一段距离后三力平衡，小球匀速下落，此时满足\(\frac{1}{6} \pi d^{3}\left(\rho-\rho_{0}\right) g=3 \pi \eta v_{0} d\)（\(\rho\)为小球密度，\(\rho_0\)为液体密度，\(v_0\)为平衡速度，g为重力加速度），
+    可导出粘度基本公式\(\eta=\frac{\left(\rho-\rho_{0}\right) g d^{2}}{18 v_{0}}\)
+    \item 因小球在玻璃管（直径D）中下落，液体非无限广阔，需加修正系数\((1+2.4d/D)\)，
+    修正后公式为\(\eta=\frac{\left(\rho-\rho_{0}\right) g d^{2}}{18 v_{0}(1+2.4 d / D)}\)
+    \item 雷诺数\(Re=v_{0} d \rho_{0} / \eta\)是表征液体运动状态的无量纲参数，\(Re<0.1\)时无需额外修正，\(0.1<Re<1\)时需考虑1级修正，修正后粘度\(\eta_{1}=\eta-\frac{3}{16} v_{0} d \rho_{0}\)
+\end{enumerate}
+
+\section{实验步骤}
+
+\begin{enumerate}
+    \item 设定实验温度，按启动键开始加热；仪器 PID 参数已优化且不可调节，初始阶段温度可能出现 “过冲”，
+    达到设定温度后需再等待 6-10 分钟，期间用磁力棒在玻璃管外吸住管内磁铁方块上下移动，搅拌液体以加速热平衡，确保液体温度与显示温度一致
+    \item 用镊子将干净小球从漏斗盖中心轻轻放入液体，观察小球是否沿中心下落，若样品管倾斜，通过手拧地脚螺钉调节水平泡，使样品管竖直，测量过程避免扰动液体
+    \item 用电子秒表测量小球下落上下刻线（间距\(L=0.2m\)）的时间t，同一测量5次并计算平均时间
+    \item 重复步骤1、2、3，分别测量不同温度下的平均时间
+\end{enumerate}
+
+\section{数据记录、处理与分析}
+
+小球密度\(\rho = 7.8\times 10^{3}\ kg/m^3\) 液体（蓖麻油）密度\(\rho_0 = 0.95\times10^{3}\ kg/m^3\)
+ 玻璃管直径\(D = 2.6\times10^{-2}\ m\) 重力加速度\(g = 9.8\ m/s^2\) 小球直径\(d = 1.2\times10^{-3}m\)
+
+\subsection{粘滞系数数据记录表}
+
+\begin{table}[H]
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        温度（°C） & \multicolumn{6}{c|}{时间（s）} & 速度(m/s) & Re & η(Pa·s)测量值 & *η(Pa·s)标准值\\
+        \hline
+        & 1 & 2 & 3 & 4 & 5 & 平均 &  &  &  &\\
+        \hline
+        25 & 25.71 & 25.91 & 26.19 & 26.75 & 26.37 & 26.19 & 0.00764 & 0.0138 & 0.633 & 0.621 \\
+        \hline
+        30 & 17.32 & 17.65 & 17.71 & 17.57 & 17.40 & 17.53 & 0.0114 & 0.031 & 0.424 & 0.451 \\
+        \hline
+        35 & 13.09 & 12.97 & 12.91 & 12.94 & 13.01 & 13.00 & 0.0154 & 0.0535 & 0.328 & 0.312 \\
+        \hline
+        40 & 10.19 & 10.06 & 10.10 & 10.16 & 10.03 & 10.11 & 0.0198 & 0.0925 & 0.244 & 0.231 \\
+        \hline
+        45 & 7.28 & 7.21 & 7.06 & 7.16 & 7.32 & 7.21 & 0.0278 & 0.173 & 0.177 & 0.172 \\
+        \hline
+        50 & 5.81 & 5.62 & 5.63 & 5.62 & 5.56 & 5.65 & 0.0354 & 0.295 & 0.129 & 0.126 \\
+        \hline
+        55 & 4.06 & 4.07 & 4.00 & 4.01 & 4.01 & 4.05 & 0.0494 & 0.57 & 0.088 & 0.098 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{数据分析与拟合}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=15cm]{./data.png}
+    \caption{数据拟合图像}
+\end{figure}
+
+\section{思考题}
+\begin{enumerate}
+    \item 斯托克斯定律的适用条件是什么？在实验中如何判断这些条件是否得到满足？如果小球下落速度过快，可能会对粘滞系数的测量结果产生什么影响？\\
+        答：\begin{itemize}
+            \item 适用条件：无湍流，需满足雷诺数\(Re < 0.1\)；流体的粘度不发生变化，为牛顿流体；流体环境为无限广阔：无容器边界影响（实际实验中需加修正系数\((1+2.4d/D)\)，D为玻璃管直径）
+            \item 判断方法：选用直径很小的小球，结合蓖麻油较高的粘度，使小球平衡速度\(v_0\)较小，确保\(Re < 0.1\)，也可通过公式计算Re，若\(0.1 < Re < 1\)则需加 1 级雷诺修正；
+            使用修正系数\((1+2.4d/D)\)补偿边界影响；观察小球通过玻璃管上下刻线的过程，若计时多次结果稳定（时间偏差小），则说明小球已进入匀速阶段
+            \item 下落过快的影响：雷诺数\(Re > 0.1\)，需要次级修正项；下落过快还会增加计时误差，进一步影响\(v_0\)的准确性，加剧粘度测量偏差
+        \end{itemize}
+    \item 实验中为什么要等待液体温度达到平衡后再开始测量？如果温度未稳定就进行实验，会对粘滞系数的测量带来怎样的误差？\\
+        答：\begin{itemize}
+            \item 液体粘度对温度极其敏感，温度升高，粘度将迅速减小；只有液体温度达到平衡，才能保证液体各部分粘度均匀，且与温控仪显示的 “温度实测值” 一致，确保小球在整个下落过程中所受粘滞阻力稳定，进而保证平衡速度\(v_0\)的测量准确性
+            \item 温度偏高的区域粘度偏小，小球经过时下落速度偏快；温度偏低的区域粘度偏大，速度偏慢，导致单次下落过程中速度波动，无法准确测量 \(v_0\)
+        \end{itemize}
+    \item 在测量小球下落速度时，为什么要强调小球必须沿中心竖直下落？如果玻璃管倾斜，会对实验结果造成什么影响？\\
+        答：\begin{itemize}
+            \item 若小球沿中心下落，小球到管壁的距离均匀，此时修正系数\((1+2.4d/D)\)适用；若小球偏离中心，相当于 “有效容器直径” 变小，实际边界效应比修正系数计算值更强，粘滞阻力更大，小球下落速度偏小，
+            但实验计算时仍用原D计算修正系数，会导致修正不足，最终使粘度\(\eta\)测量值偏大
+            \item 玻璃管倾斜时，小球实际下落的 “竖直距离” 仍为上下刻线间距\(L=0.2m\)，但运动轨迹为斜线，路径长度大于 0.2m，导致计时时间t偏大；
+            玻璃管倾斜后，重力沿管轴方向的分力减小，小球无法沿竖直方向匀速运动，破坏 “三力平衡” 的实验前提；倾斜还可能导致小球在下落过程中靠近管壁的距离变化，使边界效应忽强忽弱，进一步加剧速度波动，降低数据准确性
+        \end{itemize}
+\end{enumerate}
+
+\section{实验总结}
+
+本次实验采用落球法测定了不同温度下蓖麻油的粘滞系数，探究温度对液体粘度的影响规律。实验中，在25°C至55°C范围内测量了蓖麻油的粘度，结果显示：随着温度从 25°C升高至 55°C，
+粘度测量值从\(0.633Pa\cdot s\)逐步降至\(0.088Pa\cdot s\)，与标准值的变化趋势完全一致。
+数据分析表明，粘度随温度升高呈显著递减趋势，且温度越高下降速率越快，这与蓖麻油粘度的温度依赖性规律相符。
+综上，本次实验成功验证了 “温度升高液体粘度迅速减小” 的特性，通过落球法准确获取了不同温度下的粘度数据，直观呈现了粘度与温度的定量关系。
+
+\clearpage
+
+\begin{center}
+    \Large \bf 第三部分\qquad 预习报告
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./report.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\end{document}

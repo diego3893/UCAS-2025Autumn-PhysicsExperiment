@@ -1,0 +1,743 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{测定金属的杨氏模量}
+\newcommand{\supervisor}{王艳萍}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{11}
+\newcommand{\dateDay}{25}
+\newcommand{\room}{学园二340}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 测定金属的杨氏模量
+\end{center}
+
+\section{实验目的}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+\begin{itemize}
+    \item 理解静态法测杨氏模量及微小位移测量方法的原理与优缺点，了解动态法测杨氏模量的基本原理
+    \item 熟悉读数望远镜、读数显微镜的调节方法，掌握基本长度和微小位移量的测量手段
+    \item 学习用逐差法、作图法和最小二乘法处理实验数据
+    \item 掌握各物理量不确定度的计算方法，并用不确定度正确表达实验结果
+\end{itemize}
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+\begin{itemize}
+    \item 熟悉霍尔位置传感器的特性，完成样品测量与传感器定标，理解传感器特性曲线对测量的意义
+    \item 掌握弯曲法测杨氏模量的原理，测量黄铜条、可锻铸铁条的杨氏模量
+    \item 学会用逐差法计算杨氏模量及不确定度，用作图法和最小二乘法处理传感器定标数据
+    \item 对比测量结果与材料杨氏模量公认值，分析实验误差来源
+\end{itemize}
+
+\subsection{动态悬挂法测杨氏模量}
+\begin{itemize}
+    \item 学会用动态悬挂法测量材料的杨氏模量
+    \item 掌握外延法处理实验数据的方法，准确获取材料基频共振频率
+    \item 了解压电换能器的功能，熟悉信号源、示波器等常用实验仪器的使用
+    \item 培养综合运用实验仪器和处理复杂数据的能力
+\end{itemize}
+
+\section{仪器用具}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+
+\begin{enumerate}
+    \item 核心仪器：CCD 杨氏弹性模量测量仪（LB-YM1 型、YMC-2 型）
+    \item 测量工具：螺旋测微器（测金属丝直径）、钢卷尺（测金属丝原长）
+    \item LB-YM1 型辅助部件：
+    \begin{itemize}
+        \item 金属丝：钼丝或钢丝（长约 60cm，悬挂位置及长度可调节）
+        \item 显示与成像系统：彩色液晶监视器、分化板（刻度范围 4mm，分度值 0.05mm，LED 照明）、CCD 测量显微镜（放大倍率 60 倍，信噪比≥52dB，分辨率 480TVL）
+        \item 砝码组：200g×8 + 100g×2
+        \item 支架：不锈钢双柱（高约 85cm），底座可水平调节且带砝码储藏格
+    \end{itemize}
+    \item YMC-2 型辅助部件：
+    \begin{itemize}
+        \item 金属丝：钼丝（\(L=1000\,\text{mm}\)，\(\Phi=0.18\,\text{mm}\)）、不锈钢丝（\(L=1000\,\text{mm}\)，\(\Phi=0.30\,\text{mm}\)）
+        \item 读数显微镜：放大倍数 15×
+        \item 砝码组：250g×8
+        \item 光学平台：精密铸造（405mm×308mm×39mm），含二维磁力滑座、水准器（\(\Phi=40\,\text{mm}\)）
+    \end{itemize}
+\end{enumerate}
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+
+\begin{enumerate}
+    \item 核心仪器：杭州大华 DHY-A 霍尔位置传感器法杨氏模量测定仪（含底座固定箱、读数显微镜调节机构、电子称加力系统）
+    \item 关键部件：
+    \begin{itemize}
+        \item 传感器：SS495A 型集成霍尔位置传感器（灵敏度＞250mV/mm，线性范围 0\~{}2mm）
+        \item 读数显微镜：JC-10 型（目镜放大率 10 倍，物镜放大率 2 倍，最小分辨率 0.005mm，测量范围 0\~{}6mm）
+        \item 霍尔电压表：双量程（量程 1：0\~{}199.9mV，分辨率 0.1mV；量程 2：0\~{}1.999V，分辨率 1mV），带调零功能
+        \item 其他：磁体对、铜杠杆、铜刀口、水平调节机脚、拉力绳
+    \end{itemize}
+    \item 样品与工具：黄铜条、可锻铸铁条、螺旋测微器（测梁厚度 / 宽度）、水平泡
+\end{enumerate}
+
+\subsection{动态悬挂法测杨氏模量}
+
+\begin{enumerate}
+    \item 核心仪器：DHY-2A 动态杨氏模量测试台、DH0803 振动力学通用信号源、通用示波器
+    \item 样品与工具：
+    \begin{itemize}
+        \item 测试棒：黄铜棒、不锈钢棒
+        \item 测量工具：天平（测棒质量）、游标卡尺（测棒长度）、螺旋测微器（测棒直径）
+        \item 辅助部件：悬线、专用连接导线、激振换能器、拾振换能器、横杆、立柱、底板
+    \end{itemize}
+\end{enumerate}
+
+\section{实验原理}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+
+\begin{enumerate}
+    \item 弹性形变与胡克定律：
+    固体在弹性范围内，正应力（单位横截面积受力）与线应变（相对伸长量）成正比，即：\(\frac{F}{S} = Y \cdot \frac{\Delta L}{L}\)。式中：F为金属丝所受外力（由砝码重力提供，\(F=Mg\)，M为砝码质量，g为重力加速度）；S为金属丝横截面积（圆形截面，\(S=\frac{\pi d^2}{4}\)，d为金属丝直径）；L为金属丝原长；\(\Delta L\)为金属丝微小伸长量；Y为杨氏模量（仅由材料性质决定，与几何形状无关）
+    \item 联立上述关系，解得杨氏模量：\(Y = \frac{4FL}{\pi d^2 \Delta L} = \frac{4MgL}{\pi d^2 \Delta L}\)
+    \item 微小位移测量原理：金属丝伸长量\(\Delta L\)为\(10^{-1}\,\text{mm}\)量级，需通过 CCD 成像系统放大测量：金属丝下端连接十字叉丝板，叉丝随金属丝伸长下降\(\Delta L\)，其像经显微镜放大后投射到 CCD，再通过监视器显示，直接读取叉丝偏移量，即为\(\Delta L\)的测量值
+\end{enumerate}
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+
+\begin{enumerate}
+    \item 霍尔效应与位移测量：霍尔元件在均匀梯度磁场中移动时，霍尔电势差变化量与位移成正比：\(\Delta U_H = K \cdot I \cdot \frac{dB}{dZ} \cdot \Delta Z\)。式中：K为霍尔元件灵敏度；I为霍尔元件工作电流（恒定）；\(\frac{dB}{dZ}\)为磁场梯度（由对称放置的 N-N 极磁铁提供，值恒定）；\(\Delta Z\)为霍尔元件位移（即横梁中心弯曲下降量）；\(\Delta U_H\)为霍尔电势差变化量（由电压表测量）。通过该关系可实现位移\(\Delta Z\)的电学测量
+    \item 弯曲法杨氏模量公式：横梁受外力弯曲时，中心下降位移\(\Delta Z\)与外力相关，结合梁的弯曲理论，杨氏模量公式为：\(Y = \frac{d^3 M g}{4a^3 b \Delta Z}\)。式中：d为两刀口之间的距离；a为横梁厚度；b为横梁宽度；M为加力质量；g为重力加速度；\(\Delta Z\)为横梁中心弯曲位移
+    \item 传感器定标：通过测量不同M对应的\(\Delta U_H\)和\(\Delta Z\)（由读数显微镜读取），用作图法或最小二乘法拟合\(\Delta U_H - \Delta Z\)曲线，斜率即为\(K \cdot I \cdot \frac{dB}{dZ}\)，完成传感器定标
+\end{enumerate}
+
+\subsection{动态悬挂法测杨氏模量}
+
+\begin{enumerate}
+    \item 横振动方程与边界条件：棒的横振动满足微分方程：\(\frac{1}{X} \frac{d^4 X}{dx^4} = \frac{\rho S}{Y J} \cdot \frac{1}{T} \frac{d^2 T}{dt^2}\)。式中：\(X(x)\)为位移空间分布函数；\(T(t)\)为位移时间分布函数；\(\rho\)为棒的密度；S为棒的横截面积；J为棒的转动惯量（圆形棒\(J = \frac{S d^2}{16}\)）。结合 “两端自由” 边界条件（自由端横向作用力、弯矩均为零），解得超越方程\(\cos KL \cdot \text{ch}KL = 1\)，基频振动对应的\(KL = 4.7300\)（K为波数，L为棒长）
+    \item 杨氏模量公式：基频共振频率\(f_1\)与固有频率近似相等（忽略机械品质因素Q的微小影响），代入相关参数得圆形棒的杨氏模量：\(Y = 1.6067 \cdot \frac{L^3 m f_1^2}{d^4}\)式中：m为棒的质量；d为棒的直径；\(f_1\)为基频共振频率
+    \item 外延法原理：棒的共振节点位于\(0.224L\)和\(0.776L\)处（振动微弱，难以直接测量），需在节点两侧不同悬挂点测量共振频率，以 “悬挂点位置 - 共振频率” 为横纵坐标作图，外推曲线最低点对应的频率即为基频\(f_1\)
+\end{enumerate}
+
+\section{实验内容}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+
+\begin{enumerate}
+    \item 仪器调节
+    \begin{itemize}
+        \item 支架水平调节：检查工作台水平，调节底座螺旋脚使金属丝铅直
+        \item 金属丝预处理：在砝码盘上放置 2 个 100g 砝码（YMC-2 型用 250g 砝码）拉直金属丝，检查是否弯曲，若弯曲则更换
+        \item CCD 与显微镜调节：将 CCD 摄像头与分划板置于同一水平面，前后调节摄像头，直至监视器显示清晰的分划板刻度和叉丝像，微调摄像头使像位于监视器中心
+    \end{itemize}
+    \item 测量操作
+    \begin{itemize}
+        \item 微小伸长量测量：记录未加砝码时叉丝初始读数\(l_0\)；每次增加 200g（LB-YM1 型）或 250g（YMC-2 型）砝码，记录叉丝读数\(l_i\)（\(i=1,2,\dots,8\)）；逐次减少砝码，记录读数\(l_i'\)；取同一负荷下\(l_i\)与\(l_i'\)的平均值\(\bar{l}_i\)；
+        \item 金属丝原长测量：用钢卷尺测量金属丝上下夹头间的距离L（单次测量，约定误差\(\sigma_L=0.2\,\text{cm}\)）
+        \item 金属丝直径测量：用螺旋测微器在金属丝上、中、下三点的纵横方向各测 1 次直径d，取平均值
+    \end{itemize}
+    \item 数据处理
+    \begin{itemize}
+        \item 用逐差法计算荷重增减 4 个砝码时的平均伸长量\(\Delta L\)
+        \item 代入公式\(Y = \frac{4MgL}{\pi d^2 \Delta L}\)计算杨氏模量
+        \item 计算各物理量的不确定度，按\(Y = \bar{Y} \pm \Delta Y\)表达结果
+        \item 用作图法（\(M-\Delta L\)直线拟合）或最小二乘法验证结果
+    \end{itemize}
+\end{enumerate}
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+
+\begin{enumerate}
+    \item 仪器调试
+    \begin{itemize}
+        \item 水平与零位调节：用水平泡检查平台水平，调节机脚校准；移动磁体使霍尔电压表读数接近零，调节调零电位器使读数为零
+        \item 读数显微镜调节：调节显微镜前后距离，直至清晰观察到铜刀口上的黑色基线，转动鼓轮使基线与显微镜十字刻度线吻合
+        \item 电子称调零：在拉力绳不受力时，对电子称加力系统调零
+    \end{itemize}
+    \item 测量操作
+    \begin{itemize}
+        \item 黄铜条测量：每次增加 10g 拉力，记录读数显微镜显示的横梁弯曲位移\(\Delta Z_i\)和霍尔电压表读数\(U_i\)；多次测量两刀口间距d、横梁宽度b、厚度a
+        \item 铸铁条测量：每次增加 20g 拉力，记录霍尔电压表读数\(U_i\)，利用已标定的传感器灵敏度计算\(\Delta Z_i\)；同样测量样品尺寸\(d\text{、}a\text{、}b\)
+    \end{itemize}
+    \item 数据处理
+    \begin{itemize}
+        \item 用逐差法计算黄铜条、铸铁条的杨氏模量Y
+        \item 计算杨氏模量的不确定度
+        \item 用作图法或最小二乘法拟合\(\Delta U_H - \Delta Z\)曲线，求霍尔传感器灵敏度
+        \item 对比测量值与公认值（黄铜\(E_0=10.55 \times 10^{10}\,\text{N/m}^2\)，铸铁\(E_0=18.15 \times 10^{10}\,\text{N/m}^2\)），分析误差
+    \end{itemize}
+\end{enumerate}
+
+\subsection{动态悬挂法测杨氏模量}
+
+\begin{enumerate}
+    \item 样品基础测量
+    \begin{itemize}
+        \item 用天平测量测试棒质量m，游标卡尺测量棒长L，螺旋测微器测量棒直径d，各物理量测量 3\~{}5 次，取平均值
+    \end{itemize}
+    \item 仪器安装与连接
+    \begin{itemize}
+        \item 悬挂测试棒：将测试棒水平悬挂于两悬线上，悬线与棒轴向垂直，悬挂点分别为\(0.0365L\)与\(0.9635L\)
+        \item 电路连接：按示意图连接测试台（激振器、拾振器）、信号源、示波器，确保接线正确
+    \end{itemize}
+    \item 共振频率测量
+    \begin{itemize}
+        \item 仪器开机：打开示波器、信号源电源，调节示波器至正常工作状态
+        \item 寻找共振频率：缓慢调节信号源频率和幅度，当示波器波形振幅骤增时，微调频率使振幅最大，记录此时的共振频率
+        \item 基频鉴别：沿棒长方向轻触不同部位，若触碰到两点时波形振幅无变化（节点），则此时频率为基频\(f_1\)
+        \item 多悬挂点测量：按\(0.099L\)与\(0.901L\)、\(0.1615L\)与\(0.8385L\)等多组悬挂点重复测量，记录共振频率
+    \end{itemize}
+    \item 数据处理
+    \begin{itemize}
+        \item 外延法求基频：以 “悬挂点位置 - 共振频率” 作图，外推曲线最低点对应的频率即为基频\(f_1\)
+        \item 计算杨氏模量：代入公式\(Y = 1.6067 \cdot \frac{L^3 m f_1^2}{d^4}\)计算Y
+        \item 不确定度分析：估算各物理量的不确定度，按\(Y = \bar{Y} \pm \Delta Y\)表达结果，并与参考值（黄铜\(0.8 \sim 1.1 \times 10^{11}\,\text{N/m}^2\)，不锈钢\(1.5 \sim 2.0 \times 10^{11}\,\text{N/m}^2\)）对比
+    \end{itemize}
+\end{enumerate}
+
+\section{数据处理及结论}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+
+\begin{enumerate}
+    \item 钼丝长度 $L = 695.2\ \text{mm}$，卷尺仪器误差 $e = \pm 2.0 \text{mm}$
+    \item 钼丝直径
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        测量次数 & 1 & 2 & 3 & 4 & 5 & 6 & 平均值$\bar{d}$ \\
+        \hline
+        $d/\text{mm}$ & 0.300 & 0.300 & 0.300 & 0.300 & 0.289 & 0.310 & 0.2998 \\
+        \hline
+        \end{tabular}
+    \end{table}
+    \item 监视器示数\\初始示数 $l_0 = 0.40 \text{mm}$，千分尺仪器误差 $e = \pm 0.004 \text{mm}$
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|c|c|c|c|c|}
+            \hline
+            \multirow{2}{*}{\shortstack{序号\\$i$}} & \multirow{2}{*}{\shortstack{砝码质\\量$M/\text{g}$}} & \multicolumn{3}{c|}{叉丝读数/mm} & \multirow{2}{*}{\shortstack{$l_iM_i$\\/(mm·g)}} & \multirow{2}{*}{\shortstack{示数差值\\$\Delta l_i=l_{i+4}-l_i$}} & \multirow{2}{*}{\shortstack{不确定\\度$\Delta(\Delta l)$}} \\
+            \cline{3-5}
+            & & 加载$l_i$/mm & 卸载$l_i'$/mm & 平均值$\bar{l}_i$/mm & & & \\
+            \hline
+            1 & 250 & 0.20 & 0.10 & 0.15& 37.5& -0.575& \multirow{8}{*}{0.026}\\
+            \cline{1-7}
+            2 & 500 & 0.05 & 0.00 & 0.025& 12.5& -0.55& \\
+            \cline{1-7}
+            3 & 750 & -0.25 & -0.15 & -0.20& -150& -0.475& \\
+            \cline{1-7}
+            4 & 1000 & -0.35 & -0.30 & -0.325& -325& -0.475& \\
+            \cline{1-7}
+            5 & 1250 & -0.45 & -0.40 & -0.425& -531.25& \multirow{4}{*}{\diagbox{}{}}& \\
+            \cline{1-6}
+            6 & 1500 & -0.55 & -0.50 & -0.525& -787.5& & \\
+            \cline{1-6}
+            7 & 1750 & -0.70 & -0.65 & -0.675& -1181.25& & \\
+            \cline{1-6}
+            8 & 2000 & -0.80 & -0.80 & -0.80& -1600& & \\
+            \hline
+            $\bar{M}$ & 1125& \multirow{2}{*}{\diagbox{}{}} & $\bar{l}$ &-0.346875& \multicolumn{3}{c|}{\multirow{2}{*}{\diagbox{}{}}} \\
+            \cline{1-2}\cline{4-5}  
+            $\Sigma M$ & 9000& & $\Sigma \bar{l}$ & -2.775& \multicolumn{3}{c|}{}\\ 
+            \hline
+        \end{tabular}
+        \caption{监视器示数}
+    \end{table}
+    \item 数据处理以及计算：\\
+    由表格计算\(\bar{\Delta L} = 0.51875mm\)，取\(M=1000g\)，\(g=9.8m/s^2\)，则
+    \(Y = \frac{4FL}{\pi d^2 \Delta L} = \frac{4MgL}{\pi d^2 \Delta L}=1.9\times 10^{11}N/m^2\)，
+    与提供的标准值\(Y=2.3\times 10^{11}N/m^2\)误差为17.4\%
+    \item 作图法处理数据\\
+    横轴坐标\(\Delta L_i=\bar{l}_i-l_0\)
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=15cm]{./M_delta_l_linear_fit.png}
+        \caption{\(\Delta L-M\)线性拟合图}
+    \end{figure}
+    由公式\(Y = \frac{4FL}{\pi d^2 \Delta L} = \frac{4MgL}{\pi d^2 \Delta L}\)，
+    变形可得\(\Delta L=\frac{4gL}{\pi d^2 Y}M\)，由图可得\(\frac{4gL}{\pi d^2 Y}=0.000535\)，即\(Y=1.8\times 10^{11}N/m^2\)，
+    和计算值\(Y=1.9\times 10^{11}N/m^2\)误差为5.2\%，与标准值\(Y=2.3\times 10^{11}N/m^2\)误差为21.7\%
+\end{enumerate}
+
+
+不确定度计算：
+\paragraph{（1）钼丝长度 \( L \) 的不确定度}
+单次测量（钢板尺），仪器误差为不确定度：
+\[ \Delta L = 2.0\ \text{mm} \]
+
+\paragraph{（2）钼丝直径 \( d \) 的不确定度}
+测量数据：\( d_i = [0.300, 0.300, 0.300, 0.300, 0.289, 0.310]\ \text{mm} \)，平均值 \( \bar{d} = 0.2998\ \text{mm} \)。
+- A类不确定度（标准偏差）：
+\[ s_d = \sqrt{\frac{1}{n-1}\sum_{i=1}^6 (d_i - \bar{d})^2} = \sqrt{\frac{4\times(0.0002)^2 + (-0.0108)^2 + (0.0102)^2}{5}} \approx 0.0066\ \text{mm} \]
+- B类不确定度（仪器误差）：
+\[ \Delta_{\text{仪},d} = 0.004\ \text{mm} \]
+- 合成不确定度：
+\[ \Delta d = \sqrt{s_d^2 + \Delta_{\text{仪},d}^2} \approx 0.0077\ \text{mm} \]
+
+
+\paragraph{（3）伸长量 \( \Delta L \) 的不确定度}
+逐差数据：\( \Delta l_i = [0.575, 0.55, 0.475, 0.475]\ \text{mm} \)，平均值 \( \bar{\Delta L} = 0.51875\ \text{mm} \)。
+- A类不确定度：
+\[ s_{\Delta L} = \sqrt{\frac{1}{n-1}\sum_{i=1}^4 (\Delta l_i - \bar{\Delta L})^2} = \sqrt{\frac{(0.05625)^2 + (0.03125)^2 + 2\times(-0.04375)^2}{3}} \approx 0.048\ \text{mm} \]
+- B类不确定度：
+\[ \Delta_{\text{仪},\Delta L} = 0.005\ \text{mm} \]
+- 合成不确定度：
+\[ \Delta (\Delta L) = \sqrt{s_{\Delta L}^2 + \Delta_{\text{仪},\Delta L}^2} \approx 0.048\ \text{mm} \]
+
+
+\paragraph{（4）砝码质量 \( M \) 的不确定度}
+总质量 \( M = 1000\ \text{g} \)，M1级砝码总误差：
+\[ \Delta M = 2.0\ \text{g} \]
+
+不确定度传递与结果：\\
+相对不确定度传递公式：
+\[ \left( \frac{\Delta Y}{Y} \right)^2 = \left( \frac{\Delta M}{M} \right)^2 + \left( \frac{\Delta L}{L} \right)^2 + 2^2\left( \frac{\Delta d}{d} \right)^2 + \left( \frac{\Delta (\Delta L)}{\Delta L} \right)^2 \]
+
+代入数值计算：
+
+\begin{align*}
+\frac{\Delta M}{M} &= 0.002,\quad \frac{\Delta L}{L} \approx 0.0029, \\
+\frac{\Delta d}{d} &\approx 0.0257,\quad \frac{\Delta (\Delta L)}{\Delta L} \approx 0.0925, \\
+\left( \frac{\Delta Y}{Y} \right)^2 &= 0.002^2 + 0.0029^2 + 4\times0.0257^2 + 0.0925^2 \approx 0.0092, \\
+\frac{\Delta Y}{Y} &\approx 0.096\ (\text{即 } 9.6\%).
+\end{align*}
+
+
+绝对不确定度与最终结果（\( Y = 1.9\times10^{11}\ \text{Pa} \)）：
+\[ \Delta Y = Y \times \frac{\Delta Y}{Y} \approx 0.2\times10^{11}\ \text{Pa} \]
+\[ Y = (1.9 \pm 0.2) \times 10^{11}\ \text{Pa} \]
+
+
+
+
+
+
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+
+样品：铸铁
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    测量次数 & 1 & 2 & 3 & 4 & 5 & 6 & 平均值 \\
+    \hline
+    长度 $d/\text{mm}$ & 227.9 & 227.8 & 228.0 & 228.2 & 228.1 & 228.0 & 228.0 \\
+    \hline
+    宽度 $b/\text{mm}$ & 23.0 & 22.9 & 23.1 & 23.0 & 22.9 & 23.0 & 23.0 \\
+    \hline
+    厚度 $a/\text{mm}$ & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+    \hline
+  \end{tabular}
+  \caption{铸铁样品横梁几何尺寸}
+\end{table}
+
+显微镜初始读数 $Z_0 = 1.938\ \text{mm}$
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    序号 $i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 平均值 \\
+    \hline
+    $M_i/\text{g}$ & 10.5 & 21.5 & 30.0 & 40.4 & 50.1 & 60.0 & 70.2 & 80.2 & 45.36 \\
+    \hline
+    $Z_i/\text{mm}$ & 2.053 & 2.124 & 2.178 & 2.228 & 2.275 & 2.321 & 2.395 & 2.479 & 2.257 \\
+    \hline
+    $U_i/\text{mV}$ & 18 & 35 & 49 & 65 & 79 & 95 & 109 & 125 & 71.88 \\
+    \hline
+    $\Delta Z_i/\text{mm}$ & 0.115 & 0.186 & 0.240 & 0.290 & 0.337 & 0.383 & 0.457 & 0.541 & 0.319 \\
+    \hline
+    $\Delta U_i/\text{mV}$ & 18 & 35 & 49 & 65 & 79 & 95 & 109 & 125 & 71.88 \\
+    \hline
+    $U_i^2/\text{mV}^2$ & 324 & 1225 & 2401 & 4225 & 6241 & 9025 & 11881 & 15625 & 6368.38 \\
+    \hline
+    $Z_i^2/\text{mm}^2$ & 4.215 & 4.511 & 4.744 & 4.964 & 5.176 & 5.387 & 5.736 & 6.145 & 4.985 \\
+    \hline
+    $Z_i U_i/(\text{mm} \cdot \text{mV})$ & 36.954 & 74.340 & 106.722 & 144.820 & 180.725 & 220.495 & 261.055 & 309.875 & 166.998 \\
+    \hline
+  \end{tabular}
+  \caption{铸铁样品读数显微镜相关数据}
+\end{table}
+
+由逐差法，记\(\Delta Z_i = Z_{i+4}-Z_i,\Delta M_i = M_{i+4}-M_i, 
+\Delta M_{avg} = \frac{\Sigma \Delta M_i}{4},\Delta Z_{avg} = \frac{\Sigma \Delta Z_i}{4}\)，
+由表中数据计算有\(\Delta M_{avg} =0.039525kg,\Delta Z_{avg}=0.22175mm\)，
+由公式\(Y = \frac{d^3 M g}{4a^3 b \Delta Z}\)计算可得\(Y=2.25\times 10^{11}N/m^2\)，与标准值
+\(Y=1.815\times 10^{11}N/m^2\)误差为24.0\%
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./U-Z线性拟合图.png}
+    \caption{\(\Delta U-\Delta Z\)线性拟合图}
+\end{figure}
+由图可知，霍尔传感器灵敏度\(K=261.81mV/mm\)
+
+不确定度计算：
+\paragraph{（1）核心公式}
+弯曲法杨氏模量公式：
+\[ Y = \frac{d^3 M g}{4 a^3 b \Delta Z} \]
+
+
+\paragraph{（2）直接测量量的不确定度}
+- 刀口间距 \( d \)：\( \Delta d \approx 0.18\ \text{mm} \)\\
+- 横梁厚度 \( a \)：\( \Delta a = 0.01\ \text{mm} \)\\
+- 横梁宽度 \( b \)：\( \Delta b \approx 0.08\ \text{mm} \)\\
+- 加力质量 \( M \)：\( \Delta M = 0.0005\ \text{kg} \)\\
+- 形变量 \( \Delta Z \)：\( \Delta (\Delta Z) \approx 0.015\ \text{mm} \)\\
+
+
+\paragraph{（3）不确定度传递与结果}
+相对不确定度传递公式：
+\[ \left( \frac{\Delta Y}{Y} \right)^2 = 3^2\left( \frac{\Delta d}{d} \right)^2 + 3^2\left( \frac{\Delta a}{a} \right)^2 + \left( \frac{\Delta b}{b} \right)^2 + \left( \frac{\Delta M}{M} \right)^2 + \left( \frac{\Delta (\Delta Z)}{\Delta Z} \right)^2 \]
+
+代入数值计算得：
+\[ \frac{\Delta Y}{Y} \approx 0.069\ (\text{即 } 6.9\%) \]
+
+最终结果（\( Y = 2.25\times10^{11}\ \text{Pa} \)）：
+\[ Y = (2.3 \pm 0.2) \times 10^{11}\ \text{Pa} \]
+
+
+\subsection{动态悬挂法测杨氏模量}
+
+样品：黄铜；长度 \( L = 179.0\ \text{mm} \)；直径 \( d = 5.946\ \text{mm} \)；样品质量 \( m = 42.14\ \text{g} \)
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+    \hline
+    悬挂点位置 \( x \)（mm） & 20 & 25 & 30 & 35 & 45 & 50 & 55 & 60 \\
+    \hline
+    \( x/L \) & 0.112 & 0.139 & 0.168 & 0.196 & 0.251 & 0.279 & 0.307 & 0.335 \\
+    \hline
+    共振频率 \( f_i \)（Hz） & 589.5 & 587.8 & 586.5 & 585.8 & 585.5 & 586.1 & 587.0 & 588.1 \\
+    \hline
+  \end{tabular}
+  \caption{动态法实验数据}
+\end{table}
+
+根据表中数据可作下图：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./xL-f动态法拟合图.png}
+    \caption{\(x/L-f\)拟合图}
+\end{figure}
+
+由拟合函数式\(f=269.64(x/L)^2-125.89(x/L)+600.13\)，当\(X=0.224L\)，即\(x/L=0.224\)，可得基频\(f=585.46Hz\)，
+由公式\(Y = 1.6067 \cdot \frac{L^3 m f_1^2}{d^4}\)，代入数据计算可得\(Y=1.07\times 10^{11}N/m^2\)，
+在黄铜杨氏模量范围\(Y=0.8\text{至}1.1\times 10^{11}N/m^2\)内。
+
+不确定度计算：
+\paragraph{（1）核心公式}
+动态法（圆形棒）杨氏模量公式：
+\[ Y = 1.6067 \cdot \frac{L^3 m f_1^2}{d^4} \]
+
+
+\paragraph{（2）直接测量量的不确定度}
+- 棒长 \( L \)：\( \Delta L = 0.02\ \text{mm} \)\\
+- 棒直径 \( d \)：\( \Delta d = 0.004\ \text{mm} \)\\
+- 棒质量 \( m \)：\( \Delta m = 0.01\ \text{g} \)\\
+- 基频 \( f_1 \)：\( \Delta f_1 = 0.1\ \text{Hz} \)\\
+
+
+\paragraph{（3）不确定度传递与结果}
+相对不确定度传递公式：
+\[ \left( \frac{\Delta Y}{Y} \right)^2 = 3^2\left( \frac{\Delta L}{L} \right)^2 + 4^2\left( \frac{\Delta d}{d} \right)^2 + \left( \frac{\Delta m}{m} \right)^2 + 2^2\left( \frac{\Delta f_1}{f_1} \right)^2 \]
+
+代入数值计算得：
+\[ \frac{\Delta Y}{Y} \approx 0.0027\ (\text{即 } 0.27\%) \]
+
+最终结果（\( Y = 1.07\times10^{11}\ \text{Pa} \)）：
+\[ Y = (1.07 \pm 0.01) \times 10^{11}\ \text{Pa} \]
+
+\section{思考题}
+
+\subsection{拉伸法（CCD 法）测杨氏模量}
+
+\begin{enumerate}
+    \item 杨氏模量测量数据 N 若不用逐差法而用作图法，如何处理?\\答：作图法的核心是将非线性关系转化为线性关系，利用直线斜率求解杨氏模量，步骤如下：
+    \begin{enumerate}
+        \item 数据整理：根据实验记录，获取每增加（或减少）砝码质量 M 对应的叉丝平均读数 \(\bar{l}_i\)，计算相邻砝码对应的微小伸长量 \(\Delta L_i = \bar{l}_i - \bar{l}_{i-1}\)
+        \item 由杨氏模量公式 \(Y = \frac{4MgL}{\pi d^2 \Delta L}\)，变形为 \(M = \frac{\pi d^2 Y}{4gL} \cdot \Delta L\)，令 \(K = \frac{\pi d^2 Y}{4gL}\)，则 M 与 \(\Delta L\) 成线性关系（\(M = K\Delta L\)）
+        \item 作图与求斜率：以 \(\Delta L\) 为横坐标、M 为纵坐标绘制直线，通过最小二乘法得到直线斜率 K
+        \item 计算杨氏模量：由 \(K = \frac{\pi d^2 Y}{4gL}\)，反推得 \(Y = \frac{4gLK}{\pi d^2}\)，代入 g、L、d和 K 即可求出 Y
+    \end{enumerate}
+    \item 两根材料相同但粗细不同的金属丝，它们的杨氏模量相同吗？为什么？\\答：
+    相同。杨氏模量是表征材料自身抗弹性形变能力的固有物理量，仅由材料的成分、结构、温度等因素决定，与材料的几何形状（如粗细、长度）无关。
+    \item 本实验使用了哪些测量长度的量具？选择它们的依据是什么？它们的仪器误差各是多少？\\答：
+    \begin{itemize}
+        \item 钢卷尺：量程大、操作便捷，用于测量钼丝长度，\(e=\pm 2.0mm\)
+        \item 钢板尺：量程较大、操作便捷，用于测量刀口的间距，\(e=\pm 0.12mm\)
+        \item 游标卡尺：量程较小，精度较高，用于测量横梁厚度，\(e=\pm  0.02mm\)
+        \item 螺旋测微器：量程小，精度高，用于测量钼丝的直径，\(e=\pm 0.004mm\)
+        \item CCD + 分划板 + 监视器：量程小，精度高，用于测量微小伸长量 \(\Delta L\)，\(e=\pm 0.005mm\)
+    \end{itemize}
+    \item 在 CCD 法测定金属丝杨氏模量实验中，为什么起始时要加一定数量的底码？\\答：
+    金属丝悬挂后可能存在自然弯曲、松弛或内部应力，不加底码时，初始状态并非直线；加底码可将金属丝拉直，
+    消除弯曲和松弛，使后续增加砝码时，金属丝的形变仅由弹性伸长产生，避免初始缺陷导致 \(\Delta L\) 测量值偏大，从而保证杨氏模量计算的准确性
+    \item 加砝码后标示横线在屏幕上可能上下颤动不停，不能够完全稳定时，如何判定正确读数？\\答：
+    待颤动稳定在一定范围（如振幅不再明显变化）后，连续读取 3\~{}5 次横线对应的刻度值；
+    计算这些读数的算术平均值，该平均值可代表稳定后的真实读数，避免单次读数受瞬时颤动的影响
+    \item 金属丝存在折弯使测量结果如何变化？\\答：
+    测量结果偏小。金属丝折弯时，初始状态为弯曲形态，加砝码后，金属丝会先伸直再发生弹性伸长，导致测量的 \(\Delta L\) 包含 “拉直形变” 和 “弹性伸长” 两部分，即 \(\Delta L_{\text{测量}} > \Delta L_{\text{真实弹性伸长}}\)。
+    根据公式 \(Y = \frac{4FL}{\pi d^2 \Delta L}\)，\(\Delta L\) 偏大，会使计算出的 Y 偏小。
+    \item 用螺旋测微器或游标卡尺测量时，如果初始状态都不在零位因此需要读出值减初值，对测量值的误差有何影响？\\答：
+    这种操作是系统误差的修正，修正后可消除零位误差对测量结果的影响；测量时用 “读出值 - 初值（零位读数）”，可准确得到被测物理量的真实值，不会引入额外误差；若不修正，
+    会导致测量值（如金属丝直径 d）偏大或偏小，引入固定系统误差，但修正后该误差可完全消除
+\end{enumerate}
+
+\subsection{霍尔传感器法（弯曲法）测杨氏模量}
+
+\begin{enumerate}
+    \item 弯曲法测杨氏模量实验，主要测量误差有哪些？请估算各因素的不确定度。\\答：
+    \begin{enumerate}
+    \item 几何尺寸测量误差
+    \begin{itemize}
+        \item 两刀口间距\(d\)
+        \begin{itemize}
+            \item 测量工具：钢板尺或游标卡尺
+            \item 误差来源：工具仪器精度、刀口对齐时的视觉偏差
+            \item 不确定度估算：钢板尺仪器误差\(e=\pm0.12\ \text{mm}\)，6次重复测量的A类不确定度\(s_d\approx0.05\ \text{mm}\)，合成不确定度：
+            \[ \Delta d = \sqrt{s_d^2 + e^2} = \sqrt{0.05^2 + 0.12^2}\approx0.13\ \text{mm} \]
+        \end{itemize}
+        \item 梁厚度\(a\)
+        \begin{itemize}
+            \item 测量工具：螺旋测微器
+            \item 误差来源：螺旋测微器零位误差、梁厚度沿长度方向的不均匀性
+            \item 不确定度估算：螺旋测微器仪器误差\(e=\pm0.004\ \text{mm}\)，6次测量的A类不确定度\(s_a\approx0.002\ \text{mm}\)，合成不确定度：
+            \[ \Delta a = \sqrt{s_a^2 + e^2} = \sqrt{0.002^2 + 0.004^2}\approx0.0045\ \text{mm} \]
+        \end{itemize}
+        \item 梁宽度\(b\)
+        \begin{itemize}
+            \item 测量工具：游标卡尺
+            \item 误差来源：游标精度限制、梁宽度的微小波动
+            \item 不确定度估算：6次测量的A类不确定度\(s_b\approx0.01\ \text{mm}\)，合成不确定度：
+            \[ \Delta b = \sqrt{s_b^2 + e^2} = \sqrt{0.01^2 + 0.02^2}\approx0.022\ \text{mm} \]
+        \end{itemize}
+    \end{itemize}
+
+    \item 加力质量\(M\)的测量误差
+    \begin{itemize}
+        \item 测量工具：电子称加力系统
+        \item 误差来源：电子称系统误差、拉力绳与滑轮的微小摩擦（导致实际加力略小于\(Mg\)）
+        \item 不确定度估算：电子称分辨率\(0.1\ \text{g}\)，仪器误差\(e=\pm0.1\ \text{g}\)；摩擦影响可忽略，故\(\Delta M=0.1\ \text{g}\)。若\(M=50\ \text{g}\)，相对误差仅\(0.2\%\)，对\(Y\)影响较小。
+    \end{itemize}
+
+    \item 微小位移\(\Delta Z\)的测量误差
+    \begin{itemize}
+        \item 读数显微镜法
+        \begin{itemize}
+            \item 误差来源：\(\text{JC-10}\)型读数显微镜最小分辨率\(0.005\ \text{mm}\)、铜刀口基线对齐的主观偏差
+            \item 不确定度估算：仪器误差\(e=\pm0.005\ \text{mm}\)，读数偏差\(\approx0.002\ \text{mm}\)，合成不确定度：
+            \[ \Delta (\Delta Z)_{\text{显微}} = \sqrt{0.002^2 + 0.005^2}\approx0.0054\ \text{mm} \]
+        \end{itemize}
+        
+    \end{itemize}
+
+    
+\end{enumerate}
+    \item 用霍尔位置传感器法测位移有什么优点？\\答：
+    \begin{itemize}
+        \item 灵敏度高：灵敏度 \(>250\ \text{mV/mm}\)，可精确测量 \(10^{-3}\ \text{mm}\) 量级的微小位移，适配梁弯曲的微小形变测量
+        \item 线性度好：小位移范围（0\~{}2mm）内，霍尔电压 \(\Delta U_H\) 与位移 \(\Delta Z\) 呈良好线性关系，测量精度高
+        \item 非接触测量：霍尔元件与磁体无机械接触，避免了接触式测量对梁形变的干扰，且无磨损，稳定性好
+        \item 电学信号易处理：输出电压信号可通过数字电压表直接读取，便于数据记录和自动化处理
+        \item 响应速度快：实时反映位移变化，无需等待机械稳定，提高测量效率
+    \end{itemize}
+\end{enumerate}
+
+\subsection{动态悬挂法测杨氏模量}
+
+\begin{enumerate}
+    \item 外延测量法有什么特点？使用时应注意什么问题？\\答：
+    \begin{enumerate}
+        \item 特点：
+        \begin{itemize}
+            \item 适用于 “所需数据在测量范围之外” 的场景：如本实验中，测试棒节点（0.224L 和 0.776L 处）振动幅度几乎为零，无法直接测量共振频率，通过外延法可间接获取
+            \item 基于数据的规律性：需通过多组可测量数据绘制曲线，按曲线趋势外推至目标范围，本质是利用物理规律的连续性
+            \item 间接性与可行性：将无法直接测量的关键数据转化为可测量数据的延伸，解决实验中的测量瓶颈
+        \end{itemize}
+        \item 注意事项
+        \begin{itemize}
+            \item 已测数据需具有良好规律性：确保悬挂点位置与共振频率的关系曲线趋势明确，避免数据离散导致外推误差过大
+            \item 外推范围不宜过大：超出已测数据范围过远时，物理规律可能发生变化，导致外推结果失效
+            \item 测量点需足够多：覆盖不同悬挂点位置，确保曲线拟合的可靠性
+            \item 结合物理意义验证：外推结果需符合理论预期，避免无物理意义的外推
+        \end{itemize}
+    \end{enumerate}
+    \item 物体的固有频率和共振频率有什么不同？它们之间有何关系？\\答：
+    \begin{enumerate}
+        \item 区别：
+        \begin{itemize}
+            \item 固有频率：物体自身的振动频率，由材料性质（密度、杨氏模量）、几何形状（长度、截面尺寸）和质量决定，与外界激励无关，是物体的固有属性
+            \item 共振频率：物体受迫振动时，振幅达到最大值时的激励频率，受外界激励条件（如激励力大小、频率）和阻尼影响，是 “响应频率”
+        \end{itemize}
+        \item 关系：
+        \(f_{\text{固}} = f_{\text{共}} \cdot \sqrt{1 + \frac{1}{4Q^2}}\)其中 Q 为机械品质因数。本实验中悬挂法测量的 \(Q \geq 50\)，则 \(\frac{1}{4Q^2} \approx 0.0001\)，因此 \(f_{\text{固}} \approx f_{\text{共}}\)，实验中可直接用共振频率代替固有频率计算杨氏模量
+    \end{enumerate}
+\end{enumerate}
+
+\section{实验总结}
+
+本次实验通过拉伸法（CCD 法）、霍尔传感器法（弯曲法）和动态悬挂法测定了金属杨氏模量。拉伸法测量钼丝模量约 \(1.8\~{}1.9\times10^{11}N/m^2\)，
+与标准值误差 17.4\%\~{}21.7\%，主要源于微小伸长量测量偏差；霍尔法测得铸铁模量 \(2.25\times10^{11}N/m^2\)，误差 24.0\%，受几何尺寸和位移测量影响；
+动态法测黄铜模量 \(1.07\times10^{11}N/m^2\)，处于标准范围（\(0.8\~{}1.1\times10^{11}N/m^2\)），误差仅 0.27\%，精度最高。
+实验中运用了逐差法、最小二乘法、外延法处理数据，掌握了 CCD 成像、霍尔传感器、示波器等仪器的使用，熟练计算了各物理量不确定度。三种方法各有优劣，动态法因非接触测量、外延法精准获取基频，误差最小，为最优方案。通过实验，深化了对弹性形变规律的理解，提升了实验数据处理和误差分析能力。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据记录1.jpg}
+    \caption{原始数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据记录2.jpg}
+    \caption{原始数据记录表2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据记录3.jpg}
+    \caption{原始数据记录表3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./数据记录4.jpg}
+    \caption{原始数据记录表4}
+\end{figure}
+
+\end{document}

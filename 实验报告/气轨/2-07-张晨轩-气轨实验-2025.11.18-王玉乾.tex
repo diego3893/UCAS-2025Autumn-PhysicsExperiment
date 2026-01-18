@@ -1,0 +1,577 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{气轨上弹簧振子的简谐振动及瞬时速度的测定}
+\newcommand{\supervisor}{王玉乾}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{11}
+\newcommand{\dateDay}{18}
+\newcommand{\room}{西实205}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 气轨上弹簧振子的简谐振动及瞬时速度的测定
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 观察简谐振动现象，测定简谐振动的周期
+    \item 求弹簧的倔强系数\(\bar{k}\)和有效质量\(\bar{m_0}\)
+    \item 观察简谐振动的运动学特征
+    \item 验证机械能守恒定律
+    \item 用极限法测定瞬时速度
+    \item 深入了解平均速度和瞬时速度的关系
+\end{enumerate}
+
+\section{实验仪器}
+
+气垫导轨、滑块、附加砝码、弹簧、U 型挡光片、平板挡光片、数字毫秒计、天平等
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./数字毫秒计.png}
+    \caption{数字毫秒计}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./光电门.png}
+    \caption{光电门传感器}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./气垫导轨.png}
+    \caption{气垫导轨及部件示意图}
+\end{figure}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 弹簧振子的简谐运动
+    \begin{itemize}
+        \item 水平气垫导轨上，两相同弹簧系滑块构成振动系统，忽略阻力时为简谐振动
+        \item 受力分析：滑块距平衡位置x时，合弹性力满足牛顿第二定律，令\(k=2k_1\)（\(k_1\)为单个弹簧倔强系数），得运动方程解\(x=A\sin(\omega_0 t+\varphi_0)\)
+        \item 固有频率\(\omega_0=\sqrt{k/m}\)，其中\(m=m_0+m_1\)，其中m为系统有效质量，\(m_0\)为弹簧有效质量，\(m_1\)为滑块和砝码质量
+        \item 振动周期\(T=2\pi\sqrt{m/k}=2\pi\sqrt{(m_1+m_0)/k}\)，平方后得\(T^2=4\pi^2(m_1+m_0)/k\)，\(T^2-m\)图为直线，斜率为\(4\pi^2/k\)，截距可求\(m_0\)
+    \end{itemize}
+    \item 简谐运动的运动学特征
+    \begin{itemize}
+        \item 速度公式：对位移公式求导得\(v=A\omega_0\cos(\omega_0 t+\varphi_0)\)，速度相位比位移超前\(\pi/2\)
+        \item 速度与位移关系：消去时间t得\(v^2=\omega_0^2(A^2-x^2)\)，即\(x=A\)时\(v=0\)，\(x=0\)时v取最大值\(\pm A\omega_0\)
+    \end{itemize}
+    \item 简谐振动的机械能
+    \begin{itemize}
+        \item 振动动能：\(E_k=\frac{1}{2}mv^2=\frac{1}{2}(m_1+m_0)v^2\)
+        \item 弹性势能：\(E_p=\frac{1}{2}kx^2\)
+        \item 机械能守恒：\(E=E_k+E_p=\frac{1}{2}kA^2\)
+    \end{itemize}
+    \item 瞬时速度的测定
+    \begin{itemize}
+        \item 定义：瞬时速度为平均速度的极限\(v_{\text{瞬}}=\lim_{\Delta t \to 0}\frac{\Delta s}{\Delta t}\)，实验中用极限法间接测量
+        \item 滑块做均变速运动时，平均速度\(\bar{v}=\frac{\Delta s}{\Delta t}=v_0+\frac{a}{2}\Delta t\)
+        \item 用不同挡光距离\(\Delta s\)的 U 形挡光片，测对应挡光时间\(\Delta t\)，作\(\bar{v}-\Delta t\)和\(\bar{v}-\Delta s\)图，外推至\(\Delta t=0\)时的截距即为瞬时速度\(v_0\)
+    \end{itemize}
+\end{enumerate}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 调节气垫导轨至水平状态，通过测量任意两点速度变化验证水平性，保证两点速度差值在1\%以内
+    \item 测量不同振幅下的振动周期：振幅A分别取 10.0、20.0、30.0、40.0 cm，测对应周期，分析周期与振幅的关系
+    \item 研究周期与振子质量的关系：固定振幅\(A=40.0\) cm，在滑块上加骑码，测量不同质量对应的周期T，作\(T^2-m\)图，该图应为直线
+    斜率为\(\frac{4\pi^2}{k}\)，截距为\(\frac{4\pi^2m_0}{k}\)用最小二乘法拟合求弹簧倔强系数k和有效质量\(m_0\)
+    \item 研究速度与位移的关系：用 U 型挡光片测速度，作\(v^2-x^2\)图，验证图线为直线，拟合后验证斜率为\(\omega_0^2\)、截距为\(\omega_0^2A^2\)（\(\omega_0=2\pi/T\)）
+    \item 验证机械能守恒：固定振幅\(A=40.0\) cm，测不同位移x处的速度v，计算动能\(E_k\)和势能\(E_p\)，比较各位置机械能
+    \item 研究平均速度与瞬时速度的关系：倾斜气轨，固定AP间距放置光电门，用不同\(\Delta s\)的挡光片，测滑块从静止下滑的\(\Delta t\)和\(\Delta s\)，作\(\bar{v}-\Delta t\)、\(\bar{v}-\Delta s\)图，外推求瞬时速度\(v_0\)
+    \item 改变气轨倾斜角度，重复步骤 6 的实验
+    \item 改变 A 点到 P 点的距离，重复步骤 6 的实验
+\end{enumerate}
+
+\section{数据表格}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    $V_1$（cm/s） & $V_2$（cm/s） & 误差\% \\
+    \hline
+    44.23 & 44.11 & 0.27\% \\
+    \hline
+    34.73 & 34.39 & 0.98\% \\
+    \hline
+    35.98 & 35.91 & 0.19\% \\
+    \hline
+  \end{tabular}
+  \caption{实验仪器调平时的速度及误差}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+          & 10 cm   & 20 cm   & 30 cm   & 40 cm   \\
+    \hline
+    T1 (ms) & 1571.74 & 1571.64 & 1571.76 & 1571.52 \\
+    \hline
+    T2 (ms) & 1572.71 & 1571.89 & 1571.41 & 1571.52 \\
+    \hline
+    T3 (ms) & 1572.23 & 1572.95 & 1571.55 & 1571.62 \\
+    \hline
+    T4 (ms) & 1572.37 & 1572.17 & 1571.78 & 1571.60 \\
+    \hline
+    T5 (ms) & 1572.87 & 1572.09 & 1571.73 & 1571.93 \\
+    \hline
+    T (ms)  & 1572.38 & 1572.15 & 1571.65 & 1571.64 \\
+    \hline
+  \end{tabular}
+  \caption{测量弹簧振子的振幅周期并考察振动周期和振幅的关系（滑块振幅$A$分别取10.0、20.0、30.0、40.0 cm）}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    $m$ (g) & 233.345 & 245.72 & 258.3 & 270.88 & 283.255 \\
+    \hline
+    T1 (ms) & 1613.95 & 1655.43 & 1695.73 & 1736.67 & 1774.88 \\
+    \hline
+    T2 (ms) & 1614.00 & 1655.34 & 1696.22 & 1736.10 & 1775.06 \\
+    \hline
+    T3 (ms) & 1613.99 & 1655.63 & 1696.02 & 1736.09 & 1774.82 \\
+    \hline
+    T4 (ms) & 1614.06 & 1655.83 & 1695.95 & 1736.07 & 1774.80 \\
+    \hline
+    T5 (ms) & 1614.08 & 1655.52 & 1695.79 & 1736.07 & 1774.72 \\
+    \hline
+    T6 (ms) & 1613.93 & 1655.59 & 1695.91 & 1736.07 & 1774.88 \\
+    \hline
+    T7 (ms) & 1614.16 & 1655.29 & 1696.13 & 1736.45 & 1774.90 \\
+    \hline
+    T8 (ms) & 1614.02 & 1655.15 & 1696.04 & 1736.90 & 1775.19 \\
+    \hline
+    T9 (ms) & 1613.88 & 1655.22 & 1696.10 & 1735.84 & 1775.20 \\
+    \hline
+    T10 (ms)& 1613.89 & 1655.38 & 1696.12 & 1736.22 & 1774.68 \\
+    \hline
+    $T$ (ms)& 1613.99 & 1655.44 & 1696.00 & 1736.25 & 1774.91 \\
+    \hline
+  \end{tabular}
+  \caption{研究振动周期和振子质量之间的关系（滑块振幅$A$取40.0 cm）}
+  其中，\(m=m_{\text{滑块}}+m_{\text{条形挡光片}}+m_{\text{骑码}}\)，具体数值见表7
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+          & 10 cm   & 15 cm   & 20 cm   & 25 cm   & 30 cm   \\
+    \hline
+    V1 (cm/s) & 156.01 & 150.60 & 141.64 & 128.37 & 114.55 \\
+    \hline
+    V2 (cm/s) & 156.25 & 150.15 & 141.04 & 129.20 & 114.81 \\
+    \hline
+    V3 (cm/s) & 156.25 & 149.92 & 141.04 & 128.70 & 114.42 \\
+    \hline
+    V (cm/s)  & 156.17 & 150.22 & 141.24 & 128.76 & 114.59 \\
+    \hline
+  \end{tabular}
+  \caption{研究速度和位移的关系（滑块振幅 $A = 40.0 \, \text{cm}$）}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+          & 10 cm & 15 cm & 20 cm & 25 cm & 30 cm \\
+        \hline
+    V (cm/s) & 156.17 & 150.22 & 141.24 & 128.76 & 114.59 \\
+    \hline
+    $E_k$ (J) & 0.2807 & 0.2597 & 0.2296 & 0.1908 & 0.1511 \\
+    \hline
+    $E_p$ (J) & 0.0181 & 0.0407 & 0.0723 & 0.1130 & 0.1627 \\
+    \hline
+    $E$ (J)   & 0.2988 & 0.3004 & 0.3019 & 0.3038 & 0.3138 \\
+    \hline
+  \end{tabular}
+  \caption{研究振动系统的机械能是否守恒（滑块振幅 $A = 40.0 \, \text{cm}$）}
+  其中，\(E=E_k+E_p,E_k=\frac{1}{2}mv^2,E_p=\frac{1}{2}kx^2,m=m_{\text{滑块}}+m_{\text{U形挡光片}}=230.15g,k=3.615N/m\)
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+              & 10 cm   & 15 cm   & 20 cm   & 25 cm    & 30 cm    \\
+    \hline
+    $V_{\text{max1}}$ (cm/s) & 44.46  & 62.70  & 82.06  & 102.14  & 121.36  \\
+    \hline
+    $V_{\text{max2}}$ (cm/s) & 44.68  & 62.81  & 83.12  & 101.83  & 121.21  \\
+    \hline
+    $V_{\text{max3}}$ (cm/s) & 44.76  & 62.50  & 82.03  & 102.14  & 121.51  \\
+    \hline
+    $V_{\text{max}}$ (cm/s)  & 44.63  & 62.67  & 82.40  & 102.04  & 121.36  \\
+    \hline
+  \end{tabular}
+  \caption{改变弹簧振子振幅测 $V_{\text{max}}$}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+         & m(g) & \(\bar{m}(g)\)\\
+        \hline
+        滑块的质量 & 218.33 & \\
+        \hline
+        条形挡光片质量 & 2.64 &\\
+        \hline
+        U形挡光片质量 & 11.82 &\\
+        \hline
+        小骑码质量 & 12.35和12.40&12.375\\
+        \hline
+        大骑码质量 & 24.94和24.97&24.955\\
+        \hline
+    \end{tabular}
+    \caption{实验中可能用到的其它参数}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    挡光片宽度（cm） & $\Delta t_1$ (ms) & $\Delta t_2$ (ms) & $\Delta t_3$ (ms) & $\Delta t_4$ (ms) & $\Delta t_5$ (ms) & $\Delta t$ (ms) & $\bar{v}$ (cm/s) \\
+    \hline
+    1 & 27.47 & 27.40 & 27.45 & 27.41 & 27.53 & 27.45 & 36.43 \\
+    \hline
+    3 & 81.74 & 81.98 & 81.58 & 81.67 & 81.53 & 81.70 & 36.72 \\
+    \hline
+    5 & 133.99 & 134.24 & 134.50 & 134.99 & 134.61 & 134.47 & 37.18 \\
+    \hline
+    10 & 264.43 & 264.28 & 264.01 & 265.04 & 263.84 & 264.32 & 37.83 \\
+    \hline
+  \end{tabular}
+  \caption{测定瞬时速度（AP距离为50cm）}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    挡光片宽度（cm） & $\Delta t_1$ (ms) & $\Delta t_2$ (ms) & $\Delta t_3$ (ms) & $\Delta t_4$ (ms) & $\Delta t_5$ (ms) & $\Delta t$ (ms) & $\bar{v}$ (cm/s) \\
+    \hline
+    1 & 20.24 & 20.32 & 20.30 & 20.34 & 20.34 & 20.31 & 49.24 \\
+    \hline
+    3 & 60.13 & 60.26 & 60.48 & 60.35 & 60.65 & 60.37 & 49.70 \\
+    \hline
+    5 & 99.56 & 99.65 & 100.09 & 99.59 & 99.26 & 99.63 & 50.19 \\
+    \hline
+    10 & 195.76 & 195.09 & 194.92 & 195.91 & 195.01 & 195.34 & 51.20 \\
+    \hline
+  \end{tabular}
+  \caption{测定瞬时速度（改变导轨倾斜角度，AP距离为50cm）}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    挡光片宽度（cm） & $\Delta t_1$ (ms) & $\Delta t_2$ (ms) & $\Delta t_3$ (ms) & $\Delta t_4$ (ms) & $\Delta t_5$ (ms) & $\Delta t$ (ms) & $\bar{v}$ (cm/s) \\
+    \hline
+    1 & 18.61 & 18.68 & 18.63 & 18.65 & 18.65 & 18.64 & 53.65 \\
+    \hline
+    3 & 55.61 & 55.17 & 55.24 & 55.59 & 55.41 & 55.40 & 54.15 \\
+    \hline
+    5 & 91.88 & 91.45 & 91.70 & 91.67 & 91.52 & 91.64 & 54.56 \\
+    \hline
+    10 & 179.98 & 180.42 & 180.17 & 180.02 & 179.94 & 180.11 & 55.52 \\
+    \hline
+  \end{tabular}
+  \caption{测定瞬时速度（AP距离为60cm）}
+\end{table}
+
+\section{数据处理及结论}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./A-T关系图.png}
+    \caption{振幅-周期关系图}
+\end{figure}
+由图可知，A变化时，T无明显变化。在误差范围内，可以认为“简谐运动周期与振幅无关”。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./T2-m拟合关系图.png}
+    \caption{\(T^2-m\)拟合图像}
+\end{figure}
+该图像斜率为10.9198，截距为0.0568，又已知斜率应为\(\frac{4\pi^2}{k}\)，截距应为\(\frac{4\pi^2m_0}{k}\)；
+经过计算得出：\(k = 3.615N/m, m_0 = 5.2g\)，其中\(k\)为弹簧的倔强系数，\(m_0\)为弹簧的有效质量
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./v2-x2拟合关系图.png}
+    \caption{\(v^2-x^2\)拟合图像}
+\end{figure}
+由图知：斜率为k=-14.1914，截距为b=2.5709；又该函数式应该为\(v^2=-\omega_0^2x^2+\omega_0^2A^2\)，其中\(\omega_0 = \frac{2\pi}{T}\)
+由表1，\(T=1571.64ms\)，则\(\omega_0 = 3.998s^{-1}\)，进而算出\(k_{\text{计算}1}=-15.98,b_{\text{计算}1}=2.56\)。
+k的误差为12.6\%，b的误差为0.4\%，考虑到测速度时将条形挡光片更换为U形挡光片所造成的质量变化，故T应重新计算。\\
+由图五的函数式\(T^2=10.9198m+0.0568\)，取\(m=m_{\text{滑块}}+m_{\text{U形挡光片}}=230.15g\)，可算出T=1603.12ms。
+可得\(\omega_0=3.9193s^{-1}\)，进而算出\(k_{\text{计算}2}=-15.36,b_{\text{计算}2}=2.4576\)，
+此时k的误差为8.23\%，b的误差为4.41\%，均在误差范围内，可以验证\(v^2=-\omega_0^2x^2+\omega_0^2A^2\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./能量变化曲线.png}
+    \caption{弹簧振子动能、势能与总机械能随位移的变化}
+\end{figure}
+由图可知，在误差范围内符合机械能守恒定律
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./Vmax2-A2拟合关系图.png}
+    \caption{\(v_{max}^2-A^2\)拟合图像}
+\end{figure}
+由\(v_{max}^2 = \omega_0^2A^2\)与图像可知\(\omega_0^2 = 15.9744s^{-2}\)，
+取\(m=m_{\text{滑块}}+m_{\text{U形挡光片}}=230.15g\)则\(k=m\omega_0^2=3.677N/m\)，
+与图5计算的\(k=3.615N/m\)误差为1.72\%
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./AP50低.png}
+    \caption{AP=50cm时的\(\bar{v}-\Delta t\)与\(\bar{v}-\Delta s\)图像}
+\end{figure}
+由外推法，所求瞬时速度即图像的截距，对两个截距取平均得\(v_{\text{瞬}} = 36.28695cm/s\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./v-deltat_deltas拟合图_导轨倾斜AP50.png}
+    \caption{AP=50cm且倾斜导轨时的\(\bar{v}-\Delta t\)与\(\bar{v}-\Delta s\)图像}
+\end{figure}
+由外推法，所求瞬时速度即图像的截距，对两个截距取平均得\(v_{\text{瞬}} = 49.04075cm/s\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./v-deltat_deltas拟合图_AP距离60cm.png}
+    \caption{AP=60cm时的\(\bar{v}-\Delta t\)与\(\bar{v}-\Delta s\)图像}
+\end{figure}
+由外推法，所求瞬时速度即图像的截距，对两个截距取平均得\(v_{\text{瞬}} = 53.48865cm/s\)
+
+\section{思考题}
+
+\begin{enumerate}
+    \item 仔细观察，可以发现滑块的振幅是不断减小的，那么为什么还可以认为滑块是做简谐振动？实验中应如何尽量保证滑块做简谐振动？\\答：
+    \begin{enumerate}
+        \item 振幅减小仍近似简谐振动的原因
+        \\简谐振动的核心条件是回复力与位移成正比且反向（\(F=-kx\)），其周期仅由系统固有性质决定，与振幅无关。
+        实验中滑块振幅减小是因存在空气粘滞阻尼，滑块所受回复力仍近似满足\(F=-kx\)，因此振动仍可近似为简谐振动
+        \item 保证滑块做简谐振动的措施
+        \begin{itemize}
+            \item 调节气轨至严格水平：避免重力分力叠加在回复力上
+            \item 确保弹簧形变在弹性限度内：避免弹簧超出弹性范围导致倔强系数k变化，保证回复力的线性关系
+            \item 减小额外扰动：避免滑块碰撞导轨端盖或弹簧形变不均，减少非周期性扰动
+            \item 控制阻尼：气轨气源压力稳定，不添加过多骑码
+        \end{itemize}
+    \end{enumerate}
+    \item 试说明弹簧的等效质量的物理意义，如不考虑弹簧的等效质量，则对实验结果有什么影响？\\答：
+    \begin{enumerate}
+        \item 等效质量的物理意义
+        弹簧的等效质量\(m_0\)是将弹簧自身质量等效为参与振子系统运动的 “有效质量”。通过实验拟合\(T^2-m\)图的截距得到\(m_0\)，本质是将弹簧的 “分布质量” 等效为一个随滑块同步运动的集中质量，使振子系统的总质量满足\(m=m_1+m_0\)
+        \item 忽略等效质量的影响\\
+        根据周期公式\(T^2=\frac{4\pi^2}{k}(m_1+m_0)\)，若忽略\(m_0\)，则代入的总质量\(m=m_1\)偏小，导致：
+        \begin{itemize}
+            \item 计算周期理论值时，\(T_{\text{理论}}=2\pi\sqrt{m/k}\)偏小，与实验测得的\(T_{\text{实验}}\)偏差增大
+            \item 拟合\(T^2-m\)图时，直线截距应为\(\frac{4\pi^2m_0}{k}\)，斜率\(\frac{4\pi^2}{k}\)会因\(m\)偏大，
+            使得k偏小，同时也会使得计算机械能时的弹性势能偏小
+        \end{itemize}
+    \end{enumerate}
+    \item 测量周期时，光电门是否必须在平衡位置上？如不在平衡位置会产生什么不同的效果？\\答：
+    \begin{enumerate}
+        \item 理论上讲，光电门不是必须在平衡位置上，即便不在平衡位置，测量也无差别；但在平衡位置测量效果更好
+        \begin{itemize}
+            \item 简谐振动中，平衡位置是滑块速度最大的位置，此处滑块通过光电门的时间\(\Delta t\)最短，可减小\(\Delta t\)的测量误差
+            \item 滑块在平衡位置往返运动时，每次通过的时间点严格对应周期的整数倍，便于准确计数周期数
+        \end{itemize}
+        \item 光电门不在平衡位置的影响
+        \begin{itemize}
+            \item 虽简谐振动周期与位置无关，但滑块在该位置的速度小于平衡位置，\(\Delta t\)测量误差仍大于平衡位置
+            \item 若滑块通过光电门时v较小，通过时间较长，则难以准确判断 “一次通过” 的起止时刻，导致周期计数误差
+        \end{itemize}
+    \end{enumerate}
+    \item 气垫导轨如果不水平，是否能进行该实验？\\答：
+    不能实验，原因如下：
+    \begin{itemize}
+        \item 破坏简谐振动条件：气轨不水平时，滑块受重力沿轨分力\(F_g=m_1g\sin\theta\)，回复力变为\(F=-kx\pm F_g\)，不再满足\(F=-kx\)的简谐振动条件
+        \item 影响机械能守恒验证：实验中机械能守恒的前提是 “系统机械能仅为弹簧弹性势能与滑块动能”；气轨不水平时，滑块的重力势能会随位移变化，机械能变为\(E=E_k+E_p+E_{\text{重力}}\)
+    \end{itemize}
+    \item 使用平板形挡光片和两个光电门，如何测量滑块通过倾斜气轨上某一点的瞬时速度？\\答：
+    可以将平板形挡光片拼接成U形挡光片，使用已知方法。否则，使一光电门紧靠释放前
+    的挡光片前沿，另一光电门在已知距离s处。经过第一个光电门时（即释放时）开始计时，
+    经过第二个光电门时停止计时。多次测量，然后利用\(s=\frac{1}{2}at^2\)计算加速度。随后代入欲测量
+    点距起点的距离x到\(v=\sqrt{2ax}\)中即可
+    \item 气垫导轨如果不水平，对瞬时速度的测定有什么影响？\\答：
+    对测定结果本身并没有影响。但是这样会导致速度更大，带来一定的测量误差
+    \item 每次测量滑块和 U 型挡光片总质量不同是否对瞬时速度测定有影响？\\答：
+    没有影响。在气垫导轨的倾角确定后，加速度也被确定，与质量无关
+\end{enumerate}
+
+\section{实验总结}
+
+本次实验围绕 “气轨上弹簧振子的简谐振动及瞬时速度的测定” 展开，完成了导轨调平、周期与振幅 / 质量关系探究、机械能守恒验证及瞬时速度测定等内容。
+通过实验与数据处理，计算或验证了以下内容：误差范围内，简谐振动周期与振幅无关；
+通过\(T^2-m\)拟合得弹簧倔强系数\(k=3.615\ \text{N/m}\)、有效质量\(m_0=5.2\ \text{g}\)；
+\(v^2-x^2\)及\(v_{max}^2-A^2\)拟合符合理论公式，机械能基本守恒；外推法测得三组瞬时速度分别为 36.29、49.04、53.49 cm/s。
+实验验证了简谐振动理论，使用了线性拟合与极限法，同时推测误差源于挡光片质量变化、测量精度等。
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{数据原始记录}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表1.jpg}
+    \caption{数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表2.jpg}
+    \caption{数据记录表2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表3.jpg}
+    \caption{数据记录表3}
+\end{figure}
+
+\end{document}

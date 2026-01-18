@@ -1,0 +1,598 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{观测铁磁材料的磁滞回线}
+\newcommand{\supervisor}{张杰}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{11}
+\newcommand{\dateDay}{04}
+\newcommand{\room}{学园二340}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 观测铁磁材料的磁滞回线
+\end{center}
+
+\section{实验内容}
+
+\subsection{主要实验步骤}
+    
+\begin{enumerate}
+    \item 用示波器观测动态磁滞回线
+    \begin{enumerate}
+        \item 观测样品1（铁氧体）的饱和动态磁滞回线
+        \begin{enumerate}
+            \item 测量f=100Hz时的饱和磁滞回线
+            \begin{itemize}
+                \item 设置参数：\(f=100\ \text{Hz}\)、\(R_{1}=2.0\ \Omega\)、
+                \(R_{2}=50\ \text{k}\Omega\)、\(C=10.0\ \mu\text{F}\)，示波器调至X-Y模式
+                \item 调节励磁电流和示波器旋钮，调出对称饱和磁滞回线，上下半支各取 9 个以上测点，记录\(B_{S}\)
+                （饱和磁感应强度）、\(B_{r}\)（剩余磁感应强度）、\(H_{C}\)（矫顽力）
+            \end{itemize}
+            \item 固定信号源幅度，观测并记录饱和磁滞回线随频率的变化规律
+            \begin{itemize}
+                \item 保持信号源幅度及\(R_{1}\)、\(R_{2}C\)不变，测量\(f=95\ \text{Hz}\)和
+                \(150\ \text{Hz}\)时的\(B_{r}\)和\(H_{C}\)，对比磁滞回线变化
+            \end{itemize}
+            \item 不同积分常量下的动态磁滞回线
+            \begin{itemize}
+                \item 固定\(f=50\ \text{Hz}\)、\(I_{m}=0.1\ \text{A}\)、
+                \(R_{1}=2.0\ \Omega\)，调节\(R_{2}C\)为 0.01s、0.05s、0.5s，观察李萨如图形变化
+            \end{itemize}
+        \end{enumerate}
+        \item 测量样品1（铁氧体）的动态磁化曲线
+        \begin{itemize}
+            \item 退磁后，\(f=100\ \text{Hz}\)下将\(H_{m}\)从 0 增至\(H_{S}\)（饱和磁场强度），
+            记录至少 20 个测点，绘制动态磁化曲线并计算\(\mu_{m}\)，绘制\(\mu_{m}-H_{m}\)曲线，测定\(\mu_{i}\)
+        \end{itemize}
+        \item 观察不同频率下样品2（硅钢）的动态磁滞回线
+        \begin{itemize}
+            \item 设置\(R_{1}=2.0\ \Omega\)、\(R_{2}=50\ \text{k}\Omega\)、\(C=10.0\ \mu\text{F}\)、\(H_{m}=400\ \text{A/m}\)，
+            测量\(f=20\ \text{Hz}\)、40Hz、60Hz 时的\(B_{m}\)、\(B_{r}\)、\(H_{C}\)
+        \end{itemize}
+        \item 测量样品1（铁氧体）在不同直流偏置磁场下的可逆磁导率
+        \begin{itemize}
+            \item 退磁后，\(f=100\ \text{Hz}\)、\(R_{1}=2.0\ \Omega\)、\(R_{2}=20\ \text{k}\Omega\)、\(C=2.0\ \mu\text{F}\)，
+            直流偏置磁场从 0 增至\(H_{S}\)，保证\(\Delta H\)足够小，记录至少 10 个测点，绘制\(\mu_{R}-H\)曲线
+        \end{itemize}
+    \end{enumerate}
+    \item 用霍尔传感器测量铁磁材料（准）静态磁滞回线
+    \begin{enumerate}
+        \item 测量样品的起始磁化曲线
+        \begin{itemize}
+            \item 测量样品间隙中B与位置X（-10mm 至 10mm，间隔 1mm）的关系，确定均匀区并将霍尔传感器置于中央
+            \item 退磁处理：通过双刀开关使磁化电流反向且幅值逐步减小至零，消除剩磁
+            \item 测量\(B-H\)关系，获取至少 20 个采样点
+        \end{itemize}
+        \item 测量模具钢的磁滞回线
+        \begin{itemize}
+            \item 磁锻炼：确定饱和电流\(I_{m}\)，保持其不变，来回拨动换向开关 8-10 次
+            \item 电流从\(I_{m}\)减小至 0，换向後从 0 增至\(-I_{m}\)，再反向回到\(I_{m}\)，
+            每隔 100mA 记录一组\((I_{i}, B_{i})\)
+        \end{itemize}
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{观察到的现象和分析}
+
+\begin{enumerate}
+    \item 固定信号源幅度，观测并记录饱和磁滞回线随频率的变化规律
+    \begin{enumerate}
+        \item 本实验观察到的变化规律\\答：随着磁化场频率的升高，铁磁材料的剩余磁感应强度\(B_r\)和矫顽力\(H_c\)均呈减小趋势
+        \item 上述变化的原因：\\答：
+        \begin{itemize}
+            \item 动态磁化中额外损耗的增强，涡流损耗与频率的平方成正比且涡流产生的反向磁场会对磁畴形成 “阻尼”，使得消除剩磁所需的反向磁场降低
+            \item 磁畴运动无法跟随高频磁场变化，当频率升高时，磁场强度H的变化速率加快，磁畴无法及时跟随H的变化完成转向
+            \item 动态磁滞回线的频率依赖性，高频下动态磁滞回线整体趋于 “变窄”
+        \end{itemize}
+    \end{enumerate}
+    \item 不同积分常量下的动态磁滞回线
+    \begin{enumerate}
+        \item 为什么积分常量会影响李萨如图形的形状？\\答：
+        \begin{itemize}
+            \item 李萨如图形形状依赖于\(u_{R1}\)和\(u_C\)的准确性，而积分常量\(R_2C\)直接决定了\(u_C\)能否准确对应B
+            \item H不受积分常量影响，而\(B=\frac{R_2C}{N_2S}u_C\)，\(u_C=\frac{1}{R_2C}\int u_2dt\)
+            \item 若\(R_2C\)足够大（满足\(R_2C \gg T\)）：电容C充放电缓慢，\(u_C\)能准确跟随\(\int u_2dt\)的变化，即\(u_C\)与B呈严格正比，此时\(u_{R1}-u_C\)图形可真实复现\(B-H\)磁滞回线的形状
+            \item 若\(R_2C\)过小（不满足\(R_2C \gg T\)）：积分不充分，\(u_C\)无法完整还原\(\int u_2dt\)的幅值和相位 —— 可能导致\(u_C\)幅值偏小、相位滞后，或无法跟随\(u_2\)的快速变化，最终使李萨如图形失真
+        \end{itemize}
+        \item 积分常量是否会影响真实的磁滞回线的形状？\\答：积分常量不影响真实磁滞回线的形状，铁磁材料的动态磁滞回线反映的是材料在交变磁场下，磁感应强度B随磁场强度H循环变化的固有规律，其形状由材料本身（如铁氧体、硅钢的成分、晶体结构）和外部磁场参数（如频率、幅值）决定
+    \end{enumerate}
+\end{enumerate}
+
+\section{数据整理与计算}  %重新制表&写出计算公式
+
+计算公式如下：
+\begin{align}
+    H = \frac{N_1}{lR_1}u_{R_1}\\
+    B=\frac{R_2C}{N_2S}u_C\\
+    \mu_m = \frac{B_m}{\mu_0H_m}\\
+    \mu_i = \lim_{H \to 0} \frac{B}{\mu_0 H}\\
+    \mu_R = \lim_{\Delta H \to 0} \frac{\Delta B}{\mu_0 \Delta H}\\
+    H=\frac{N}{\bar{l}}I\\
+    H\bar{l}+\frac{1}{\mu _0}Bl_g=NI
+\end{align}
+其中，公式(1)(2)(3)(4)(5)(6)为动态磁滞回线计算公式，公式(6)(7)为静态磁滞回线计算公式
+\begin{align*}
+\text{对样品1：}l=0.130m,S=1.24\times 10^{-4}m^2,N_1=N_2=N_3=150\text{匝}\\
+\text{对样品2：}l=0.075m,S=1.20\times 10^{-4}m^2,N_1=N_2=N_3=150\text{匝}\\
+\text{对静态磁滞回线样品：}N=2000\text{匝},\bar{l}=0.240m,l_g=0.20cm
+\end{align*}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \diagbox{(H)}{(B)} & 数据点1 & 数据点2 \\
+        \hline
+        45.9& 0.56& \\
+        \hline
+        -47.8& -0.49& \\
+        \hline
+        0& -0.13& 0.09\\
+        \hline
+        3.2& 0& 0.24\\
+        \hline
+        -8.4& 0& -0.18\\
+        \hline
+        16.8& 0.42& 0.31\\
+        \hline
+        -14.9& -0.15& -0.27\\
+        \hline
+    \end{tabular}
+    \caption {饱和磁滞回线（竖直方向成对测量）}
+    其中，\(f=100Hz,R_1=2.0\Omega ,R_2=50k\Omega ,C=10.0\mu F\)
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+         & 95Hz & 150Hz\\
+        \hline
+        (\(B_r\)) & 0.12& 0.08\\
+        \hline
+        (\(H_c\)) & 5.94& 3.81\\
+        \hline
+    \end{tabular}
+    \caption{饱和磁滞回线随频率的变化}
+    其中，\(R_1,R_2C\)与表1相同
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./0.01s.jpg}
+    \caption{\(R_2C=0.01s\)的李萨如图形}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./0.05s.jpg}
+    \caption{\(R_2C=0.05s\)的李萨如图形}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./0.5s.jpg}
+    \caption{\(R_2C=0.5s\)的李萨如图形}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+        \hline
+        (\(H_m\)) & 2.40 & 4.43 & 5.88 & 8.42 & 11.08 & 12.46 & 15.00 & 18.23 & 19.85 & 21.69 \\
+        \hline
+        (\(B_m\)) & 0.03 & 0.06 & 0.08 & 0.13 & 0.17 & 0.19 & 0.24 & 0.29 & 0.30 & 0.33 \\
+        \hline
+        (\(\mu_m\))&9947&10778&10827&12286&12210&12135&12732&12659&12027&12107\\
+        \hline
+        & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20\\
+        \hline
+        (\(H_m\)) & 23.54 & 25.85 & 29.08 & 33.23 & 37.38 & 41.54 & 53.08 & 64.62 & 77.31 & 99.23\\
+        \hline
+        (\(B_m\)) & 0.43 & 0.45 & 0.47 & 0.51 & 0.52 & 0.54 & 0.57 & 0.59 & 0.60 & 0.62\\
+        \hline
+        (\(\mu_m\))&14536&13853&12862&12213&11070&10345&8545&7266&6176&4972\\
+        \hline
+    \end{tabular}
+    \caption{样品1（铁氧体）的动态磁化曲线}
+    其中，\(f=100Hz,R_1=2.0\Omega,R_2=50k\Omega,C=10.0\mu F\)
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        &20Hz&40Hz&60Hz\\
+        \hline
+        (\(B_m\))& 0.84& 0.84& 0.83\\
+        \hline
+        (\(B_r\))& 0.46& 0.5& 0.51\\
+        \hline
+        (\(H_C\))& 90.0& 104.0& 122.0\\
+        \hline
+    \end{tabular}
+    \caption{不同频率下样品2（硅钢）的动态磁滞回线}
+    其中，\(R_1=2.0\Omega,R_2=50k\Omega,C=10.0\mu F,\text{保持}H_m=400A/m\)
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+        \hline
+        电流 & 0.01 & 0.02 & 0.03 & 0.04 & 0.05 & 0.07 & 0.09 & 0.11 & 0.13 & 0.15 \\
+        \hline
+        端点坐标\(H_1\) & 0.92 & 1.27 & 1.85 & 2.77 & 4.04 & 4.27 & 4.38 & 3.28 & 3.28 & 3.28 \\
+        \hline
+        端点坐标\(B_1\) & 0.0060 & 0.0060 & 0.0060 & 0.0069 & 0.0069 & 0.0029 & 0.0015 & 0.00069 & 0.00052 & 0.00034 \\
+        \hline
+        端点坐标\(H_2\) & -0.69 & -1.04 & -1.85 & -2.54 & -3.69 & -4.15 & -4.43 & -3.28 & -3.28 & -3.23 \\
+        \hline
+        端点坐标\(B_2\) & -0.0065 & -0.0069 & -0.0069 & -0.0069 & -0.0069 & -0.0038 & -0.0021 & -0.0014 & -0.0010 & -0.00086 \\
+        \hline
+        可逆磁导率\(\mu_R\)&6178&4444&2774&2068&1421&633&325&254&184&146\\
+        \hline
+        直流偏置磁场H&11.54&23.08&34.62&46.15&57.69&80.77&103.85&126.92&150.00&173.08\\
+        \hline
+    \end{tabular}
+    \caption{样品1（铁氧体）在不同直流偏置磁场下的可逆磁导率}
+    其中，\(f=100Hz,R_1=2.0\Omega,R_2=20k\Omega,C=2.0\mu F\)
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        I (mA) & B (mT) & H (A/m) & 修正H (A/m) & I (mA) & B (mT) & H (A/m) & 修正H (A/m) \\
+        \hline
+        0.0   & 4.9    & 0.0     & -32.5      & -320.5 & -153.8 & -2670.8 & -1650.9       \\
+        \hline
+        -30.3  & -0.8   & -252.5  & -247.2     & -351.2 & -173.8 & -2926.7 & -1774.1       \\
+        \hline
+        -64.5  & -8.2   & -537.5  & -483.1     & -384.5 & -195.1 & -3204.2 & -1910.4       \\
+        \hline
+        -95.7  & -16.4  & -797.5  & -688.7     & -416.3 & -214.7 & -3469.2 & -2045.4       \\
+        \hline
+        -128.3 & -35.3  & -1069.2 & -835.1     & -447.3 & -233.4 & -3727.5 & -2179.7       \\
+        \hline
+        -160.0 & -55.0  & -1333.3 & -968.6     & -479.5 & -252.2 & -3995.8 & -2323.4       \\
+        \hline
+        -192.1 & -75.0  & -1600.8 & -1103.5    & -514.0 & -271.9 & -4283.3 & -2480.2       \\
+        \hline
+        -223.3 & -94.1  & -1860.8 & -1236.8    & -556.9 & -295.2 & -4640.8 & -2683.2       \\
+        \hline
+        -255.2 & -113.3 & -2126.7 & -1375.3    & -600.9 & -318.4 & -5007.5 & -2896.0       \\
+        \hline
+        -288.6 & -133.6 & -2405.0 & -1519.0    & -646.2 & -339.7 & -5385.0 & -3132.3       \\
+        \hline
+    \end{tabular}
+    \caption{样品的起始磁化曲线}
+    因换向开关反向，故取电流为负值
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        I (mA) & B (mT) & H (A/m) & 修正H (A/m) & I (mA) & B (mT) & H (A/m) & 修正H (A/m) \\
+        \hline
+        646.2 & 355.3 & 5385 & 3029 & 398.3 & 204.4 & 3319 & 1964 \\
+        \hline
+        600.0 & 349.5 & 5000 & 2682 & 499.1 & 268.9 & 4159 & 2376 \\
+        \hline
+        499.8 & 334.2 & 4165 & 1949 & 602.7 & 324.7 & 5023 & 2869 \\
+        \hline
+        400.1 & 312.2 & 3334 & 1264 & 646.5 & 344.6 & 5388 & 3102 \\
+        \hline
+        300.6 & 277.9 & 2505 & 662 &  &  &  &  \\
+        \hline
+        200.3 & 225.8 & 1669 & 172 &  &  &  &  \\
+        \hline
+        101.7 & 162.4 & 848 & -229 &  &  &  &  \\
+        \hline
+        0 & 90.4 & 0 & -599 &  &  &  &  \\
+        \hline
+        -101.5 & 14.3 & -846 & -941 &  &  &  &  \\
+        \hline
+        -204.0 & -63.9 & -1700 & -1276 &  &  &  &  \\
+        \hline
+        -298.5 & -132.3 & -2488 & -1610 &  &  &  &  \\
+        \hline
+        -399.5 & -201.8 & -3329 & -1991 &  &  &  &  \\
+        \hline
+        -505.6 & -268.7 & -4213 & -2431 &  &  &  &  \\
+        \hline
+        -599.6 & -319.0 & -4997 & -2881 &  &  &  &  \\
+        \hline
+        -646.4 & -340.5 & -5387 & -3129 &  &  &  &  \\
+        \hline
+        -595.7 & -334.4 & -4964 & -2747 &  &  &  &  \\
+        \hline
+        -500.9 & -320.4 & -4174 & -2049 &  &  &  &  \\
+        \hline
+        -401.8 & -300.0 & -3348 & -1359 &  &  &  &  \\
+        \hline
+        -296.4 & -266.3 & -2470 & -704 &  &  &  &  \\
+        \hline
+        -203.6 & -221.2 & -1697 & -230 &  &  &  &  \\
+        \hline
+        -100.0 & -156.7 & -833 & 206 &  &  &  &  \\
+        \hline
+        0 & -86.8 & 0 & 576 &  &  &  &  \\
+        \hline
+        101.9 & -11.3 & 849 & 924 &  &  &  &  \\
+        \hline
+        197.0 & 61.5 & 1642 & 1234 &  &  &  &  \\
+        \hline
+        302.3 & 138.4 & 2519 & 1601 &  &  &  &  \\
+        \hline
+    \end{tabular}
+    \caption{模具钢的磁滞回线}
+\end{table}
+
+\section{绘图}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./饱和动态磁滞回线.png}
+    \caption{样品1（铁氧体）的饱和动态磁滞回线}
+\end{figure}
+图像基本符合饱和磁滞回线的趋势
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./HmBm图像.png}
+    \caption{样品1（铁氧体）的动态磁化曲线}
+\end{figure}
+图像基本符合动态磁化曲线的趋势
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./振幅磁导率图像.png}
+    \caption{样品1（铁氧体）的\(\mu_m\)与\(H_m\)图像}
+\end{figure}
+基本符合先升后降的趋势\\通过对图像进行外延，可得出起始磁导率\(\mu_i=8965H/m\)\\
+推测其中12-15个数据点的误差推测来自于测量\(u_C\)的示波器分辨率限制，
+将示波器y的scale从2.00mV调整至5.00mV时图像缩小导致读数时的误差较大
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./可逆磁导率图像.png}
+    \caption{样品1（铁氧体）的\(\mu_R\)与\(H\)图像}
+\end{figure}
+基本符合可逆磁导率与直流偏置磁场的变化规律
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./起始磁化曲线.png}
+    \caption{样品的起始磁化曲线}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./模具钢磁滞回线.png}
+    \caption{模具钢的磁滞回线}
+\end{figure}
+
+\section{思考题以及讨论分析}
+
+\begin{enumerate}
+    \item 铁磁材料的动态磁滞回线与（准）静态磁滞回线在概念上有什么区别？铁磁材料动态磁滞回线的形状和面积受哪些因素影响？\\答：
+    \begin{itemize}
+        \item 概念区别：
+        \begin{itemize}
+            \item 动态磁滞回线是在交流磁化场作用下形成的闭合曲线，磁化过程存在磁滞损耗、涡流损耗和剩余损耗，依赖于磁化频率和幅度
+            \item （准）静态磁滞回线是在直流磁化场缓慢变化下形成的闭合曲线，磁化过程仅存在磁滞损耗，与磁化速率无关，仅由磁场大小和方向变化决定
+        \end{itemize}
+        \item 动态磁滞回线影响因素：
+        \begin{itemize}
+            \item 磁化场参数：频率（频率越高，涡流损耗越大，回线面积越大）、幅度（幅度越大，回线顶点越靠近饱和值）
+            \item 材料特性：电阻率（电阻率越低，高频下涡流损耗越大，回线面积越大）、磁滞特性（如矫顽力、饱和磁感应强度）
+        \end{itemize}
+    \end{itemize}
+    \item 什么叫做基本磁化曲线？它和起始磁化曲线间有何区别？\\答：
+    \begin{itemize}
+        \item 基本磁化曲线定义：将不同幅度交变磁场形成的动态磁滞回线，或不同大小直流磁场形成的静态磁滞回线的顶点（\(H_m\),\(B_m\)） 与坐标原点连接形成的曲线
+        \item 与起始磁化曲线的区别：
+        \begin{itemize}
+            \item 起始磁化曲线：从磁中性状态（H=0,B=0） 开始，磁场由小到大单调增加时，B 随 H 变化的单一曲线，无磁化历史影响（需先退磁）
+            \item 基本磁化曲线：由多组磁滞回线的顶点组成，反映不同饱和程度下的磁化特性，包含了多次磁化循环的信息
+        \end{itemize}
+    \end{itemize}
+    \item 铁氧体和硅钢材料的动态磁化特性各有什么特点？\\答：
+    \begin{itemize}
+        \item 铁氧体：
+        \begin{itemize}
+            \item 磁滞损耗小，电阻率高，高频下涡流损耗极小，适合高频磁化场景
+            \item 矫顽力小，磁导率较高，动态磁滞回线面积较小，随频率变化时回线形状变化平缓
+        \end{itemize}
+        \item 硅钢：
+        \begin{itemize}
+            \item 磁滞损耗较大，电阻率低，高频下涡流损耗显著，更适合低频至中频磁化场景
+            \item 饱和磁感应强度大，动态磁滞回线面积随频率升高而明显增大，频率对其磁化特性影响更显著
+        \end{itemize}
+    \end{itemize}
+    \item 动态磁滞回线测量实验中，电路参量应怎样设置才能保证 \(u_{r_1}-u_c\) 所形成的李萨如图形正确反映材料动态磁滞回线的形状？\\答：
+    \begin{itemize}
+        \item 满足积分条件：确保积分常量\(R₂C \gg T\)（T 为外磁场周期），使电容 C 上的电压 \(u_c\) 准确正比于线圈 2 感应电压的时间积分，进而正比于磁感应强度 B
+        \item 合理选择电阻电容：\(R_1\)需匹配励磁电流范围，保证 \(u_{r_1}\)正比于磁场强度 H；\(R_2\)和 C 需根据信号频率选取，避免积分失真
+        \item 示波器设置：切换至 X-Y 模式，调节垂直、水平增益和位移，使图形对称且充满屏幕，确保测量点读数准确
+        \item 线圈连接正确：线圈 1 接交流信号源和 \(R_1\)，线圈 2 接 RC 积分电路，避免线路干扰或接线错误导致信号失真
+        \item 测量前退磁：对样品进行交流退磁，消除剩磁影响，确保起始状态为磁中性
+    \end{itemize}
+    \item 准静态磁滞回线测量实验中，为什么要对样品进行磁锻炼才能获得稳定的饱和磁滞回线？\\答：
+    \begin{itemize}
+        \item 铁磁材料的磁化具有磁滞特性，其磁感应强度 B 不仅与当前磁场 H 有关，还依赖于磁化历史
+        \item 磁锻炼通过保持最大磁化电流不变，反复切换电流方向（8-10 次），使样品经历多次完整的磁化循环，消除前期磁化历史的残留影响
+        \item 经过磁锻炼后，样品的磁化过程趋于稳定，后续测量时 B-H 关系不再随循环次数变化，能形成对称、重复的稳定饱和磁滞回线
+    \end{itemize}
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告1.jpg}
+    \caption{预习报告1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告2.jpg}
+    \caption{预习报告2}
+\end{figure}
+
+\section{原始数据记录表}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./原始数据表1.jpg}
+    \caption{原始数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./原始数据表2.jpg}
+    \caption{原始数据记录表2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./原始数据表3.jpg}
+    \caption{原始数据记录表3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./原始数据表4.jpg}
+    \caption{原始数据记录表4}
+\end{figure}
+
+\end{document}

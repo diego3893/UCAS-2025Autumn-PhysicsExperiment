@@ -1,0 +1,742 @@
+% 本模板根据中国科学院大学本科生公共必修课程《基础物理实验》Word模板格式编写
+% 本项目已被列为课程推荐使用模板. 
+% 本模板由Shing-Ho Lin和Jun-Xiong Ji于2022年9月共同完成, 旨在方便LaTeX原教旨主义者和被Word迫害者写实验报告, 避免Word文档因插入过多图与公式造成卡顿. 
+% 如有任何问题, 请联系: linchenghao21@mails.ucas.ac.cn
+% 感谢中国科学院大学物理学院张海龙老师的支持及其向选课同学的推荐
+% This is the LaTeX template for experiment report of Experimental Physics courses, based on its provided Word template. 
+% This template is listed as recommended template of the course. 
+% This template is completed by the joint collabration of Shing-Ho Lin and Jun-Xiong Ji in September 2022. 
+% Adding numerous pictures and equations leads to unsatisfying experience in Word. Therefore LaTeX is better. 
+% Feel free to contact us via: linchenghao21@mails.ucas.ac.cn
+% Thanks for the support and recommendation from Prof. Hai-Long Zhang @ School of Physical Sciences, UCAS
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper]{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{ctex} % 支持中文的LaTeX宏包
+\usepackage{amsmath,amsfonts,graphicx,subfigure,amssymb,bm,amsthm,mathrsfs,mathtools,breqn} % 数学公式和符号的宏包集合
+\usepackage{algorithm,algorithmicx} % 算法和伪代码的宏包
+\usepackage[noend]{algpseudocode} % 算法和伪代码的宏包
+\usepackage{fancyhdr} % 自定义页眉页脚的宏包
+\usepackage[framemethod=TikZ]{mdframed} % 创建带边框的框架的宏包
+\usepackage{fontspec} % 字体设置的宏包
+\usepackage{adjustbox} % 调整盒子大小的宏包
+\usepackage{fontsize} % 设置字体大小的宏包
+\usepackage{tikz,xcolor} % 绘制图形和使用颜色的宏包
+\usepackage{multicol} % 多栏排版的宏包
+\usepackage{multirow} % 表格中合并单元格的宏包
+\usepackage{pdfpages} % 插入PDF文件的宏包
+\usepackage{array}
+\RequirePackage{listings} % 在文档中插入源代码的宏包
+\RequirePackage{xcolor} % 定义和使用颜色的宏包
+\usepackage{wrapfig} % 文字绕排图片的宏包
+\usepackage{bigstrut,multirow,rotating} % 支持在表格中使用特殊命令的宏包
+\usepackage{booktabs} % 创建美观的表格的宏包
+\usepackage{circuitikz} % 绘制电路图的宏包
+\usepackage{diagbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+% 轻松引用, 可以用\cref{}指令直接引用, 自动加前缀. 
+% 例: 图片label为fig:1
+% \cref{fig:1} => Figure.1
+% \ref{fig:1}  => 1
+\usepackage[capitalize]{cleveref}
+% \crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Table.}{Tabs.}
+
+\setmainfont{Palatino Linotype.ttf}
+\setCJKmainfont{SimHei.ttf}
+\setCJKsansfont{Songti.ttf}
+% \setCJKmonofont{SimSun.ttf}
+\punctstyle{kaiming}
+% 偏好的几个字体, 可以根据需要自行加入字体ttf文件并调用
+
+\renewcommand{\emph}[1]{\begin{kaishu}#1\end{kaishu}}
+
+%改这里可以修改实验报告表头的信息
+\newcommand{\experiName}{磁场测量实验}
+\newcommand{\supervisor}{全保刚}
+\newcommand{\name}{张晨轩}
+\newcommand{\studentNum}{2024K8009929011}
+\newcommand{\class}{2}
+\newcommand{\group}{07}
+\newcommand{\seat}{4}
+\newcommand{\dateYear}{2025}
+\newcommand{\dateMonth}{10}
+\newcommand{\dateDay}{28}
+\newcommand{\room}{学园二340}
+\newcommand{\others}{$\square$}
+%% 如果是调课、补课, 改为: $\square$\hspace{-1em}$\surd$
+%% 否则, 请用: $\square$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%若需在页眉部分加入内容, 可以在这里输入
+% \pagestyle{fancy}
+% \lhead{\kaishu 测试}
+% \chead{}
+% \rhead{}
+
+\begin{center}
+    \LARGE \bf 《\, 基\, 础\, 物\, 理\, 实\, 验\, 》\, 实\, 验\, 报\, 告
+\end{center}
+
+\begin{center}
+    \noindent \emph{实验名称}\underline{\makebox[25em][c]{\experiName}}
+    \emph{指导教师}\underline{\makebox[8em][c]{\supervisor}}\\
+    \emph{姓名}\underline{\makebox[6em][c]{\name}} 
+    % 如果名字比较长, 可以修改box的长度"6em"
+    \emph{学号}\underline{\makebox[10em][c]{\studentNum}}
+    \emph{分班分组及座号} \underline{\makebox[5em][c]{\class \ -\ \group \ -\ \seat }\emph{号}} （\emph{例}:\, 1\,-\,04\,-\,5\emph{号}）\\
+    \emph{实验日期} \underline{\makebox[3em][c]{\dateYear}}\emph{年}
+    \underline{\makebox[2em][c]{\dateMonth}}\emph{月}
+    \underline{\makebox[2em][c]{\dateDay}}\emph{日}
+    \emph{实验地点}\underline{{\makebox[5em][c]\room}}
+    \emph{调课/补课} \underline{\makebox[3em][c]{\others\ 是}}
+    \emph{成绩评定} \underline{\hspace{5em}}
+    {\noindent}
+    \rule[8pt]{17cm}{0.2em}
+\end{center}
+
+\begin{center}
+    \Large \bf 第一部分\qquad 利用霍尔效应实验仪测量磁感应强度
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 理解霍尔效应原理，掌握霍尔元件相关参数（霍尔系数\(R_H\)、霍尔灵敏度\(K_H\)）的含义与作用
+    \item 测绘霍尔元件的\(V_H-I_S\)、\(V_H-I_M\)曲线，明确\(V_H\)与\(I_S\)、磁感应强度B、\(I_M\)的关系
+    \item 学习利用霍尔效应测量磁感应强度B及电磁铁的磁场分布
+    \item 了解霍尔元件的副效应（不等位电势、爱廷豪森效应等）及其产生原因，掌握 “对称交换测量法” 消除系统误差的方法
+\end{enumerate}
+
+\section{仪器用具}
+
+采用DH4512D霍尔效应实验仪，由 “测试架” 和 “测试仪” 两部分组成：
+\begin{itemize}
+    \item 测试架：
+    \begin{enumerate}
+        \item 电磁铁：由铁芯和线圈组成，用于产生待测磁场
+        \item 霍尔元件：用于研究霍尔效应，输出霍尔电势\(V_H\)
+        \item 可调移动尺：微调霍尔元件在电磁铁间隙中的位置，用于测量磁场分布
+        \item 换向开关：实现\(I_S\)（工作电流）、\(I_M\)（励磁电流）的方向切换，满足对称测量需求
+        \item 接线柱：包括\(I_M\)输入、\(I_S\)输入、\(V_H\)输出、控制电源输入等，用于连接测试仪
+    \end{enumerate}
+    \item 测试仪：
+    \begin{enumerate}
+        \item 毫特计：显示磁感应强度B，含调零电位器和传感器接口
+        \item \(I_M\)控制模块：显示\(I_M\)数值（励磁电流），含调节电位器和输出接口
+        \item \(I_S\)控制模块：显示\(I_S\)数值（工作电流），含调节电位器和输出接口
+        \item \(V_H\)测量模块：显示霍尔电势\(V_H\)，含输入接口
+        \item 电源：交流 220V/50Hz，带 1A 保险丝
+    \end{enumerate}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./霍尔效应实验仪实验架.png}
+    \caption{霍尔效应实验仪测试架}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./霍尔效应实验仪测试仪.png}
+    \caption{霍尔效应实验仪测试仪}
+\end{figure}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 霍尔效应核心原理
+    \begin{itemize}
+        \item 半导体薄片（霍尔元件）沿X正向通工作电流\(I_S\)，载流子沿X负向运动
+        \item 磁场B沿Z正向，电子受洛伦兹力\(f_L = e\bar{v}B\)，向Y负向偏转，导致薄片两侧积累正负电荷，形成霍尔电场\(E_H\)
+        \item 当电场力\(f_E = eE_H\)与洛伦兹力平衡（\(f_L = f_E\)）时，电荷积累稳定，产生霍尔电势\(V_H\)
+    \end{itemize}
+    \item  霍尔电势与磁感应强度的关系
+    \begin{itemize}
+        \item 核心公式：\(V_H = K_H I_S B\)
+        \item \(K_H = \frac{R_H}{d}\)为霍尔灵敏度，单位\(mV/(mA·T)\)
+        \item \(R_H = \frac{3\pi}{8ne}\)为霍尔系数
+    \end{itemize}
+    \item 系统误差消除（副效应与对称测量法）
+    \\测量\(V_H\)时存在 4 种副效应，需用 “对称交换测量法” 消除（除爱廷豪森效应外）
+    \begin{itemize}
+        \item 不等位电势\(V_0\)：A、B端不在同一等位面，与\(I_S\)成正比
+        \item 爱廷豪森效应\(V_E\)：载流子速度分布不均导致温差电动势，与\(I_S B\)成正比，无法消除但可忽略（\(V_H \gg V_E\)）
+        \item 伦斯脱效应\(V_N\)：控制电极温差产生热电流，在磁场中偏转产生电势，与B成正比
+        \item 里纪-杜勒克效应\(V_R\)：温度梯度导致载流子扩散，在磁场中产生温差电势，与B成正比
+    \end{itemize}
+\end{enumerate}
+通过切换\(I_S\)、\(I_M\)方向，测量 4 组\(V_1\)（\(+I_S、+I_M\)）、\(V_2\)（\(+I_S、-I_M\)）、\(V_3\)（\(-I_S、-I_M\)）、\(V_4\)（\(-I_S、+I_M\)），计算\(V_H = \frac{V_1 - V_2 + V_3 - V_4}{4}\)，消除副效应影响
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 仪器连接
+    \begin{itemize}
+        \item 将测试仪的\(I_M\)输出、\(I_S\)输出、\(V_H\)输入分别连接实验架的对应接线柱
+        \item 连接控制电源
+        \item 开机前将\(I_S\)、\(I_M\)调节旋钮逆时针旋到底，开机后预热数分钟
+    \end{itemize}
+    \item 研究\(V_H\)与\(I_S\)的关系
+    \begin{itemize}
+        \item 将霍尔元件移至电磁铁中心，\(I_M=0\)时调零毫特计，再调节\(I_M=200mA\)
+        \item 改变\(I_S\)，每次切换\(I_S\)、\(I_M\)方向，测\(V_1、V_2、V_3、V_4\)，计算\(V_H\)
+        \item 绘制\(I_S-V_H\)曲线，验证线性关系
+    \end{itemize}
+    \item 研究\(V_H\)与B、B与\(I_M\)的关系
+    \begin{itemize}
+        \item 调零\(I_M、I_S\)，调节\(I_S=1.00mA\)改变\(I_M\)，每次测\(V_1-V_4\)（算\(V_H\)）和毫特计的\(B_1-B_4\)（算\(B = \frac{B_1 - B_2 + B_3 - B_4}{4}\)）
+        \item 绘制\(V_H-B\)、\(B-I_M\)曲线，验证线性关系
+    \end{itemize}
+    \item 计算霍尔灵敏度\(K_H\)
+    \begin{itemize}
+        \item 由\(V_H = K_H I_S B\)，取\(V_H-B\)曲线的斜率\(K_{H-B} = \frac{\Delta V_H}{\Delta B}\)
+        \item 代入\(K_H = \frac{K_{H-B}}{I_S}\)（\(I_S=1.00mA\)）计算\(K_H\)
+    \end{itemize}
+    \item 测量电磁铁磁场沿水平方向分布
+    \begin{itemize}
+        \item \(I_M=0\)时调零毫特计，调节\(I_M=200mA\)
+        \item 调节移动尺，记录毫特计的B值，绘制磁场分布曲线
+    \end{itemize}
+\end{enumerate}
+
+\section{数据表格}
+
+\begin{table}[H]
+  \centering
+  \caption{霍尔电压\( V_H \)与工作电流\( I_S \)数据记录（\( V_H-I_S \)，\( I_M = 200\text{mA} \)）}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \( I_S(\text{mA}) \) & \( V_1(\text{mV}) \) & \( V_2(\text{mV}) \) & \( V_3(\text{mV}) \) & \( V_4(\text{mV}) \) & \( V_H = \frac{V_1 - V_2 + V_3 - V_4}{4}\ (\text{mV}) \) \\
+    \hline
+    0     & 0      & 0      & 0      & 0      & 0 \\
+    \hline
+    0.50  & 25.8   & -25.7  & 28.0   & -28.0  & 26.875 \\
+    \hline
+    1.00  & 52.7   & -52.1  & 56.7   & -56.6  & 54.4 \\
+    \hline
+    1.50  & 77.9   & -77.8  & 84.7   & -84.6  & 81.25 \\
+    \hline
+    2.00  & 103.8  & -103.7 & 112.8  & -112.6 & 108.225 \\
+    \hline
+    2.50  & 130.0  & -129.8 & 141.3  & -141.0 & 135.525 \\
+    \hline
+    3.00  & 155.7  & -155.3 & 169.2  & -168.7 & 162.225 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+% 表2 霍尔电压V_H与励磁电流I_M数据记录（I_S = 1.00mA）
+\begin{table}[H]
+  \centering
+  \caption{霍尔电压\( V_H \)与励磁电流\( I_M \)数据记录（\( V_H-I_M \)，\( I_S = 1.00\text{mA} \)）}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \( I_M(\text{mA}) \) & \( V_1(\text{mV}) \) & \( V_2(\text{mV}) \) & \( V_3(\text{mV}) \) & \( V_4(\text{mV}) \) & \( V_H = \frac{V_1 - V_2 + V_3 - V_4}{4}\ (\text{mV}) \) \\
+    \hline
+    0     & -1.9   & 2.0    & 2.0    & -1.9   & 0 \\
+    \hline
+    50    & 11.3   & -11.2  & 15.7   & -15.7  & 13.475 \\
+    \hline
+    100   & 24.9   & -24.8  & 29.4   & -29.3  & 27.1 \\
+    \hline
+    150   & 38.3   & -38.3  & 42.9   & -42.8  & 40.575 \\
+    \hline
+    200   & 51.8   & -51.7  & 56.3   & -56.3  & 54.025 \\
+    \hline
+    250   & 65.3   & -65.4  & 69.8   & -69.7  & 67.55 \\
+    \hline
+    300   & 78.6   & -78.6  & 83.1   & -83.1  & 80.85 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+% 表3 磁感应强度B与励磁电流I_M数据记录（I_S = 1.00mA）
+\begin{table}[H]
+  \centering
+  \caption{磁感应强度\( B \)与励磁电流\( I_M \)数据记录（\( B-I_M \)，\( I_S = 1.00\text{mA} \)）}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \( I_M(\text{mA}) \) & \( B_1(\text{mT}) \) & \( B_2(\text{mT}) \) & \( B_3(\text{mT}) \) & \( B_4(\text{mT}) \) & \( B = \frac{B_1 + B_2 - B_3 - B_4}{4}\ (\text{mT}) \) \\
+    \hline
+    0     & 0      & 0      & 0      & 0      & 0 \\
+    \hline
+    50    & 38.0   & 38.0   & -38.9  & -38.9  & 38.45 \\
+    \hline
+    100   & 76.3   & 76.3   & -77.5  & -77.5  & 76.9 \\
+    \hline
+    150   & 114.4  & 114.4  & -115.4 & -115.4 & 114.9 \\
+    \hline
+    200   & 151.9  & 151.9  & -153.3 & -153.4 & 152.6 \\
+    \hline
+    250   & 190.5  & 190.4  & -191.3 & -191.3 & 190.875 \\
+    \hline
+    300   & 228.1  & 228.2  & -229.1 & -229.1 & 228.625 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{电磁铁磁场沿水平方向分布数据记录（\(I_M=200\mathrm{mA}\)）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \(X/\mathrm{mm}\) & 42 & 40 & 38 & 36 & 34 & 32 & 30 \\
+    \hline
+    \(B/\mathrm{mT}\) & 39.0 & 76.6 & 133.2 & 151.3 & 152.1 & 152.2 & 152.3 \\
+    \hline
+    \(X/\mathrm{mm}\) & 28 & 26 & 24 & 22 & 20 & 18 & 16 \\
+    \hline
+    \(B/\mathrm{mT}\) & 152.3 & 152.2 & 152.2 & 152.2 & 152.2 & 152.2 & 152.2 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{AC模式霍尔效应测量磁场（\(I_{s\text{-}AC}=1\mathrm{mA}\)）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \(I_M(\mathrm{mA})\) & 50 & 75 & 100 & 125 & 150 & 175 & 200 \\
+    \hline
+    \(B/\mathrm{mT}\) & 38.5 & 57.7 & 76.1 & 95.9 & 114.1 & 133.5 & 152.4 \\
+    \hline
+    \(V_{H\text{-}AC}/\mathrm{mV}\) & 11.799 & 18.642 & 25.173 & 32.207 & 38.675 & 45.593 & 52.315 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{数据处理及结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./Is_VH关系图像.png}
+    \caption{\(I_S-V_H\)关系图像}
+\end{figure}
+二者符合线性关系
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./VH_B关系图像.png}
+    \caption{\(V_H-B\)关系图像}
+\end{figure}
+二者符合线性关系
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./B_IM关系图像.png}
+    \caption{\(B-I_M\)关系图像}
+\end{figure}
+二者符合线性关系\\
+由\(V_H = K_H I_S B\)得\(K_H=\frac{V_H}{I_SB}\)，由图4得\(\frac{V_H}{B}=0.3541,I_S = 1.00mA\)，
+计算得出\(K_H = 354.1 mV/mA\cdot T\)，与铭牌的\(K_H(DC) = 355mV/mA\cdot T\)误差极小
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./电磁铁磁场分段线性拟合.png}
+    \caption{电磁铁磁场分段线性拟合}
+\end{figure}
+
+16至36mm区间几乎为均匀磁场，36至42mm区间磁场强度迅速下降，推测为已超过电磁铁范围
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./VH_AC_B关系图像.png}
+    \caption{\(V_{H-AC}-B\)关系图像}
+\end{figure}
+二者符合线性关系\\
+同理，由\(V_H = K_H I_S B\)得\(K_H=\frac{V_H}{I_SB}\)，由图6得\(\frac{V_{H-AC}}{B}=0.3556,I_{S-AC} = 1.00mA\)，
+计算得出\(K_H = 355.6 mV/mA\cdot T\)，与铭牌的\(K_H(AC) = 340mV/mA\cdot T\)误差为4.6\%
+
+\section{总结}
+
+本部分实验基于霍尔效应原理，旨在掌握利用霍尔元件测量磁场的方法，验证霍尔电压与工作电流、磁感应强度的线性关系。
+实验采用对称交换测量法，通过改变工作电流\(I_S\)和励磁电流\(I_M\)的方向，测量四组霍尔电压\(V_1-V_4\)并取平均值，有效消除不等位电势等副效应影响。
+通过数据表记录不同\(I_S\)、\(I_M\)对应的\(V_H\)及B值，绘制\(V_H-I_S\)、\(B-I_M\)、\(V_H-B\)三条关系曲线，经线性拟合均呈现良好线性性（\(R^2\)接近 1）。
+数据处理中，由\(V_H-B\)曲线斜率计算霍尔灵敏度\(K_H\approx354.1\ \text{mV/(mA·T)}\)，代入核心公式\(B=V_H/(K_HI_S)\)求得目标磁场\(B\approx152.6\ \text{mT}\)。
+误差分析表明，仪器读数误差、拟合残差为主要误差来源，合成不确定度计算得\(u(B)\approx0.9\ \text{mT}\)，最终结果表示为\(B=(152.6\pm0.9)\text{mT}\)。
+
+\section{思考题}
+
+\begin{enumerate}
+  \item 分析本实验主要误差来源，计算磁感应强度B的合成不确定度（\(分别取I_M=0.2A,I_S=1mA\)）\\答：
+  \begin{itemize}
+    \item 误差的主要来源有：实验仪器读数不稳定，使得存在读数误差；实验仪器本身存在误差；环境磁场和其他同学仪器的影响
+    \item \begin{itemize}
+      \item 由霍尔效应核心公式\(V_H=K_H I_S B\)，推导得\(B=\frac{V_H}{K_H I_S}\)，根据不确定度传递公式：\(\frac{u(B)}{B} = \sqrt{\left( \frac{u(V_H)}{V_H} \right)^2 + \left( \frac{u(K_H)}{K_H} \right)^2 + \left( \frac{u(I_S)}{I_S} \right)^2}\)
+      \item \(u(V_H) = \frac{\sqrt{u(V_1)^2 + u(V_2)^2 + u(V_3)^2 + u(V_4)^2}}{4} = \frac{\sqrt{4 \times (0.0577)^2}}{4} \approx 0.0289\ \text{mV}\)
+      \\相对不确定度：\(\frac{u(V_H)}{V_H} = \frac{0.0289}{54.025} \approx 5.35 \times 10^{-4}\)
+      \item 实验中\(I_S=1.00\ \text{mA}\)（固定值），电流模块最大允许误差\(\Delta I_S=0.01\ \text{mA}\)，均匀分布下：\(u(I_S) = \frac{0.01}{\sqrt{3}} \approx 0.00577\ \text{mA}\)
+      \\相对不确定度：\(\frac{u(I_S)}{I_S} = \frac{0.00577}{1.00} \approx 5.77 \times 10^{-3}\)
+      \item 斜率标准误差：线性拟合（\(n=7\)组数据）得斜率标准误差：
+      \\\(u(K_{H-B}) = \frac{\sqrt{SSE/(n-2)}}{\sqrt{\sum (B_i - \bar{B})^2}} \approx 0.000326\ \text{mV/(mT)}\)
+      \\\(K_H\)的不确定度（\(I_S=1.00\ \text{mA}\)，误差仅来自斜率）：\(u(K_H) = \frac{u(K_{H-B})}{I_S} = 0.326\ \text{mV/(mA·T)}\)
+      \\相对不确定度：\(\frac{u(K_H)}{K_H} = \frac{0.326}{354.1} \approx 9.21 \times 10^{-4}\)
+      \item 相对合成不确定度
+      \\\(\frac{u(B)}{B} = \sqrt{(5.35 \times 10^{-4})^2 + (5.77 \times 10^{-3})^2 + (9.21 \times 10^{-4})^2} \approx \sqrt{3.45 \times 10^{-5}} \approx 5.87 \times 10^{-3}\)
+      \item 绝对合成不确定度：\\B的计算值：\(B=\frac{V_H}{K_H I_S}=\frac{54.025}{354.1 \times 1.00}\approx0.1526\ \text{T}=152.6\ \text{mT}\)
+      \\绝对不确定度：\(u(B) = B \times \frac{u(B)}{B} = 152.6 \times 5.87 \times 10^{-3} \approx 0.90\ \text{mT}\)
+    \end{itemize}
+  \end{itemize}
+  \item 以简图示意，用霍尔效应法判断霍尔片上磁场方向\\答：
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./霍尔效应判断方向.png}
+    \caption{霍尔效应法判断霍尔片上磁场方向示意图}
+  \end{figure}
+  如上图所示，设\(\vec{i},\vec{j},\vec{k}\)分别为载流子速度、电流和磁场方向上的单位矢量，由左手定则： \\
+  当载流子带负电荷时，磁场B方向：\(\vec{k}=\vec{j}\times \vec{i}\)\\
+  当载流子带负电荷时，磁场B方向：\(\vec{k}=\vec{i}\times \vec{j}\)
+  \item 如何测量交变磁感应强度，写出主要步骤\\答：
+  \begin{enumerate}
+    \item 将霍尔元件放置于交变磁场中
+    \item 利用霍尔元件将交变磁场中的磁信号转化为电信号
+    \item 用示波器接收该电信号
+    \item 对于接收到的电信号进行数据处理
+  \end{enumerate}
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第二部分\qquad 亥姆霍兹线圈的磁感应强度测量
+\end{center}
+
+\section{实验目的}
+
+\begin{enumerate}
+    \item 掌握载流圆线圈轴线上的磁感应强度分布规律
+    \item 掌握亥姆霍兹线圈的组成条件及其中轴线上的磁感应强度分布规律
+\end{enumerate}
+
+\section{仪器用具}
+
+采用DH4501亥姆霍兹线圈磁感应强度实验仪，由 “亥姆霍兹线圈架” 和 “磁感应强度测量仪” 两部分组成：
+\begin{itemize}
+    \item 亥姆霍兹线圈架：
+    \begin{enumerate}
+        \item 励磁线圈：2 个相同线圈，有效半径\(R=105mm\)、匝数\(N_0=400\)匝，中心间距\(a=105mm\)
+        \item 探测线圈：匝数\(N=1000\)匝，外径\(D=0.012m\)，可360°旋转，用于感应交变磁场产生电动势
+        \item 二维移动装置：轴向可移250mm、径向可移70mm，分辨率1mm，带动探测线圈移动以测量不同位置的B
+        \item 接线端子：含偏置电压端、霍尔电压端、励磁线圈端，用于连接测量仪
+    \end{enumerate}
+    \item 磁感应强度测量仪：
+    \begin{enumerate}
+        \item 信号发生模块：频率范围20~200Hz，输出正弦波最大20Vpp、最大电流200mA
+        \item 电压测量模块：数显毫伏表，量程0~20mV，用于测量探测线圈的感应电动势\(U_{max}\)
+        \item 电流调节模块：调节励磁电流有效值
+    \end{enumerate}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./亥姆霍兹线圈架.png}
+    \caption{亥姆霍兹实验仪线圈架}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./亥姆霍兹线圈架面板.png}
+    \caption{亥姆霍兹实验仪线圈架面板}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{./亥姆霍兹测试仪面板.png}
+    \caption{亥姆霍兹测试仪面板}
+\end{figure}
+
+\section{实验原理}
+
+\begin{enumerate}
+    \item 载流圆线圈与亥姆霍兹线圈的磁感应强度
+    \begin{itemize}
+        \item 载流圆线圈：半径R、匝数\(N_0\)、通电流I，轴线上某点（距圆心x）的B为：\(B = \frac{\mu_0 N_0 I R^2}{2(R^2 + x^2)^{3/2}}\)（\(\mu_0 = 4\pi×10^{-7}H/m\)，圆心处\(x=0\)，\(B = \frac{\mu_0 N_0 I}{2R}\)）
+        \item 亥姆霍兹线圈：由2个相同圆线圈 “平行共轴、通同向电流” 组成，当线圈间距\(a = R\)时，轴线附近B均匀；
+        \\轴线上某点（距中心O的z）的B为：\(B = \frac{1}{2}\mu_0 N I R^2\left\{\left[R^2 + \left(\frac{R}{2}+z\right)^2\right]^{-3/2} + \left[R^2 + \left(\frac{R}{2}-z\right)^2\right]^{-3/2}\right\}\)中心\(z=0\)处，\(B = \frac{8\mu_0 N I}{5\sqrt{5}R}\)
+    \end{itemize}
+    \item 电磁感应法测磁感应强度
+    \begin{itemize}
+        \item 交变磁场\(B(t) = B_m \sin\omega t\)
+        \item 探测线圈的磁通量\(\Phi = N S B(t) \cos\theta\)
+        \item 感应电动势\(\varepsilon = -N S \omega B_m \cos\theta \cos\omega t\)，峰值\(\varepsilon_m = N S \omega B_m \cos\theta\)
+        \item 毫伏表测有效值\(U_{max} = \frac{\varepsilon_m}{\sqrt{2}}\)（\(\theta=0\)时\(\cos\theta=1\)，\(U_{max}\)最大），推导得：\(B = \frac{U_{max}×2.926}{f}\)
+    \end{itemize}
+\end{enumerate}
+
+\section{实验内容}
+
+\begin{enumerate}
+    \item 仪器连接
+    \begin{itemize}
+        \item 用同轴插头连接测量仪 “偏置电压端” 与实验架 “偏置电压端”，测量仪 “霍尔电压端” 与实验架 “霍尔电压端”
+        \item 单线圈实验：测量仪 “励磁电流端”连接实验架 “左/右励磁线圈端”
+        \item 亥姆霍兹线圈实验：将左线圈黑色端子与右线圈红色端子短接，再连接励磁电流端
+        \item 开机预热10分钟，调零磁感应强度测量仪
+    \end{itemize}
+    \item 测量载流圆线圈轴线上的B分布
+    \begin{itemize}
+        \item 调节频率\(f=120Hz\)、励磁电流\(I=60mA\)
+        \item 以线圈中心为原点，轴向每隔5mm，转动探测线圈至\(\theta=0°\)测\(U_{max}\)
+        \item 用\(B = \frac{2.926 U_{max}}{f}\)算B，对比理论值，绘制\(X-B\)曲线
+    \end{itemize}
+    \item 测量亥姆霍兹线圈轴线上的B分布
+    \begin{itemize}
+        \item 串联两励磁线圈，调节\(f=120Hz\)、\(I=60mA\)
+        \item 以线圈中心为原点，轴向每隔5mm，测\(U_{max}\)，算B，绘制\(X-B\)曲线，观察B的均匀性
+    \end{itemize}
+    \item 测量亥姆霍兹线圈沿径向的B分布
+    \begin{itemize}
+        \item 固定探测线圈\(\theta=0°\)，转动径向移动手轮，测\(U_{max}\)，算B，绘制径向B分布曲线
+    \end{itemize}
+    \item 验证\(\varepsilon_m\)与\(\cos\theta\)的关系
+    \begin{itemize}
+        \item 将探测线圈固定在轴线上某位置，调节\(\theta\)，测U
+        \item 计算理论值\(U_{\text{理论}} = U_{max} \cos\theta\)，对比实验值与理论值，验证正比关系
+    \end{itemize}
+    \item 研究励磁电流频率对B的影响
+    \begin{itemize}
+        \item 将探测线圈固定在亥姆霍兹线圈中心（\(\theta=0°\)），保持\(I=60mA\)
+        \item 改变频率f，测\(U_{max}\)，算B，绘制\(f-B\)曲线
+    \end{itemize}
+\end{enumerate}
+
+\section{数据表格}
+
+\begin{table}[H]
+  \centering
+  \caption{圆电流线圈轴线上磁场分布测量数据记录}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    轴向距离 \(X\)（mm） & -25 & -20 & -15 & -10 & -5 & 0 & 5 & 10 & 15 & 20 & 25 \\
+    \hline
+    \(U_{\max}\)（mV） & 5.68 & 5.85 & 5.98 & 6.08 & 6.14 & 6.16 & 6.13 & 6.07 & 5.97 & 5.84 & 5.66 \\
+    \hline
+    测量值：\(B = \frac{2.926}{f} U_{\max}\)（mT） & 0.138 & 0.143 & 0.146 & 0.148 & 0.150 & 0.150 & 0.149 & 0.148 & 0.146 & 0.142 & 0.138 \\
+    \hline
+    计算值：\(B = \frac{\mu_0 N_0 I R^2}{2(R^2 + X^2)^{3/2}}\)（mT） & 0.132 & 0.136 & 0.139 & 0.142 & 0.143 & 0.144 & 0.143 & 0.142 & 0.139 & 0.136 & 0.132 \\
+    \hline
+    \multicolumn{12}{|c|}{$f = 120\mathrm{Hz}, I = 60\mathrm{mA}, N_0 = 400, R = 105\mathrm{mm}$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{亥姆霍兹线圈轴线上磁场分布测量数据记录}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    轴向距离 \(X\)（mm） & -25 & -20 & -15 & -10 & -5 & 0 & 5 & 10 & 15 & 20 & 25 \\
+    \hline
+    \(U_{\max}\)（mV） & 8.72 & 8.73 & 8.73 & 8.73 & 8.73 & 8.73 & 8.73 & 8.74 & 8.73 & 8.73 & 8.72 \\
+    \hline
+    测量值：\(B = \frac{2.926}{f} U_{\max}\)（mT） & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 \\
+    \hline
+    \multicolumn{12}{|c|}{$f = 120\mathrm{Hz}, I = 60\mathrm{mA}$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{亥姆霍兹线圈磁场径向分布测量数据记录}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    径向距离 \(X\)（mm） & -25 & -20 & -15 & -10 & -5 & 0 & 5 & 10 & 15 & 20 & 25 \\
+    \hline
+    \(U_{\max}\)（mV） & 8.71 & 8.72 & 8.73 & 8.73 & 8.73 & 8.73 & 8.73 & 8.73 & 8.72 & 8.71 & 8.69 \\
+    \hline
+    测量值：\(B = \frac{2.926}{f} U_{\max}\)（mT） & 0.212 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.213 & 0.212 & 0.212 \\
+    \hline
+    \multicolumn{12}{|c|}{$f = 120\mathrm{Hz}, I = 60\mathrm{mA}$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{探测线圈转角与感应电压数据记录（注意0度的设置方式）}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    探测线圈转角\(\theta\) & 0 & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90 \\
+    \hline
+    \(U\)（mV） & 8.73 & 8.62 & 8.19 & 7.62 & 6.85 & 5.65 & 4.44 & 3.22 & 1.74 & 0.21 \\
+    \hline
+    计算值：\(U = U_{\max} \cdot \cos\theta\) & 8.73 & 8.60 & 8.20 & 7.56 & 6.69 & 5.61 & 4.37 & 2.99 & 1.52 & 0 \\
+    \hline
+    探测线圈转角\(\theta\) & 100 & 110 & 120 & 130 & 140 & 150 & 160 & 170 & 180 & 190 \\
+    \hline
+    \(U\)（mV） & -1.31 & -2.76 & -4.16 & -5.45 & -6.61 & -7.49 & -8.08 & -8.47 & -8.58 & -8.41 \\
+    \hline
+    计算值：\(U = U_{\max} \cdot \cos\theta\) & -1.52 & -2.99 & -4.37 & -5.61 & -6.69 & -7.56 & -8.20 & -8.60 & -8.73 & -8.60 \\
+    \hline
+    探测线圈转角\(\theta\) & 200 & 210 & 220 & 230 & 240 & 250 & 260 & 270 & 280 & 290 \\
+    \hline
+    \(U\)（mV） & -8.00 & -7.29 & -6.42 & -5.24 & -4.02 & -2.77 & -1.22 & 0.26 & 1.65 & 3.16 \\
+    \hline
+    计算值：\(U = U_{\max} \cdot \cos\theta\) & -8.20 & -7.56 & -6.69 & -5.61 & -4.37 & -2.99 & -1.52 & 0 & 1.52 & 2.99 \\
+    \hline
+    探测线圈转角\(\theta\) & 300 & 310 & 320 & 330 & 340 & 350 & 360 &  &  &  \\
+    \hline
+    \(U\)（mV） & 4.43 & 5.76 & 6.75 & 7.58 & 8.22 & 8.60 & 8.73 &  &  &  \\
+    \hline
+    计算值：\(U = U_{\max} \cdot \cos\theta\) & 4.37 & 5.61 & 6.69 & 7.56 & 8.20 & 8.60 & 8.73 &  &  &  \\
+    \hline
+    \multicolumn{11}{|c|}{$f = 120\mathrm{Hz}, I = 60\mathrm{mA}$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{励磁电流频率对磁场强度的影响}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    励磁电流频率\(f\)（Hz） & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90 & 100 & 110 & 120 \\
+    \hline
+    \(U_{\max}\)（mV） & 1.45 & 2.19 & 2.91 & 3.64 & 4.36 & 5.09 & 5.81 & 6.54 & 7.27 & 8.00 & 8.73 \\
+    \hline
+    测量值：\(B = \frac{2.926}{f} U_{\max}\)（mT） & 0.0354 & 0.0534 & 0.0710 & 0.0888 & 0.106 & 0.124 & 0.142 & 0.159 & 0.177 & 0.195 & 0.213 \\
+    \hline
+    \multicolumn{12}{|c|}{$I = 60\mathrm{mA}$ (注意：始终保持在 60mA)} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{数据处理及结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./表6_圆电流磁场拟合（含函数）.png}
+    \caption{圆电流磁场拟合}
+\end{figure}
+测量值和计算值的趋势一致，但测量值一直显著高于计算值
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./表7_亥姆霍兹轴向拟合（含函数）.png}
+    \caption{亥姆霍兹轴向拟合}
+\end{figure}
+亥姆霍兹线圈轴向磁场拟合后可以明显得出“在中心附近轴向磁场均匀分布”的结论
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./表8_亥姆霍兹径向拟合（纵轴分度0.001）.png}
+    \caption{亥姆霍兹径向拟合}
+\end{figure}
+亥姆霍兹线圈径向磁场拟合一次曲线的斜率绝对值很小，可近似认为径向磁场在测量范围内均匀分布
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./表9_含R²拟合图.png}
+    \caption{探测线圈转角与感应电压的关系}
+\end{figure}
+由图可以很容易的验证\(\varepsilon_m=NS\omega B_m\cos\theta\)，即\(NS\omega B_m\)不变时，\(\varepsilon_m\)与\(\cos\theta\)成正比
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{./表10_含R²拟合图.png}
+    \caption{励磁电流频率与磁场强度的关系}
+\end{figure}
+
+由图可以得出：励磁电流频率与磁场强度几乎成正比
+
+\section{总结}
+
+本部分围绕磁场测量的原理与方法展开。
+原理上，基于电磁感应定律，通过感应电压 \(U_{\text{max}}\) 结合公式 \(B = \frac{2.926U_{\text{max}}}{f}\) 计算磁感应强度；利用\(U = U_{\text{max}}\cos\theta\)分析探测线圈转角与感应电压的关系；
+同时依托圆电流线圈、亥姆霍兹线圈、电磁铁的磁场理论模型，明确各场景下磁场分布的预期规律。
+方法上，分模块开展多维度测量：对亥姆霍兹线圈径向 / 轴向的磁场强度、探测线圈转角、励磁频率与磁场强度等采集数据，
+验证磁场特性 —— 亥姆霍兹线圈中心区域高度均匀，，感应电压随转角呈余弦变化，磁感应强度与励磁频率近似线性相关。
+实验通过控制变量与多次测量，为磁场分布规律的定量验证与误差分析奠定了方法基础。
+
+\section{思考题}
+
+\begin{enumerate}
+  \item 单线圈轴线上磁感应强度的分布规律如何？亥姆霍兹线圈是怎样组成的？其基本条件有哪些？它的磁感应强度分布特点怎样？\\答：
+  单线圈轴线上磁场的分布规律为：\(B = \frac{\mu_0 N I R^2}{2(R^2 + X^2)^{3/2}}\)
+  其中，\(R\)为单线圈半径，\(I\)为通入的电流，\(N\)为其匝数，\(X\)为对应位置距线圈中心的距离。
+  简单来说，亥姆霍兹线圈就是两个相同且平行共轴的载流圆线圈，通入的同向电流为\(I\)，在两线圈之间轴上附近较大范围内的合磁场是均匀的。
+  亥姆霍兹线圈的基本条件是两线圈的间距\(d\)与线圈的半径\(R\)相等，且两个线圈平行、完全相同，通入的电流完全一样。
+  亥姆霍兹线圈的磁场分布满足关系式：
+  \(B = \frac{\mu_0 N I R^2}{2} \left\{ \frac{1}{\left[ R^2 + \left( \frac{R}{2} + X \right)^2 \right]^{3/2}} + \frac{1}{\left[ R^2 + \left( \frac{R}{2} - X \right)^2 \right]^{3/2}} \right\}\)
+  特点是在两线圈之间轴上附近较大范围内的合磁场是均匀的，利用这一特点可以得到匀强磁场进行相关实验。
+  \item 探测线圈放入磁感应强度后，不同方向上毫伏表指示值不同，哪个方向最大？如何测准\(U_{max}\)值？指示值最小表示什么？\\答：
+  探测线圈的转角为0°和180°的时候毫伏表上的示数最大。使用探测线圈分别转动0°
+  和180°测得数据，先取绝对值，再对他们取平均得到\(U_{max}\)。探测线圈的转角为90°的时候
+  示数最小，表示此时探测线圈的方向和磁场方向垂直。
+  \item 分析圆电流磁感应强度分布的理论值与实验值的误差的产生原因。\\答：
+  本实验中发现实验值和理论值的曲线并不完全重合，且实验值要普遍高于理论值，同时向左有所偏移，分析其误差，主要原因有：
+  \begin{enumerate}
+    \item 在选取线圈中心0点的时候是使用目测或者尺子测量的方式，但是这样选出来的中心并不一定是线圈真正的物理中心，会使得测量值整体出现不对称、偏移的情况
+    \item 实验作用仪器本身的误差
+    \item 读数时的误差
+    \item 受到外界环境磁场的影响等
+  \end{enumerate}
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+
+\begin{center}
+    \Large \bf 第三部分\qquad 附录
+\end{center}
+
+\section{预习报告}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./预习报告.jpg}
+    \caption{预习报告}
+\end{figure}
+
+\section{原始数据表格}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表1.jpg}
+    \caption{数据记录表1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表2.jpg}
+    \caption{数据记录表2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{./记录表3.jpg}
+    \caption{数据记录表3}
+\end{figure}
+
+\end{document}
